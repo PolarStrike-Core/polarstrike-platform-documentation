@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="t">
+  <title id="t">Product license states and what each one allows</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#161616"/></marker>
+  </defs>
+  <rect width="960" height="360" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#161616">
+    <text x="24" y="34" font-size="18" font-weight="600">Term of the entitling license</text>
+    <rect x="24" y="54" width="200" height="96" rx="6" fill="none" stroke="#0f62fe" stroke-width="2"/>
+    <text x="40" y="84" font-weight="600">Active</text>
+    <text x="40" y="110" font-size="14">full function</text>
+    <rect x="270" y="54" width="200" height="96" rx="6" fill="none" stroke="#0f62fe" stroke-width="2"/>
+    <text x="286" y="84" font-weight="600">Grace</text>
+    <text x="286" y="110" font-size="14">expired, full function</text>
+    <text x="286" y="130" font-size="14">until grace ends</text>
+    <rect x="516" y="54" width="200" height="96" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="532" y="84" font-weight="600">Expired</text>
+    <text x="532" y="110" font-size="14">product data reads</text>
+    <text x="532" y="130" font-size="14">restricted</text>
+    <line x1="224" y1="102" x2="264" y2="102" stroke="#161616" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="470" y1="102" x2="510" y2="102" stroke="#161616" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="24" y="196" font-size="18" font-weight="600">Usage above the licensed limit</text>
+    <rect x="24" y="216" width="200" height="96" rx="6" fill="none" stroke="#0f62fe" stroke-width="2"/>
+    <text x="40" y="246" font-weight="600">Active</text>
+    <text x="40" y="272" font-size="14">within the limit</text>
+    <rect x="270" y="216" width="200" height="96" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="286" y="246" font-weight="600">Read-only</text>
+    <text x="286" y="272" font-size="14">soft_locked: search and</text>
+    <text x="286" y="292" font-size="14">view, changes paused</text>
+    <rect x="516" y="216" width="200" height="96" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="532" y="246" font-weight="600">Locked</text>
+    <text x="532" y="272" font-size="14">hard_locked: product</text>
+    <text x="532" y="292" font-size="14">surface locked</text>
+    <line x1="224" y1="264" x2="264" y2="264" stroke="#161616" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="470" y1="264" x2="510" y2="264" stroke="#161616" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="752" y="54" width="184" height="258" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="768" y="84" font-weight="600">Not licensed</text>
+    <text x="768" y="110" font-size="14">no document</text>
+    <text x="768" y="130" font-size="14">entitles the product</text>
+    <text x="768" y="172" font-size="14">Retained data is</text>
+    <text x="768" y="192" font-size="14">never deleted in</text>
+    <text x="768" y="212" font-size="14">any state.</text>
+  </g>
+</svg>
