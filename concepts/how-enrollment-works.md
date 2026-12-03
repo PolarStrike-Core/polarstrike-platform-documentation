@@ -38,10 +38,6 @@ The host enrolls with the token and receives an identity certificate from the Co
 
 While it waits, the sheet checks the token status every 3 seconds and shows **Waiting for Node to connect…** or **Waiting for Indexer to connect…**. It reports success only when the Control Plane confirms both the issued identity and an authenticated heartbeat.
 
-## Licensed capacity
-
-A license can limit the number of enrolled Nodes and Indexers. Over the limit, the next enrollment is refused with `LICENSE_CAPACITY_EXHAUSTED`, and the sheet shows the refusal under **Enrollment needs attention**. See [Licensing states](licensing-states.md).
-
 ## After enrollment
 
 | Event | What happens |

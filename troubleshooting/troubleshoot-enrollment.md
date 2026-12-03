@@ -34,7 +34,6 @@ Find the state or message the Add Node or Add Indexer sheet shows, or the sympto
 | --- | --- | --- |
 | Token expired | The token expired without an issued identity. | Select **New token** and run the new command. |
 | Token revoked | The token was revoked without an issued identity. | Select **New token**. |
-| `LICENSE_CAPACITY_EXHAUSTED` | The license Node or Indexer limit is reached. | Raise the limit or retire a component, then select **New token**. See [Import a license](../administration/import-a-license.md). |
 | More than one identity is linked to this token | The token was used more than once. | Review the enrollment history on **Install Tokens**. |
 | The issued identity is no longer active | The identity was revoked after enrollment. | Review the Node, then enroll again with a new token. |
 | `FORBIDDEN` on the host | The token is invalid, expired or already used. | Start a new enrollment. |

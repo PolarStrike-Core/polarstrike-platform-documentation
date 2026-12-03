@@ -20,14 +20,15 @@ The tenant Security Policy decides how people in the tenant sign in: which MFA m
 
 1. Open **Management** > **Configuration** and go to **Operations** > **Tenant security policy**.
 2. Set the fields below.
-3. Select **Save security policy**. The Console shows **Security policy saved.**
+3. Select **Save changes** in the controls above the page. The Console shows **Security policy saved.**
 
 | Group | Field | Range or effect |
 | --- | --- | --- |
-| MFA | **Require Mfa For Admins** | Administrators must enroll a factor |
-| MFA | **Require Mfa For All Users** | Every user must enroll a factor |
-| MFA | **Allow Totp**, **Allow Email Mfa** | The methods users may use. Keep at least one on. |
-| MFA | **Recovery Codes Enabled** | Users may generate and use recovery codes |
+| MFA | **Require it of administrators** | Administrators must enroll a factor |
+| MFA | **Require it of everyone** | Every user must enroll a factor |
+| MFA | **Passkey**, **Authenticator app**, **Email code** | The methods users may use. Keep at least one on. |
+| MFA | **Recovery codes** | Users may generate and use recovery codes |
+| MFA | **Require a passkey** | Everyone must hold a passkey and use it. Codes no longer complete a sign-in. |
 | Sessions | **Session duration minutes** | 1 to 525600 |
 | Sessions | **Idle timeout minutes** | 0 to 525600. 0 turns off only the tenant limit. |
 | Sessions | **Failed login threshold** | 1 to 1000 |
@@ -36,13 +37,24 @@ The tenant Security Policy decides how people in the tenant sign in: which MFA m
 | Password policy | **Expiration days (0 disables)** | Up to 3650 |
 | Password policy | **Previous passwords protected from reuse** | Up to 100 |
 | Password policy | **Check known breached passwords online** | An outage of the breach service does not block changes |
-| Login methods | **Allow Local Login**, **Allow Oidc Login**, **Allow Ldap Login** | Keep at least one on |
+| Login methods | **Password**, **OpenID Connect**, **LDAP** | Keep at least one on |
+| Login methods | **Passkey alone** | A passkey signs in without a password. Off, it is only the second step. |
 
 Each group also shows the saved effective values after the deployment's limits apply. A tenant can only make the policy stricter than the deployment baseline.
 
 {% hint style="danger" %}
 Turning off an MFA method or recovery codes signs the tenant's existing sessions out, so users authenticate under the new policy.
 {% endhint %}
+
+## Require a passkey
+
+Use a passkey in your own session first: the Control Plane refuses otherwise (`PASSKEY_SESSION_REQUIRED`), because you would lock yourself out. Once it is on:
+
+- A user without a passkey reaches only their account until they add one.
+- A user with one is asked for it, also after single sign-on.
+- API keys and service accounts are not affected.
+
+If passkeys stop working for a whole deployment, for example because its host name changed, correct the `[passkeys]` section of the Control Plane configuration file and restart. Changing `rp_id` orphans every registered passkey.
 
 ## Rules that always apply
 
@@ -53,8 +65,10 @@ Passwords always require uppercase, lowercase, a number and a symbol. Temporary 
 | Code | Meaning |
 | --- | --- |
 | `SECURITY_POLICY_001` | Every sign-in method is turned off. Keep at least one. |
-| `SECURITY_POLICY_CONFLICT` | The policy changed after you opened it. Select **Reload saved policy** and review it. |
-| `SMTP_CONFIG_001` | **Allow Email Mfa** is on but no working mailer is configured. |
+| `SECURITY_POLICY_CONFLICT` | The policy changed after you opened it. Select **Show the saved policy** and review it. |
+| `PASSKEYS_NOT_CONFIGURED` | **Require a passkey** is on, but the Console is not served at an address passkeys work at. |
+| `PASSKEY_SESSION_REQUIRED` | Use a passkey in this session, then save again. |
+| `SMTP_CONFIG_001` | **Email code** is on but no working mailer is configured. |
 | `SECURITY_POLICY_SESSION_INVALID`, `SECURITY_POLICY_MFA_INVALID`, `SECURITY_POLICY_CREDENTIAL_INVALID`, `SECURITY_POLICY_LOGIN_INVALID` | A field is out of range. |
 | `STEP_UP_REQUIRED` | Verify your identity, then save again. |
 

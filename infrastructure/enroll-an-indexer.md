@@ -2,7 +2,7 @@
 description: "Enroll an Indexer for Atlas or Forecast with a one-time token and confirm that it connects."
 tags: [Platform, Infrastructure, Indexers, Enrollment]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Enroll an Indexer
@@ -12,7 +12,7 @@ An Indexer stores and searches the Indexes of the product that owns it. Atlas In
 ## Before you begin
 
 - `indexers:read` to open **Indexers**, and `indexers:manage` to add one. See [Permissions](../reference/permissions.md).
-- A license for the owning product, Atlas or Forecast, with Indexer capacity left. See [Licensing states](../concepts/licensing-states.md).
+- A license for the owning product, Atlas or Forecast. See [Licensing states](../concepts/licensing-states.md).
 - A published, verified Indexer release in the format you will install. See [Publish installer artifacts](publish-installers.md).
 - Administrator access to the Indexer host, and a network path from the host to the Control Plane. See [How enrollment works](../concepts/how-enrollment-works.md).
 
@@ -20,8 +20,7 @@ An Indexer stores and searches the Indexes of the product that owns it. Atlas In
 
 1. Open **Infrastructure** > **Indexers**.
 2. Select **Add Indexer**. With one licensed owner the button reads **Add Atlas Indexer** or **Add Forecast Indexer**. With both, choose **Atlas Indexer** or **Forecast Indexer** under **Which product will own it?**
-3. In **Add {Product} Indexer**, choose the **Operating system** and the **Installer format**.
-4. Choose the **Indexer version**.
+3. In **Add {Product} Indexer**, choose the **Operating system**, the **Package** and the **Version**. The sheet starts at the newest published package, and links to **System** > **Software** when none is published.
 
 The sheet shows **Creating enrollment token…**, then the join command.
 
@@ -50,7 +49,6 @@ Closing the sheet before the Indexer connects deletes the unused token. Start a 
 
 | Message or code | Meaning |
 | --- | --- |
-| "The licence's Indexer limit is reached, so this Indexer was not enrolled." (`LICENSE_CAPACITY_EXHAUSTED`) | Raise the Indexer limit in the license or retire an Indexer, then generate a new join command. |
 | **No installed, licensed product can own an Indexer on this installation.** | Neither Atlas nor Forecast is installed and licensed. |
 | **Licensing status is unavailable, so no product can be chosen for a new Indexer.** | Retry when the license state is available. |
 | `INDEXER_ENROLLMENT_*` | The enrollment request was refused. See [Troubleshoot enrollment](../troubleshooting/troubleshoot-enrollment.md). |

@@ -2,7 +2,7 @@
 description: "Create a scoped API key for a script or integration, restrict where it can be used, and rotate, delete or turn it into a honey token."
 tags: [Platform, Identity, API keys]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-11-29"
 ---
 
 # Create an API key
@@ -16,18 +16,20 @@ An API key authenticates a script, an integration or another product to the Cont
 
 ## Create the key
 
-1. Open **Management** > **API Keys** and select **Create API key**.
+1. Open **Management** > **API Keys** and select **Create API key**. The **New API key** page has sections for key details, access restrictions and permissions.
 2. Enter **Name** (at least 2 characters) and an optional **Description**.
 3. Choose the **Environment**: `dev`, `staging` or `production`.
-4. Optional: set **Expires at**, **Allowed IPs or CIDRs** and **Allowed origins**. Blank allows any value.
-5. Tick the scopes the key needs, or select a preset. For example, the preset **Polaris Atlas connector key** ticks `internal:alerts:read` and `internal:alerts:write` for the Polaris connector to Atlas.
-6. Select **Create API key**.
-7. Copy the secret under "Secret for {name}: shown once. Store it before closing this panel.", then select **Close secret panel**.
+4. Optional: set **Expires at** to a future time. Under **Access restrictions**, enter allowed IP addresses or CIDRs and allowed origins. Empty restriction fields allow any IP or origin; an empty expiry means no expiration.
+5. Under **Permissions**, choose a **Permission preset** for a product or service and select **Include permissions**, or search and include individual rows. Presets add to the current selection. Review and remove permissions in **Included in the API key** before continuing. Only eligible API-key permissions are offered.
+6. Select **Create API key** in the page header.
+7. Copy the one-time secret from **API key created**, store it securely, then select **Done** to return to the list.
 
 The caller sends the key in the `Authorization` header as a bearer credential. See [API reference](../reference/api.md).
 
+Product permissions are limited to supported API routes and the creator's current access. Removing a permission or disabling the creator removes that access from the key too. Selecting several product presets combines their permissions; it does not grant access outside the key's tenant.
+
 {% hint style="danger" %}
-The secret is shown once and cannot be recovered. Store it in the caller's secret store before you close the panel.
+The secret is shown once and cannot be recovered. Store it in the caller's secret store before leaving the page. Changing accounts or realms clears the secret from the Console.
 {% endhint %}
 
 ## Rotate a key

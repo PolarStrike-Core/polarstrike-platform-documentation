@@ -45,7 +45,6 @@ LDAP users are not created here. Import them from the LDAP integration. See [Con
 | `USER_CREATED_INVITATION_DELIVERY_FAILED` | The user was created but the invitation email failed. | Close the form and review the user before requesting another link. |
 | `AUTH_PASSWORD_001` | A local user needs a password or an invitation. | Enter **Initial password** or choose **Invited**. |
 | `PRIVILEGE_ESCALATION_DENIED` | A selected role grants a permission you do not hold. | Remove the role, or ask a holder to grant it. |
-| `LICENSE_CAPACITY_EXHAUSTED` | A licensed capacity is exhausted. | Review the **Capacity** tab in **Management** > **Licensing**. |
 | `VALIDATION_001` | For example "password appears in a known breach corpus; choose a different one". | Correct the field the message names. |
 
 ## Next steps

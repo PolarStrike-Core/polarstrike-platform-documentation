@@ -13,7 +13,7 @@ A license document grants products, their features and their limits to a deploym
 
 ## Product states
 
-**Management** > **Licensing** shows each product's state on the **Entitlements** tab:
+**Management** > **Licensing** shows each product's state on the **Catalog** tab:
 
 | State | Label | What it allows |
 | --- | --- | --- |
@@ -24,11 +24,11 @@ A license document grants products, their features and their limits to a deploym
 | `hard_locked` | **Locked** | A prolonged violation locked the product surface. License management and local sign-in remain available. |
 | `unlicensed` | **Not licensed** | No document entitles the product. |
 
-The Products table also flags installation mismatches: **Licensed but not installed: upgrade the binary or SKU to run it.**
+The catalog also flags installation mismatches: **Licensed but not installed: upgrade the binary or SKU to run it.**
 
 ## The built-in trial
 
-A new deployment runs a 28-day trial of every product the license catalog offers. The Licensing header reads **Built-in trial**, then **Trial grace period** and **Trial expired**. During the trial, **Import licence** reads **Upgrade licence**.
+A new deployment runs a 28-day trial of every product the license catalog offers. The Licensing header reads **Built-in trial**, then **Trial grace period** and **Trial expired**. During the trial, **Import license** reads **Upgrade license**.
 
 ## How the Console signals a state
 
@@ -38,19 +38,30 @@ The license banner under the top bar shows the worst condition, with **Review li
 | --- | --- |
 | **Licensing state unavailable** | The Control Plane cannot confirm licensing authority (`LICENSE_STATE_UNAVAILABLE` or `LICENSE_ESTATE_UNAVAILABLE`). |
 | **Licensing status unavailable** | Current entitlements could not be read. |
-| **Licence tamper suspected** | A clock rollback or an installation binding mismatch was detected. |
+| **License tamper suspected** | A clock rollback or an installation binding mismatch was detected. |
 | **{products} is licence-locked** | A product is `hard_locked`. |
-| **{products} has passed the licence grace window** | A product is `expired`. |
-| **Read-only: your licence is exceeded for {meter}** | A product is `soft_locked`. |
-| **{products} is in the licence grace window** | A product is in `grace`. |
-| **Trial licence: N days remaining** | The built-in trial is running. |
+| **{products} has passed the license grace window** | A product is `expired`. |
+| **Read-only: your license is exceeded for {meter}** | A product is `soft_locked`. |
+| **{products} is in the license grace window** | A product is in `grace`. |
+| **Trial license: N days remaining** | The built-in trial is running. |
 | **Licensing enforcement is not armed** | Entitlements are not enforced on this deployment. |
 
 A healthy deployment shows no banner. The app switcher badges each product with the same condition, and a product that is locked, not licensed or unavailable shows a lock screen instead of its pages. `grace` and `soft_locked` never lock the screen.
 
 ## Capacity meters
 
-Some limits are admission meters: over the limit, the next Node or Indexer enrollment is refused with `LICENSE_CAPACITY_EXHAUSTED`. Other meters, such as daily ingest volume, never refuse data. Their violations feed the read-only ladder. The **Capacity** tab shows each meter, its window, its enforcement and its usage.
+A license meters only what is billed:
+
+| Product | Meter |
+| --- | --- |
+| Atlas | Daily ingest volume |
+| Frontier | Daily ingest volume |
+| Keystone | Cryptographic assets tracked |
+| Forecast | Indicators tracked, configured feeds |
+| Polaris | AI analyses per day |
+| Breaker | Attack campaigns per month |
+
+Nodes, Indexers, users, scan targets, repositories and intelligence objects are never limited. Some meters are admission meters: over the limit, the next item, such as a Forecast feed, is refused with `LICENSE_CAPACITY_EXHAUSTED`. Daily ingest volume and AI analyses never refuse data. Their violations feed the read-only ladder. The **Capacity** tab shows each meter, its window, its enforcement and its usage.
 
 ## Related
 

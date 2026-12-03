@@ -59,6 +59,16 @@ When the Control Plane refuses a request, the Console shows the error panel: a t
 | `AUTH_MFA_METHOD_DISABLED` | 403 | The Security Policy turns off this MFA method. |
 | `MFA_ENROLLMENT_REQUIRED` | 403 | The realm requires MFA and your account has no factor. |
 | `STEP_UP_REQUIRED` | 403 | The action needs a fresh MFA check. |
+| `PASSKEYS_NOT_CONFIGURED` | 503 | The Console is not served at an address passkeys work at. |
+| `PASSKEY_CEREMONY_INVALID` | 400 | The passkey prompt expired or was already used. |
+| `PASSKEY_SIGN_IN_FAILED` | 401 | The passkey sign-in was refused. |
+| `PASSKEY_SIGN_IN_DISABLED` | 403 | The Security Policy allows passkeys only as the second step. |
+| `PASSKEY_SUSPENDED` | 403 | The passkey may have been copied and is no longer accepted. |
+| `PASSKEY_REQUIRED_BY_POLICY` | 409 | A passkey is required, so the last one cannot be removed. |
+| `PASSKEY_ENROLLMENT_REQUIRED` | 403 | A passkey is required and your account has none. |
+| `PASSKEY_VERIFICATION_REQUIRED` | 403 | A passkey is required and this session was not proved with one. |
+| `PASSKEY_SESSION_REQUIRED` | 409 | Use a passkey in this session before requiring one of everyone. |
+| `AUTH_PASSKEY_REQUIRED` | 403 | A code does not complete this where a passkey is required. |
 | `AUTH_PASSWORD_004` | 401 | The current password is wrong, the new one is too weak, or the reset link was refused. |
 | `AUTH_PASSWORD_REUSED` | 409 | The password is current, in your history or in a breach list. |
 | `PASSWORD_CHANGE_REQUIRED` | 403 | You must change your password first. |
@@ -72,7 +82,7 @@ When the Control Plane refuses a request, the Console shows the error panel: a t
 | `FEATURE_NOT_LICENSED` | 403 | No active license grants the product or feature. |
 | `LICENSE_READ_ONLY` | 423 | A product is read-only because usage exceeded the license. |
 | `PRODUCT_SOFT_LOCKED`, `PRODUCT_HARD_LOCKED` | | The product is read-only or locked. |
-| `LICENSE_CAPACITY_EXHAUSTED` | 409 | A licensed capacity, such as the Node limit, is used up. |
+| `LICENSE_CAPACITY_EXHAUSTED` | 409 | A licensed capacity, such as the Forecast feed limit, is used up. |
 | `LICENSE_STATE_UNAVAILABLE` | 503 | Licensing authority cannot be confirmed right now. |
 
 ## Codes on other pages

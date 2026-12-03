@@ -31,7 +31,7 @@ Settings tagged **Requires restart** take effect only after you restart each Con
 
 ## Change live runtime settings
 
-Under **Operations** > **Runtime settings**, set **Log level**, **Request timeout seconds**, **Event retention days** and **Audit retention days** for the selected tenant, then select **Save runtime**. These apply without a restart.
+Under **Operations** > **Runtime settings**, set **Log level**, **Request timeout seconds**, **Event retention days** and **Audit retention days** for the selected tenant, then select **Save changes** in the controls above the page. These apply without a restart.
 
 ## Route platform Telemetry
 
@@ -39,7 +39,7 @@ Under **Operations** > **Platform telemetry routes**, select **Add route**. Ente
 
 ## Choose the default application
 
-Under **Console** > **Default application**, choose where users land after signing in, and whose brand themes the sign-in page. **Automatic** picks the first licensed product alphabetically. Select **Save default**.
+Under **Console** > **Default application**, choose where users land after signing in, and whose brand themes the sign-in page. **Automatic** picks the first licensed product alphabetically. Select **Save changes**.
 
 ## If a save is unconfirmed
 
@@ -49,7 +49,7 @@ When a save's outcome is unknown, the page shows "Configuration save outcome awa
 
 | Code or message | Meaning |
 | --- | --- |
-| `CONFLICT` "platform configuration or instance defaults changed; reload before saving" | Someone saved a newer configuration. Select **Reload**. |
+| `CONFLICT` "platform configuration or instance defaults changed; reload before saving" | Someone saved a newer configuration. Select **Discard changes** and review the current values. |
 | `VALIDATION_001` "configuration key is unknown or file-only" | The key cannot be edited from the Console. Change it in the configuration file on the Control Plane host. |
 
 ## Next steps

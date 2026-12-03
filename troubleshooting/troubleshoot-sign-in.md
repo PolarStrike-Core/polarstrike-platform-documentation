@@ -40,6 +40,9 @@ Find the message the Console shows, then follow the fix. Each code also appears 
 | **The service refused this request** (`FORBIDDEN`, `AUTHZ_DENIED`) | You lack the permission the action needs. | Ask an administrator for access. |
 | **The service refused this grant** (`PRIVILEGE_ESCALATION_DENIED`) | You tried to grant a permission you do not hold. | Ask someone who holds the role to make the change. |
 | **Multi-factor authentication is required** (`MFA_ENROLLMENT_REQUIRED`) | The realm requires MFA and your account has no factor. | Add a factor. See [Set up multi-factor authentication](../account/set-up-mfa.md). |
+| **Your organization requires a passkey** (`PASSKEY_ENROLLMENT_REQUIRED`) | The realm requires a passkey and your account has none. | Add one. See [Set up multi-factor authentication](../account/set-up-mfa.md). |
+| **Your organization requires your passkey** (`PASSKEY_VERIFICATION_REQUIRED`) | Your session was not proved with a passkey. | Confirm with it when asked. |
+| "Passkeys do not work at this address." | A browser ties a passkey to a host name, and the Console is open at an IP address or another name. | Open the address the message names. |
 | **This action needs a fresh identity check** (`STEP_UP_REQUIRED`) | The action needs a recent MFA check. | Select **Verify identity**, then submit the action again. |
 | "This is platform administration. Switch to the platform scope to use it." (`PLATFORM_SCOPE_REQUIRED`) | The action runs only at platform scope. | Switch to **Platform**. See [Switch realm or platform scope](../realms/switch-scope.md). |
 | "Select a tenant to use this operation." (`REQUEST_REALM_REQUIRED`) | The action needs a realm. | Select a realm in the scope selector. |

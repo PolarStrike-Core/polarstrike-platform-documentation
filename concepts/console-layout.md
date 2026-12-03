@@ -30,7 +30,7 @@ The first focusable element on every page is **Skip to main content**. It appear
 
 **Open navigation menu** opens the navigation sheet. At its top, the app switcher shows the current product. Select it to choose another one. The switcher has two groups:
 
-- **Products** lists the products that are installed and licensed. A badge shows a license condition: **Status unavailable**, **Not licensed**, **Locked**, **Read-only**, **Licence expired** or **Grace period**.
+- **Products** lists the products that are installed and licensed. A badge shows a license condition: **Status unavailable**, **Not licensed**, **Locked**, **Read-only**, **License expired** or **Grace period**.
 - **Administration** lists **Infrastructure** and **Management**.
 
 Below the switcher, **Jump to…** filters the sections of the current product. **Recently viewed** lists your recent pages, and the **Everywhere** toggle widens the list to every product. The pinned **Account** group holds **Account**, **Approvals**, **Ask Vela** and **Notifications**. The footer links to **Documentation**.

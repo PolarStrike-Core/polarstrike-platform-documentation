@@ -23,7 +23,7 @@ See [Create the first administrator](account/create-the-first-administrator.md) 
 
 ## 2. Protect your account
 
-Open **Account** from the user menu and add a second factor in **Security**: an authenticator app, an email code, or both. Download the recovery codes.
+Open **Account** from the user menu and add a second step in **Sign-in methods**: a passkey, an authenticator app or an email code. Download the recovery codes.
 
 See [Set up multi-factor authentication](account/set-up-mfa.md).
 

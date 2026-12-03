@@ -40,9 +40,9 @@ Select **Revoke** on the row and confirm with **Revoke**. Integrations that refe
 Revoking a secret breaks every integration and provider that references it. Rotate the value instead when you only need to change it.
 {% endhint %}
 
-## Cryptographic posture
+## Cryptography
 
-The **Cryptographic posture** card shows how secrets are protected: **Hybrid ML-KEM-768** or **Classical only**, the secret wrapping and payload ciphers, and the key inventory. Holders of platform `crypto:rotate` can select **Rotate wrapping key** and **Rotate attestation key**.
+Select **Cryptography** on the page's header to see how secrets are protected: **Post-quantum** or **Classical only**, the suites in use, the key inventory and the supported suites. Holders of platform `crypto:rotate` find **Rotate wrapping key** and **Rotate attestation key** under **More actions**.
 
 Deployment credentials that tenant integrations must not resolve are kept separately as **Platform credentials** in **Management** > **Configuration** > **Trust & PKI**.
 

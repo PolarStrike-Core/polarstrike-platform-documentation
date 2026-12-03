@@ -2,7 +2,7 @@
 description: "Start an access review campaign, read the risky principals it finds, and record a certification decision for each finding."
 tags: [Platform, Identity, Access review]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-11-29"
 ---
 
 # Run an access review
@@ -17,13 +17,17 @@ An access review certifies risky principals: users with wildcard grants, users w
 ## Start a campaign
 
 1. Open **Management** > **Access Review**.
-2. Select **Start access review**. The campaign is named **Access review {date}**.
+2. Select **Start access review**. A window asks for:
+   - **Name**. The initial value is **Access review {date}**.
+   - **Reviewer**, optional. Only that person can decide the findings. Without one, anyone with `access_review:manage` can. Choosing a person requires `users:read`.
+   - **Due date**, optional: in the future and at most 365 days away. Decisions are due at the end of that day.
+3. Select **Start access review** in the window. The new campaign opens on its own detail page.
 
-A new campaign supersedes unfinished campaigns and preserves their evidence. Choose a campaign in **Campaign** to review it. A closed campaign is read-only.
+A new campaign supersedes unfinished campaigns and preserves their evidence. The landing page lists campaigns with their status, decisions, reviewer and dates. Search by name, or filter with **Status** and **Reviewer**. Select a campaign row to open its retained summary and findings. A closed campaign is read-only.
 
 ## Read the findings
 
-The indicator cards count **Users with wildcard grants**, **No MFA**, **Stale API keys**, **Expired bindings** and **Service accounts**.
+Open a campaign, then use its **Findings** section. **Campaign** shows the captured count, remaining decisions, dates and certification; these are the facts of that campaign.
 
 | Finding | Risk | Raised when |
 | --- | --- | --- |
@@ -32,15 +36,15 @@ The indicator cards count **Users with wildcard grants**, **No MFA**, **Stale AP
 | `stale_api_key` | medium | An API key was not used for more than 90 days |
 | `expired_binding` | low | A role binding has expired |
 
-Filter with **Findings**: **All findings**, **Awaiting a decision** or **Decided**. Select **View evidence** to see the snapshot captured when the campaign started.
+Filter with **Decision**: **All**, **Awaiting a decision** or **Decided**. Select a finding row to see the snapshot captured when the campaign started and record a decision.
 
 ## Record decisions
 
 Select a decision on the finding: **Keep**, **Reduce**, **Recommend revoke**, **Require MFA** or **Recommend disable**. The Console shows **Access decision recorded**, and a chip shows the decision.
 
-{% hint style="warning" %}
-The Control Plane records every decision other than **Keep** only with a reason. The Access Review page does not collect a reason, so only **Keep** is recorded from the page. The other decisions return `VALIDATION_001` with "Give a reason for any decision other than keep."
-{% endhint %}
+Every decision other than **Keep** requires a reason of 1 to 500 characters. The Console opens a
+reason form before recording that decision. If a campaign has an assigned reviewer, only that person
+can decide its findings. You cannot certify your own access.
 
 ## Act on the findings
 

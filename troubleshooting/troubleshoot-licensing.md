@@ -22,19 +22,19 @@ Find the banner, lock screen or code you see, then follow the fix. Retained data
 
 | Banner | Cause | Fix |
 | --- | --- | --- |
-| **Licensing state unavailable** | The Control Plane cannot confirm licensing authority. Licensed operations pause. License administration stays available. | Open **Management** > **Licensing** and select **Refresh status**. |
-| **Licence tamper suspected** | A clock rollback or an installation binding mismatch. | Restore the system clock and the installation identity, then read the **Enforcement** tab. |
-| **Read-only: your licence is exceeded for {meter}** | Usage exceeded a read-lock meter. You can search and view. Changes are refused with `LICENSE_READ_ONLY`. | Import or activate a license that covers the usage, or wait for the violating days to age out. |
-| **{products} has passed the licence grace window** | The license expired and grace ended. | Import a renewed license. |
-| **{products} is in the licence grace window** | The license expired. Full function continues until grace ends. | Import a renewed license before grace ends. |
-| **Trial licence: N days remaining** | The built-in trial is running. | Import your organization license. |
+| **Licensing state unavailable** | The Control Plane cannot confirm licensing authority. Licensed operations pause. License administration stays available. | Open **Management** > **Licensing** and select **Try again**. |
+| **License tamper suspected** | A clock rollback or an installation binding mismatch. | Restore the system clock and the installation identity, then read the **Enforcement** tab. |
+| **Read-only: your license is exceeded for {meter}** | Usage exceeded a read-lock meter. You can search and view. Changes are refused with `LICENSE_READ_ONLY`. | Import or activate a license that covers the usage, or wait for the violating days to age out. |
+| **{products} has passed the license grace window** | The license expired and grace ended. | Import a renewed license. |
+| **{products} is in the license grace window** | The license expired. Full function continues until grace ends. | Import a renewed license before grace ends. |
+| **Trial license: N days remaining** | The built-in trial is running. | Import your organization license. |
 
 ## Refusals
 
 | Code | Cause | Fix |
 | --- | --- | --- |
 | `FEATURE_NOT_LICENSED` | The feature or product is not in any active license. | Import a license that includes it. |
-| `LICENSE_CAPACITY_EXHAUSTED` | An admission meter, such as the Node or Indexer limit, is used up. | Raise the limit or retire a component. |
+| `LICENSE_CAPACITY_EXHAUSTED` | An admission meter, such as the Forecast feed limit, is used up. | Raise the limit or remove an item. |
 | `LICENSE_READ_ONLY` | The product is read-only. | See the read-only banner above. |
 | `VALIDATION_001` "entitlement product_key '{key}' is not licensable" | The license names a product this release does not offer. | Ask PolarStrike for a license without that product. |
 | `LICENSE_UNKNOWN_SIGNING_KEY` | The document is signed with a key this deployment does not trust. | Select **Import signing-key manifest** on the **Enforcement** tab with the manifest PolarStrike supplied, then import again. |

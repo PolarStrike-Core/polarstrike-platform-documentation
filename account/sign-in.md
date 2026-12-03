@@ -1,5 +1,5 @@
 ---
-description: "Sign in to the Console with a password, single sign-on or a directory account, complete the second factor, and sign out."
+description: "Sign in to the Console with a password, a passkey, single sign-on or a directory account, complete the second factor, and sign out."
 tags: [Platform, Sign-in, MFA]
 publishedAt: "2026-11-20"
 updatedAt: "2026-11-20"
@@ -7,7 +7,7 @@ updatedAt: "2026-11-20"
 
 # Sign in to the Console
 
-The sign-in page, **Sign in to PolarStrike**, offers each method your deployment allows: single sign-on buttons, **Password sign in** and **Directory sign in**.
+The sign-in page, **Sign in to PolarStrike**, offers each method your deployment allows: single sign-on buttons, **Password sign in**, **Sign in with a passkey** and **Directory sign in**.
 
 ## Before you begin
 
@@ -23,6 +23,11 @@ The sign-in page, **Sign in to PolarStrike**, offers each method your deployment
 2. Under **Password sign in**, enter **Email or username** and **Password**.
 3. Select **Sign in**.
 {% endtab %}
+{% tab title="Passkey" %}
+1. Open `/console` at the address passkeys work at. On another address, the page names it.
+2. Select **Sign in with a passkey**.
+3. Follow your browser. The passkey says who is signing in, and no second step follows.
+{% endtab %}
 {% tab title="Single sign-on" %}
 1. Open `/console`.
 2. Select **Continue with {provider name}**. The default provider has the primary button style.
@@ -36,11 +41,13 @@ The sign-in page, **Sign in to PolarStrike**, offers each method your deployment
 {% endtab %}
 {% endtabs %}
 
-**Password sign in** is hidden when the tenant Security Policy turns off local sign-in. **Forgot your password?** appears only when a verified SMTP relay exists.
+A tenant can keep passkeys as the second step only. **Sign in with a passkey** then shows `PASSKEY_SIGN_IN_DISABLED`. **Password sign in** is hidden when the tenant Security Policy turns off local sign-in. **Forgot your password?** appears only when a verified SMTP relay exists.
 
 ## Complete the second factor
 
-When your account has a second factor, the Console opens **Verify your identity** with "Choose how you'd like to confirm it's you."
+When your account has a second factor, the Console opens **Verify your identity**.
+
+With a passkey, select **Use your passkey** and follow your browser. With a code:
 
 1. Choose **Authenticator app**, **Email code** or **Recovery code**. Only the methods your account and policy allow appear.
 2. For **Email code**, select **Send code**. With several sign-in addresses, choose one under **Send the code to:**.

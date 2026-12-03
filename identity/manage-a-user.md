@@ -34,10 +34,10 @@ The user must change it at the next sign-in. A federated account has no local pa
 
 ## Reset MFA
 
-1. Under **MFA**, select **Reset all MFA**. The button appears only when the user has an active factor.
+1. Under **MFA**, select **Reset all MFA**. The button appears only when the user has a method.
 2. Confirm with **Reset MFA**.
 
-All factors and recovery codes are removed. The user must enroll a new factor before satisfying the MFA policy.
+Every passkey, authenticator app, email code and recovery code is removed. The user must set up a new method to satisfy the MFA policy.
 
 ## Revoke sessions
 
