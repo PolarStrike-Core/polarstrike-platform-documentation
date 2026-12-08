@@ -1,32 +1,34 @@
 ---
-description: "Check what a deployment needs before you configure the platform: the installed Control Plane, network paths, a license, email and installers."
+description: "Check what a deployment needs before you set up the platform: the installed Control Plane, network paths, a License, email and installers, and who does what."
 tags: [Platform, Prerequisites]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Before you begin
 
 The platform pages assume an installed Control Plane and a few decisions made in advance. Check each item before you follow [Getting started](getting-started.md).
 
-## Before you begin
+## What the deployment needs
 
-- **An installed Control Plane.** Download the release for your operating system from PolarStrike Cloud and verify it. The Control Plane release includes the compatible Node and Indexer artifacts. See [Download a release](https://polarstrike.com/docs/platform/deployment/downloads) on the PolarStrike website.
-- **A browser that reaches the Control Plane origin.** The Console runs at `/console`, the API at `/api/v1` and the API reference at `/api/docs`, all on the same origin. See [API reference](reference/api.md).
-- **Network paths for Nodes and Indexers.** Each host must reach the Control Plane enrollment URL shown in the Add Node or Add Indexer sheet. See [How enrollment works](concepts/how-enrollment-works.md).
-- **A license decision.** A new deployment runs a 28-day built-in trial of the available products. To keep products running, retrieve your organization license from PolarStrike Cloud. See [Licensing states](concepts/licensing-states.md) and [Product activation](https://polarstrike.com/docs/platform/licensing) on the PolarStrike website.
-- **An SMTP relay.** Invitations, password reset links, email codes and email notifications need a verified relay. See [Configure email delivery](administration/configure-smtp.md).
-- **Published installers.** Add Node and Add Indexer offer only publisher-verified releases that are published on the Control Plane. See [Publish installer artifacts](infrastructure/publish-installers.md).
+| You need | Why | Read |
+| --- | --- | --- |
+| An installed Control Plane | Everything else runs on it. Download the release for your operating system from PolarStrike Cloud and check it before you install it. The release carries the matching Node and Indexer installers. | [Download a release](https://polarstrike.com/docs/platform/deployment/downloads) on the PolarStrike website |
+| A browser that reaches the Control Plane | The Console, the API and the API reference are all served from the Control Plane's own address. | [API reference](reference/api.md) |
+| A network path from each host to the Control Plane | Every Node and Indexer host must reach the enrollment address shown in the **Add Node** or **Add Indexer** sheet. | [How enrollment works](concepts/how-enrollment-works.md) |
+| A License, or a plan for the trial | A new deployment runs a 28-day built-in trial. To keep the products running afterwards, get your organization's License from PolarStrike Cloud. | [Licensing states](concepts/licensing-states.md) |
+| An email relay | Invitations, password reset links, emailed sign-in codes and email notifications need it. | [Configure email delivery](administration/configure-smtp.md) |
+| Published installers | **Add Node** and **Add Indexer** offer only releases that are published on the Control Plane and signed by PolarStrike. | [Publish installer artifacts](infrastructure/publish-installers.md) |
 
 ## Who does what
 
-| Task | Scope | Typical role |
+| Work | Where it happens | Usually done by |
 | --- | --- | --- |
-| First administrator, deployment configuration, license documents, tenant creation and deletion | Platform | Platform administrator with platform roles |
-| Users, groups, roles, identity providers, Nodes, Indexers in a realm | Realm | Realm administrator, for example the built-in `realm_owner` |
-| Notifications, approvals, account settings, Vela | Realm | Every Console user |
+| The first administrator, deployment configuration, the License, email delivery, software, creating and deleting tenants | **Platform administration** | A platform administrator |
+| Users, groups, roles, identity providers, API keys, Nodes and Indexers of one tenant | Inside that tenant | A tenant administrator, for example someone with the built-in **Realm Owner** role |
+| Notifications, approvals, your own account, Vela | Inside your tenant | Everyone |
 
-A permission is written `resource:action`, for example `nodes:manage`. The Console hides a navigation item when you lack its permission, and the Control Plane refuses an action you are not permitted to take. See [Permissions](reference/permissions.md) and [Realms and scopes](concepts/realms-and-scopes.md).
+A permission names one thing a person may do, written as an area and an action, for example `nodes:manage`. The Console hides what you may not use, and the Control Plane refuses an action you are not allowed to take. See [Permissions](reference/permissions.md) and [Realms and scopes](concepts/realms-and-scopes.md).
 
 ## Next steps
 

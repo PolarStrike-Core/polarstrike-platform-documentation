@@ -1,54 +1,54 @@
 ---
-description: "Create a root tenant at platform scope or a child tenant inside the current tenant, and change its name or status."
+description: "Create a tenant in Platform administration, choose its slug and starting status, and find it in the scope menu."
 tags: [Platform, Realms, Tenants]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Create a tenant
 
-A tenant is a realm: a security boundary for identities and their access. **Management** > **Tenants** lists tenants and creates new ones. At platform scope the page lists root tenants. Inside a tenant it lists only the selected tenant.
+A tenant holds one organization's people, hosts and data apart from every other tenant. Platform administrators create tenants in **Platform administration**, on the **Tenants** page.
 
 ## Before you begin
 
-- `realms:read` to open **Tenants**, and `realms:create` to create a tenant. See [Permissions](../reference/permissions.md).
-- The right scope: **Platform** for a root tenant, or the parent tenant for a child tenant. See [Switch realm or platform scope](switch-scope.md).
+- A platform role that may create tenants, for example **Super Admin** or **Platform Operator**. See [Realms and scopes](../concepts/realms-and-scopes.md).
+- **Platform administration** chosen in the scope menu. See [Switch realm or platform scope](switch-scope.md).
+
+## Open the Tenants page
+
+<figure><picture><source srcset="../.gitbook/assets/platform-access-tenants-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-tenants.webp" alt="The Tenants list in Platform administration with search, Create tenant and each tenant with its slug and status"></picture><figcaption><p>Tenants</p></figcaption></figure>
+
+Open the navigation menu and select **Tenants** under **Identity & Access**.
+
+1. **Platform administration** in the scope button confirms that you are working on the deployment. Inside a tenant, the page says **This page belongs to Platform administration** instead.
+2. **Search tenants** finds a tenant by name, slug or status.
+3. **Create tenant** opens the sheet that creates one.
+4. **Status** shows whether people of the tenant can sign in: **Active**, **Suspended** or **Archived**.
+
+Select a tenant to open its sheet with its name, slug, status and attributes.
 
 ## Create the tenant
 
-1. Open **Management** > **Tenants**.
-2. Select **Add tenant**. Inside a tenant the button reads **Add child tenant**.
-3. In **Create tenant**, enter:
-   - **Name**, up to 160 characters.
-   - **Slug**, lowercase letters, numbers and dashes, for example `soc-emea`.
-   - **Status**, **Active** or **Suspended**.
-4. Select **Create tenant**.
+<figure><picture><source srcset="../.gitbook/assets/platform-access-create-tenant-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-create-tenant.webp" alt="The Create tenant sheet with the tenant name, its slug and its starting status"></picture><figcaption><p>Create a tenant</p></figcaption></figure>
 
-At platform scope the page shows **Tenant created**. Inside a tenant it shows **Child tenant created** with "The new tenant belongs to the current tenant. Select it from the realm switcher when access is available."
+1. **Name** is how the tenant appears in the scope menu and across the Console, up to 160 characters.
+2. **Slug** is a short unique name made of lowercase letters, numbers and dashes, for example `research-division`. It cannot be changed later.
+3. **Status** is **Active** to let its people sign in at once, or **Suspended** to prepare the tenant first.
+4. **Create tenant** creates it. A banner confirms it, and the list shows the new tenant.
+
+A new tenant has no users and no hosts yet. Choose it in the scope menu, then add its users and identity providers. See [Add a user](../identity/add-a-user.md) and [Configure OIDC single sign-on](../identity/configure-oidc.md).
 
 {% hint style="info" %}
-A new tenant has no users. To work in it, grant yourself or a realm administrator a role there, then select it in the scope selector. See [Assign a role](../identity/assign-a-role.md).
+To retire a tenant for good, offboard it. A tenant is never archived by changing its status. See [Offboard and delete a tenant](offboard-a-tenant.md).
 {% endhint %}
 
-## Edit the tenant
+## If something goes wrong
 
-You can edit only the tenant you have currently selected, with `realms:update`.
-
-1. Select the tenant row. The detail sheet shows **Name**, **Slug**, **Tenant ID**, **Status** and **Attributes**.
-2. Select **Edit**.
-3. Change **Name** or **Status** (**Active** or **Suspended**).
-4. Select **Save changes**.
-
-Users of a suspended tenant cannot sign in. To retire a tenant for good, offboard it. See [Offboard and delete a tenant](offboard-a-tenant.md).
-
-## Errors
-
-| Code or message | Meaning |
-| --- | --- |
-| `REALM_SLUG_TAKEN` | Another realm already uses this slug. Choose a different slug. |
-| "Enter a name and a lowercase, dash-separated slug." | The name or slug is missing or malformed. |
-| "Use the realm lifecycle action to retire a realm. Editable status is active or suspended." | Archiving happens only through offboarding. |
-| `FORBIDDEN` | You tried to create a root tenant from inside a realm, or a child of a realm you have not selected. |
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Enter a name and a lowercase, dash-separated slug of up to 160 characters each.** | The name or the slug is missing, too long, or the slug has other characters. | Use only lowercase letters, numbers and single dashes in the slug. |
+| A message that the slug is already taken | Another tenant already uses this slug. | Choose a different slug. |
+| **This page belongs to Platform administration** | You are inside a tenant. | Choose **Platform administration** in the scope menu. |
 
 ## Next steps
 

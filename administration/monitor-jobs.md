@@ -1,49 +1,59 @@
 ---
-description: "Follow background jobs such as enrollment, updates and imports, read their events and artifacts, queue a job, and cancel a waiting one."
+description: "Follow the background jobs of a tenant or of the platform, queue a job, cancel one that waits, and check the Control Plane's background workers."
 tags: [Platform, Administration, Jobs]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Monitor background jobs
 
-**Management** > **Jobs** lists background jobs, such as enrollment, updates and imports, with their status and event history. It also shows the supervised Control Plane background workers.
+**Administration**, **Jobs** lists the background jobs, such as enrollments, updates and imports, with their status and history. Its **Background workers** tab shows the workers the Control Plane runs on its own.
 
-## Before you begin
+## Read the jobs
 
-- `jobs:read` in the scope you view, `jobs:manage` to queue or cancel a job, and `jobs:cross_realm` for jobs of other realms. Background workers need platform `monitoring:read`. See [Permissions](../reference/permissions.md).
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-jobs-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-jobs.webp" alt="The Jobs page listing background jobs with their type, tenant, status, progress, creation and finish time"></picture><figcaption><p>Jobs</p></figcaption></figure>
 
-## Read the jobs table
+Each row shows the job's **Type**, **Tenant**, **Status**, **Progress**, and when it was **Created** and **Finished**.
 
-1. Open **Management** > **Jobs** and choose **Current tenant** or **Platform**.
-2. Filter by status: `queued`, `running`, `paused`, `succeeded`, `failed` or `cancelled`, or search the page.
-3. Page with **Newer jobs**, **Older jobs** and **Latest jobs**. Filters apply to the current page.
+1. **Background workers**: the workers of the Control Plane, with their status, how often they run, their failures, and their last success and last error.
+2. **Scope**: shows the jobs of the **Current tenant**, of the **Platform**, or both.
+3. **Status**: keeps the jobs that are queued, running, paused, succeeded, failed or cancelled.
+4. **New job**: queues a job. See [Queue a job](#queue-a-job).
 
-The table shows each job's **Type**, **Tenant**, **Status**, **Progress**, **Created** and **Finished** time. Select a row to open its detail panel, with **Events** and **Artifacts**. Select **Download** to save an artifact.
+Select a job to open it. It shows its attempts, when it is scheduled, its events, and the files it produced, which you can download.
 
 ## Queue a job
 
-1. Select **New job**.
-2. Choose the **Job type**, for example **Rematerialize content packs** (`content_packs.rematerialize`).
-3. Enter the **Target tenant ID** and the job's own parameters.
-4. Set **Priority** (High, Normal or Low), **Attempts** (1 to 20) and **Run in (s)**.
-5. Select **Queue job**.
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-new-job-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-new-job.webp" alt="The New job sheet with Rematerialize content packs chosen as the job type, its priority, attempts and start delay, and the Queue job button"></picture><figcaption><p>Queue a job</p></figcaption></figure>
+
+1. **Job type**: the work to run, for example **Rematerialize content packs**. A job type that runs for the platform says so. A job for a tenant asks for the **Target tenant ID**, and some types ask for their own values below.
+2. **Priority**: **High** or **Normal**.
+3. **Attempts**: how often a worker tries after a failure, from 1 to 20.
+4. **Start in (seconds)**: postpones the first attempt.
+5. **Queue job**: queues the job.
 
 ## Cancel a waiting job
 
-Open a `queued` or `paused` job and select **Cancel job**, then confirm. Effects completed by earlier attempts remain recorded. A running job cannot be cancelled.
+Open a queued or paused job and select **Cancel job**, then confirm. What earlier attempts already did stays recorded. A running job cannot be cancelled.
 
-## Background workers
+## Who can do what
 
-**Background workers** lists each Control Plane worker with its **Status**, **Cadence**, **Ticks**, **Failures**, **Last success** and **Last error**.
-
-## Errors
-
-| Code | Meaning |
+| You want to | Permission |
 | --- | --- |
-| `JOB_QUOTA_EXCEEDED` | Too many jobs are queued. Wait for some to finish. |
-| `CONFLICT` "job cannot be cancelled from status '{status}'" | Only a queued or paused job can be cancelled. |
-| `FORBIDDEN` | You lack job access in this scope. |
+| See jobs in the scope you work in | `jobs:read` |
+| Queue or cancel a job | `jobs:manage` |
+| Queue or see jobs of other tenants | `jobs:cross_realm` |
+| See background workers | `monitoring:read` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| "Select platform scope for this control-plane job." | That job type runs for the platform. | Switch to Platform administration, then queue it. |
+| "Cross-tenant enqueue access is required for tenant work." | The job runs in another tenant. | Ask for access to other tenants' jobs, or queue it from that tenant. |
+| "Enter a valid target tenant ID." | The tenant ID is not complete. | Copy it from tenant management. |
+| **Cancel job** cannot be selected | The job is already running or finished. | Wait for it to finish. |
+| "Job request awaiting confirmation" | The Console did not hear back after queuing. | Select **Check receipt** before you queue the job again. |
 
 ## Next steps
 

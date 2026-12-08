@@ -1,79 +1,113 @@
 ---
-description: "Create a Node Policy with the roles a host runs, configure each product's role settings, and publish it to Nodes, at once or in staged batches."
+description: "Create a Node Policy with the roles a host runs, set each role's settings, and publish it to its Nodes at once or in staged batches."
 tags: [Platform, Infrastructure, Node Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Create and publish a Node Policy
 
-A Node Policy is the configuration a Node runs: its roles and every role's settings. The Control Plane owns it. A Node fetches its resolved policy, renders its managed `polarstrike-node.toml` and applies it. Edits made on the host are reverted.
+A Node Policy is everything a Node runs: its roles and the settings of each role. The Control Plane keeps it, every Node fetches its own policy and applies it, and changes made on the host are put back. Saving changes nothing on a Node: only publishing does.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| See every Node Policy | [Find a Node Policy](#find-a-node-policy) |
+| Start a new policy | [Create the policy](#create-the-policy) |
+| Change what a policy sets | [Edit and save a draft](#edit-and-save-a-draft) |
+| Send a change to the Nodes | [Publish to Nodes](#publish-to-nodes) |
+| Send it to a few Nodes at a time | [Publish in staged batches](#publish-in-staged-batches) |
+| Go back to an earlier revision | [Restore an earlier revision](#restore-an-earlier-revision) |
 
-- `nodes:read` to open Node Policies, `nodes:manage` to create and save one, and `policies:activate` to publish. See [Permissions](../reference/permissions.md).
-- A license for each product whose roles the policy includes. A role appears only when its product is licensed. See [Licensing states](../concepts/licensing-states.md).
-- The roles you need and the pairs that cannot share a host. See [Node roles](../reference/node-roles.md).
+## Find a Node Policy
+
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-node-policies-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-node-policies.webp" alt="The Node Policies tab with four Node Policies, their description, status, number of Nodes and revision"></picture><figcaption><p>Node Policies</p></figcaption></figure>
+
+Open **Infrastructure**, **Nodes** and select the **Node Policies** tab. Each row shows the policy's description, **Status**, how many **Nodes** run it and its **Revision**, which grows by one with each save.
+
+1. **Status**: shows only the policies in the states you pick. Only an active policy with published roles can be chosen for a Node.
+2. **Create node policy**: starts a new policy. See [Create the policy](#create-the-policy).
+3. **Policy name**: opens the policy editor.
+
+A policy that Nodes use, or the default policy, cannot be deleted. Reassign its Nodes first.
 
 ## Create the policy
 
-1. Open **Infrastructure** > **Nodes** and select the **Node Policies** tab.
-2. Select **Create node policy**.
-3. Under **Node roles**, include each product card you need. A product that cannot share a host with an included one shows **Not with {product}**. Select **Compatibility** to see the full matrix.
-4. Enter **Name**, and optionally **Description**, **Environment** and **Log level**.
-5. Select **Create policy**.
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-node-policy-create-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-node-policy-create.webp" alt="The Create node policy sheet with Frontier included, Polaris marked as not able to share the host, the compatibility matrix button, the policy name and the Create policy button"></picture><figcaption><p>Create a Node Policy</p></figcaption></figure>
 
-<figure><picture><source srcset="../.gitbook/assets/platform-node-policies-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-node-policies.png" alt="The Node Policies tab with the realm's Node Policies, their status, assigned Nodes and revision"></picture><figcaption><p>Node Policies with their status and revision.</p></figcaption></figure>
+1. **Node roles**: tick a role on the card of each product the host serves. Ticking one includes the whole card with all its roles, and the card reads **Included**. A product appears only when the License covers it.
+2. **Compatibility**: opens **Role compatibility**, which shows which products can share one host.
+3. **Not with**: a card that cannot share a host with one you included names the product that blocks it, and cannot be ticked.
+4. **Name**: the policy name, for example `edge-gateways`. **Description**, **Environment** and **Log level** are optional.
+5. **Create policy**: creates the policy. Then open it to set what it does.
 
-For one host that collects Atlas Telemetry, scans with Keystone and protects AI traffic, include Atlas, Keystone and Frontier. The policy then runs `collector`, `scanner`, `gateway`, `engine` and `ingestor`.
+For one host that collects Atlas Telemetry, scans for Keystone and guards AI traffic, include Atlas, Keystone and Frontier. The policy then runs the collector, scanner, gateway, engine and ingestor roles. See [Node roles](../reference/node-roles.md).
 
-## Configure the policy
+## Edit and save a draft
 
-Open the policy. The editor has the tab **Core** first, then one tab per included product.
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-node-policy-editor-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-node-policy-editor.webp" alt="The Node Policy editor with its sections grouped under Core and each included product, and the Publication reports, Revision history, Staged rollouts, Publish and Save draft buttons"></picture><figcaption><p>The Node Policy editor</p></figcaption></figure>
 
-| Tab | Sections |
+1. **Core**: the sections every Node has, at the top of the section list. A group follows for each included product, with the settings of its roles.
+2. **Publication reports**: which Nodes report the published revision.
+3. **Revision history**: earlier revisions and their restoration.
+4. **Staged rollouts**: publishes to a few Nodes at a time.
+5. **Publish to**: sends the saved draft to the Nodes. The button names its targets.
+6. **Save draft**: saves your changes as a new draft revision. **Discard changes** beside it drops them.
+
+| Group | Sections |
 | --- | --- |
-| **Core** | **Information**, **Core Runtime**, **Request Limits**, **Updates**, **Tamper Protection**, **Usage**, **History** |
-| **Atlas** | **Collector** |
-| **Keystone** | **Scanner** |
-| **Frontier** | **Gateway Controls**, **Behavioral Circuit**, **Resilience**, **Engine & Models**, **East-west TLS**, **Ingestor** |
+| **Core** | **Information** (name, roles and environment), **Core Runtime** (Telemetry, collection and sync), **Request Limits**, **Updates** (how the Nodes take new versions), **Tamper Protection**, **Usage** (where the policy is assigned) and **History** (its change trail). |
+| **Atlas** | The collector role. |
+| **Keystone** | The scanner role. |
+| **Frontier** | **Gateway Controls**, **Behavioral Circuit**, **Resilience**, **Engine & Models**, **Ingestor** and **East-west TLS**. |
 
-In **Updates**, **Mode** is `manual`, `security_only`, `minor_and_security`, `latest` or `pinned`. **Tamper Protection** offers "Require an uninstall token to remove assigned Nodes". Host-specific values such as bind addresses are set on each Node, not in the policy.
+In **Updates**, **Mode** decides which new versions the Nodes take by themselves, from none (`manual`) to every one (`latest`), or one **Pinned version**. **Channel**, **Maintenance window**, **Max parallel nodes** and **Drain timeout (s)** shape when and how fast they update. In **Tamper Protection**, **Require an uninstall token to remove assigned Nodes** stops anyone removing the software from a host without an uninstall token.
 
-Select **Save draft**. Saving creates a draft revision and changes no running Node.
+Values that belong to one host, such as its bind addresses, are set on the Node, never in the policy. Publish and history buttons stay unavailable while you have unsaved changes.
 
 ## Publish to Nodes
 
-1. Select **Publish to nodes**.
-2. In **Review publication: {name}**, read **Policy field changes** and **Intended targets**.
+1. Select **Publish to** followed by the targets.
+2. In **Review publication**, read **Policy field changes**, every value that changes, and **Intended targets**, every Node that receives the new revision.
 3. Select **Publish reviewed change**.
 
-The bar reads **Publishing / observing…**, then reports how many fresh target reports match the published revision. **Publication reports** shows the details.
+The bar reports how many targets already run the new revision. **Publication reports** shows each Node's answer.
 
 {% hint style="success" %}
-On **Infrastructure** > **Nodes**, each target Node shows the new revision in **Node policy** and **Reported applied** in **Policy application**.
+On **Infrastructure**, **Nodes**, each target shows the new revision under **Node policy** and **Reported applied** under **Policy application**.
 {% endhint %}
 
 ## Publish in staged batches
 
-1. Select **Staged rollouts**.
-2. Set **Targets per batch** (1 to 1000) and **Stabilization (seconds)** (0 to 86400).
-3. Select **Review and start rollout**, then **Start reviewed rollout**.
-4. After each batch, check the reports, enter a **Reason for the next action** and select **Advance one batch**. **Pause releases**, **Resume releases** and **Withdraw staged changes** are available at each step.
+1. Save the draft, then select **Staged rollouts**.
+2. Set **Targets per batch**: how many Nodes receive the revision in each batch, from 1 to 1000.
+3. Set **Stabilization (seconds)**: how long each batch must report the new revision before the next one may start, up to one day.
+4. Select **Review and start rollout**. The same review as a publication opens. Select **Start reviewed rollout** to release the first batch.
+
+**Active rollouts**, in the same dialog, lists the rollouts of the policy; **Include completed** adds the finished ones.
+
+After each batch, check the reports, enter the reason and select **Advance one batch**. **Pause releases**, **Resume releases** and **Withdraw staged changes** are there at every step.
 
 ## Restore an earlier revision
 
-Select **Revision history**, choose a revision, select **Review restoration**, then **Restore reviewed draft**. The restored revision becomes a new draft. Publish it to apply it.
+Select **Revision history**, choose a revision, select **Review restoration**, then **Restore reviewed draft**. The old revision becomes a new draft. Publish it to send it to the Nodes.
 
-## Errors
+## Who can do what
 
-| Code or message | Meaning |
+| You want to | Permission |
 | --- | --- |
-| `VALIDATION_001` "{A} and {B} cannot run on the same Node" | Two included products cannot share a host. |
-| `CONFLICT` "policy revision changed; reload the policy and review your changes before saving" | Someone saved a newer revision. Discard changes to load it. |
-| `CONFLICT` "deactivate the policy before changing its Node role" | Roles of an active policy cannot change in place. |
-| `POLICY_NODE_PRODUCT_MISMATCH` | A Node does not run the product the policy targets. |
-| `PRODUCT_SOFT_LOCKED` | The product is read-only under the license. |
+| See Node Policies | `nodes:read` |
+| Create a policy and save drafts | `nodes:manage` |
+| Publish, stage or restore | `policies:activate` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| Two products cannot run on the same Node | You included products that cannot share a host. | Remove one card, or use two policies on two hosts. Select **Compatibility** to check. |
+| "A newer revision is available. Discard changes to load it, then review before saving." | Someone saved the policy after you opened it. | Select **Discard changes**, then make your change again on the newest revision. |
+| A role cannot change on an active policy | The roles of a policy in use cannot change in place. | Create a new policy with the roles you need and assign it to the Nodes. |
+| A product's sections are read-only | The License keeps that product read-only. | See [Troubleshoot licensing](../troubleshooting/troubleshoot-licensing.md). |
+| A target never reports the new revision | The Node is offline, or could not apply a part of the policy. | Open the Node's **Policy** section. See [Manage a Node](manage-a-node.md). |
 
 ## Next steps
 

@@ -1,70 +1,70 @@
 ---
-description: "Read notifications from every product in the bell and the notification center, act on them, and mark, select or dismiss them."
+description: "Read every product's notifications in one inbox: use the bell, open a notification in the reading pane, act on it, and mark or dismiss notifications."
 tags: [Platform, Notifications]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Read and manage notifications
 
-Every product sends its notifications to one inbox. The bell in the top bar shows the newest ones. The notification center at `/console/notifications` shows them all, with a reading pane and the notification's actions.
+Every product sends its notifications to one inbox. The bell in the top bar shows the newest ones, and the notification inbox shows them all, with a reading pane and each notification's buttons.
 
-## Before you begin
-
-- `notifications:read` to list notifications, and `notifications:manage` to mark them read or unread and to dismiss them. See [Permissions](../reference/permissions.md).
+| You want to | Read |
+| --- | --- |
+| Glance at what is new | [Use the bell](#use-the-bell) |
+| Read, search and filter every notification | [Use the inbox](#use-the-inbox) |
+| Answer a notification | [Act on a notification](#act-on-a-notification) |
+| Tidy the inbox | [Mark and dismiss](#mark-and-dismiss) |
 
 ## Use the bell
 
-The bell shows the number of unread notifications, up to **99+**. Select it to open **Notifications**:
+The bell shows how many notifications are unread. Select it to see the newest ones:
 
 - Switch between **All** and **Unread**.
-- Select **Mark as read** on an entry, or **Mark all read** for every entry.
-- Select an entry to open it in the notification center.
-- Select **Open notification center**, or the gear **Notification settings**.
+- Select **Mark as read** on one, or **Mark all read** for all of them.
+- Select one to open it in the inbox, or open the inbox or **Notification settings**.
 
-The feed refreshes every 20 seconds. A new unread notification also appears as a toast: an error toast for `critical` severity, a warning toast for `warning`, an info toast otherwise. A notification meant for the banner appears under the top bar instead, until you mark it read.
+A new notification also appears for a moment at the edge of the screen. A notification meant for everyone can appear as a banner under the top bar until you read it.
 
-## Use the notification center
+## Use the inbox
 
-1. Open the bell and select **Open notification center**, or open **Notifications** in the navigation.
-2. Choose a view: **All**, **Unread**, **Action needed** or **Read**. **Action needed** holds notifications with pending actions.
-3. Search with **Search notifications**, and filter by **Product**, **Category** or **Severity**.
-4. Select a notification. It opens in the reading pane and is marked read.
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-notification-center-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-notification-center.webp" alt="The notification inbox with its views, search and filters, the list of notifications, and the selected notification open in the reading pane"></picture><figcaption><p>The notification inbox</p></figcaption></figure>
 
-The reading pane shows the full notification: its headline, its content blocks and its buttons. See [Rich notification content](../reference/rich-notifications.md).
+Open the bell and select the inbox, or open **Notifications** in the navigation.
 
-<figure><picture><source srcset="../.gitbook/assets/platform-notification-center-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-notification-center.png" alt="The notification center with the All, Unread, Action needed and Read views, the notification list and the reading pane"></picture><figcaption><p>The notification center with a notification open in the reading pane.</p></figcaption></figure>
+1. **All**: the first of the views. **Unread**, **Action needed** for notifications that wait for an answer, and **Read** follow. Under them, **Search notifications** finds a notification by its words, and the **Product**, **Category** and **Severity** filters narrow the list.
+2. **Control Plane maintenance on Saturday**: a notification. Select one to open it in the reading pane beside the list, with its headline, its content and its buttons. Opening an unread notification marks it read. See [Rich notification content](../reference/rich-notifications.md).
+3. **Acknowledge**: one of the notification's buttons. See [Act on a notification](#act-on-a-notification).
+
+**Notification settings**, the gear at the top right, opens your notification preferences. See [Set your notification preferences](notification-preferences.md).
 
 ## Act on a notification
 
-A notification can carry up to six buttons. A button can open a Console page or an allowed external link, run a Control Plane command, acknowledge, dismiss, or snooze the notification. A snoozed notification leaves your feed and returns unread at the chosen time. A danger button that has no confirmation of its own asks "{label}?" first, because it runs on the Control Plane and cannot be undone from the Console.
+A notification can carry up to six buttons. A button can open a Console page or an allowed external link, run an action on the platform, acknowledge, dismiss, or snooze the notification. A snoozed notification leaves your feed and comes back unread at the time you chose. A button marked as dangerous asks you to confirm first, because what it runs cannot be undone from the Console.
 
-## Mark, select and dismiss
+## Mark and dismiss
 
-- **Mark read** and **Mark unread** change the state of the open notification.
-- Tick rows, or select every row with the header checkbox, then use **Mark read**, **Mark unread** or **Dismiss** from the bulk toolbar.
+- **Mark read** and **Mark unread** change the open notification.
+- Tick notifications, or tick them all with the box at the top of the list, then choose **Mark read**, **Mark unread** or **Dismiss** for all of them at once.
 - **Dismiss** removes a notification from your feed for good. There is no undo.
 
-## Keyboard shortcuts
+**Keyboard shortcuts**, at the top of the inbox, lists the keys: J and K move to the next and previous notification, Enter opens it, U marks it read or unread, X ticks it, Esc goes back to the list, and / moves to the search.
 
-| Keys | Action |
+## Who can do what
+
+| You want to | Permission |
 | --- | --- |
-| `J` or Down | Next notification |
-| `K` or Up | Previous notification |
-| `Enter` | Read the selected notification |
-| `U` | Mark read or unread |
-| `X` | Select for a bulk action |
-| `Esc` | Back to the list |
-| `/` | Search notifications |
+| See notifications | `notifications:read` |
+| Mark notifications read or unread, and dismiss them | `notifications:manage` |
 
-## Errors
+## If something goes wrong
 
-| Code | Meaning |
-| --- | --- |
-| `NOTIFICATION_ACTION_IN_PROGRESS` | Another press of the same button is running. |
-| `NOTIFICATION_ACTION_NOT_FOUND` | The action does not exist, or the notification is not visible to you. |
-| `NOTIFICATION_ACTION_SHARED_AUDIENCE` | Acknowledge, dismiss and snooze are not available on a notification sent to the whole tenant. |
-| `NOTIFICATION_LINK_HOST_NOT_ALLOWED` | The external link points to a host that is not allowed. |
+| You see | Why | What to do |
+| --- | --- | --- |
+| A button does nothing the second time | The first press is still running. | Wait until it finishes. |
+| **Acknowledge**, **Dismiss** or **Snooze** is refused | The notification was sent to the whole tenant, so one person cannot answer it for everyone. | Act on what it describes instead. |
+| An external link is refused | The link points to a site that is not allowed. | Ask the sender for a link to an allowed site. |
+| "No notification matches these filters." | The filters or the search hide every notification. | Clear the search, or show every value of each filter. |
 
 ## Next steps
 

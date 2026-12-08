@@ -1,47 +1,65 @@
 ---
-description: "Grant a role to a user or a group in the current realm, and remove a role assignment."
+description: "Give a role to a user or a group in the current tenant from the role's page, and remove an assignment."
 tags: [Platform, Identity, Roles]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Assign a role
 
-You assign roles from the role's own page. The **Assigned to** table there lists every user and group that holds the role and who manages each grant.
+You give a role to people from the role's own page. Its **Assigned by** section lists every user and group that holds the role, and who manages each grant. A role given to a group reaches every member of that group.
 
 ## Before you begin
 
-- `roles:read` to open the role, and `role_bindings:manage` to read and change its assignments. See [Permissions](../reference/permissions.md).
 - The role, built-in or custom. See [Create a custom role](create-a-role.md).
-- The user or group, in the current realm. See [Add a user](add-a-user.md) and [Create a group](create-a-group.md).
+- The user or group, in the current tenant. See [Add a user](add-a-user.md) and [Create a group](create-a-group.md).
+
+## Who can do what
+
+| Action | Permission |
+| --- | --- |
+| Open a role | `roles:read` |
+| Assign a role or remove an assignment | `role_bindings:manage` |
+
+## Open the role
+
+<figure><picture><source srcset="../.gitbook/assets/platform-access-role-detail-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-role-detail.webp" alt="A role page with its permission, domain, assignment and high-risk counts, the Assigned by section with Assign role, and the role actions menu"></picture><figcaption><p>A role and who holds it</p></figcaption></figure>
+
+In the navigation menu, under **Identity & Access**, select **Roles**, then the role.
+
+1. **Assignments** counts the users and groups that hold the role.
+2. **High-risk** counts the high and critical permissions the role grants. Give such a role to as few people as you can.
+3. **Administrator**, under **Managed by**, marks a grant made here. **Assigned by** lists each **Subject** that holds the role, with its **Type** and **Scope**. A grant that single sign-on or a directory makes names that provider instead.
+4. **Role actions** offers **Clone**, and **Delete role** for a custom role.
+5. **Assign role** gives the role to another user or group.
 
 ## Assign the role
 
-1. Open **Management** > **Roles** and select the role.
-2. In **Assigned to**, select **Assign**.
-3. In **Assign role**, choose the **Subject type**: **User** or **Group**.
-4. Choose the subject in **Choose a user** or **Choose a group**.
-5. Select **Assign**.
+<figure><picture><source srcset="../.gitbook/assets/platform-access-assign-role-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-assign-role.webp" alt="The Assign role dialog with the subject type, the user to choose and Assign"></picture><figcaption><p>Assign the role</p></figcaption></figure>
 
-The Console binds the role at tenant scope, so it applies to the whole current realm. A group assignment reaches every member of the group.
+Select **Assign role**. A dialog opens.
+
+1. **Subject type** is **User** or **Group**.
+2. **User** or **Group** picks who gets the role. Type to search.
+3. **Assign** gives the role. It applies to the whole current tenant, at once.
 
 ## Remove an assignment
 
-1. In **Assigned to**, find the subject.
-2. Select **Remove** and confirm with **Remove**.
+1. In **Assigned by**, find the user or group.
+2. Select the bin icon at the end of the row, then confirm with **Remove**.
 
-The subject loses the access the role granted. A grant managed by an identity provider shows **{KIND} provider** in **Managed by** and cannot be removed here: "Change the identity provider mapping or directory membership to remove this grant."
+They lose the access the role gave them, at once. A grant made by single sign-on or a directory cannot be removed here: its bin icon is greyed out. Change the provider's mapping or the person's directory membership instead.
 
-## Errors
+## If something goes wrong
 
-| Code | Meaning |
-| --- | --- |
-| `PRIVILEGE_ESCALATION_DENIED` | The role grants a permission you do not hold. The Console shows **The service refused this grant**. |
-| `NOT_FOUND` | The subject is not in this realm. |
-| `CONFLICT` "This grant is managed by an identity provider." | Change the provider mapping or directory membership, or disable the account. |
+| You see | Why | What to do |
+| --- | --- | --- |
+| **You cannot grant roles or permissions you do not hold yourself.** | The role grants a permission you do not have. | Ask someone who holds every permission of the role. |
+| **Assign role** is greyed out | You lack the permission to assign roles. Point at the button to read why. | Ask an administrator. |
+| **Change the identity provider mapping or directory membership to remove this grant.** | Single sign-on or a directory made the grant. | Change the mapping in the provider, or disable the account. See [Configure OIDC single sign-on](configure-oidc.md). |
 
 ## Next steps
 
 - [Create a group](create-a-group.md)
 - [Run an access review](run-an-access-review.md)
-- [Permissions](../reference/permissions.md)
+- [See who has access](access-overview.md)

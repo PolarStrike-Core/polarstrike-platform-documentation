@@ -1,0 +1,943 @@
+# Screenshots for the Platform space, second half: Infrastructure, Administration, notifications,
+# approvals and Vela. Captured by scripts/docs/capture_docs_screenshots.py (each entry also writes
+# its -dark twin). Mocks live in .capture/.
+
+# Enroll and manage Nodes. The Node list and the Node page use mocked Nodes: the stack has one Node
+# and it is offline. Add Node mocks the token call so no token is created.
+- file: platform-ops-nodes-list.webp
+  route: /console/infrastructure/nodes?tab=nodes
+  wait_for: "table tbody tr"
+  mocks:
+    - {match: "**/api/v1/nodes", file: .capture/ops-nodes.json}
+  steps: [{wait_ms: 1500}]
+  callouts:
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=button[name='Add Node']", side: top}
+    - {target: "role=link[name='fin-collector-01']", side: left}
+    - {target: "role=columnheader[name=/^Policy application/] >> :text-is('Policy application')", side: top}
+    - {target: "role=columnheader[name=/^Health/] >> :text-is('Health')", side: top}
+  alt: "The Nodes tab listing five Nodes with their roles, host, version, Node Policy, policy application, health, reported config state, status and last heartbeat"
+  caption: "The Nodes list"
+- file: platform-ops-node-page.webp
+  route: /console/infrastructure/nodes/4c5150a6-a08e-4074-821b-7c91c2b07474
+  wait_for: "main h1"
+  mocks:
+    - {match: "**/api/v1/nodes", file: .capture/ops-nodes.json}
+    - {match: "**/api/v1/nodes/4c5150a6-a08e-4074-821b-7c91c2b07474", file: .capture/ops-node.json}
+    - {match: "**/api/v1/nodes/4c5150a6-a08e-4074-821b-7c91c2b07474/monitoring", file: .capture/ops-node-monitoring.json}
+  steps: [{wait_ms: 2500}]
+  callouts:
+    - {target: "role=button[name='Node actions']", side: left}
+    - {target: "main >> :text-is('Healthy') >> nth=0", side: right}
+    - {target: "main >> :text-is('Synced') >> nth=0", side: right}
+    - {target: "main >> role=link[name='Local Atlas Keystone Frontier'] >> nth=0", side: right}
+    - {target: ":text-is('Overview') >> visible=true", side: right}
+    - {target: "main >> role=button[name='Edit']", side: left}
+  alt: "A Node's page with its status, the vitals band for health, uptime, configuration, policy and last heartbeat, the section list and the Overview section"
+  caption: "A Node's page"
+- file: platform-ops-node-actions.webp
+  route: /console/infrastructure/nodes/4c5150a6-a08e-4074-821b-7c91c2b07474
+  wait_for: "main h1"
+  mocks:
+    - {match: "**/api/v1/nodes", file: .capture/ops-nodes.json}
+    - {match: "**/api/v1/nodes/4c5150a6-a08e-4074-821b-7c91c2b07474", file: .capture/ops-node.json}
+    - {match: "**/api/v1/nodes/4c5150a6-a08e-4074-821b-7c91c2b07474/monitoring", file: .capture/ops-node-monitoring.json}
+  steps: [{wait_ms: 2000}, {click: "role=button[name='Node actions']"}, {wait_for: "role=menu"}, {wait_ms: 500}]
+  callouts:
+    - {target: "role=menuitem[name=/^Rename/]", side: left}
+    - {target: "role=menu >> :text-is('Edit roles')", side: left}
+    - {target: "role=menuitem[name=/^Service commands/]", side: left}
+    - {target: "role=menuitem[name=/^Update/]", side: left}
+    - {target: "role=menuitem[name=/^View audit/]", side: left}
+    - {target: "role=menu >> :text-is('Disable')", side: left}
+    - {target: "role=menuitem[name=/^Revoke access/]", side: left}
+    - {target: "role=menu >> :text-is('Revoke and remove')", side: left}
+  alt: "The Actions menu of a Node: Rename, Edit roles, Service commands, Update, View audit in Discover, Disable, Revoke access and Revoke and remove"
+  caption: "The Actions menu of a Node"
+- file: platform-ops-add-node.webp
+  route: /console/infrastructure/nodes?tab=nodes
+  wait_for: "table tbody tr"
+  mocks:
+    - {match: "**/api/v1/nodes", file: .capture/ops-nodes.json}
+    - {match: "**/api/v1/nodes/releases?*", file: .capture/ops-node-releases.json}
+    - {match: "**/api/v1/nodes/releases/*/installation", file: .capture/ops-node-install-plan.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens", file: .capture/ops-enrollment-token.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens/*/status", file: .capture/ops-enrollment-status.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens/*/revoke", file: .capture/ops-enrollment-token-removed.json}
+  steps:
+    - click: "role=button[name='Add Node']"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+    - click: "role=dialog >> [role=combobox]:has-text('Choose a node policy')"
+    - click: "role=option[name=/Local Atlas Keystone Frontier/]"
+    - wait_ms: 3000
+  callouts:
+    - {target: "role=dialog >> [role=combobox]:has-text('Local Atlas Keystone Frontier')", side: left}
+    - {target: "role=dialog >> #initial-upstream-url", side: left}
+    - {target: "role=dialog >> [role=combobox]:has-text('Default group')", side: top}
+    - {target: "role=dialog >> #add-node-os", side: left}
+    - {target: "role=dialog >> #add-node-format", side: top}
+    - {target: "role=dialog >> #add-node-version", side: top}
+  alt: "The Add Node sheet with a Node Policy chosen, the optional upstream URL and Node group, and the operating system, package and version of the host"
+  caption: "Add Node: placement and package"
+- file: platform-ops-add-node-command.webp
+  route: /console/infrastructure/nodes?tab=nodes
+  wait_for: "table tbody tr"
+  mocks:
+    - {match: "**/api/v1/nodes", file: .capture/ops-nodes.json}
+    - {match: "**/api/v1/nodes/releases?*", file: .capture/ops-node-releases.json}
+    - {match: "**/api/v1/nodes/releases/*/installation", file: .capture/ops-node-install-plan.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens", file: .capture/ops-enrollment-token.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens/*/status", file: .capture/ops-enrollment-status.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens/*/revoke", file: .capture/ops-enrollment-token-removed.json}
+  replace:
+    - ["http://127.0.0.1:8090", "https://cp.example.com:8443"]
+  steps:
+    - click: "role=button[name='Add Node']"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+    - click: "role=dialog >> [role=combobox]:has-text('Choose a node policy')"
+    - click: "role=option[name=/Local Atlas Keystone Frontier/]"
+    - wait_ms: 3000
+    - scroll: "role=dialog >> :text-is('Waiting for Node to connect…')"
+    - wait_ms: 500
+  callouts:
+    - {target: "role=dialog >> role=button[name='Show enrollment token']", side: left}
+    - {target: "role=dialog >> role=link[name=/^Download/]", side: left}
+    - {target: "role=dialog >> role=button[name=/^Copy/] >> nth=0", side: left}
+    - {target: "role=dialog >> :text-is('Waiting for Node to connect…')", side: left}
+    - {target: "role=dialog >> role=button[name='Cancel']", side: top}
+  alt: "The lower part of the Add Node sheet: the one-time enrollment token, the package download, the join command to copy and the wait for the Node to connect"
+  caption: "Add Node: join command and wait"
+- file: platform-ops-node-policies.webp
+  route: /console/infrastructure/nodes?tab=policies
+  wait_for: "table tbody tr"
+  replace:
+    - [" Seeded by scripts/e2e/seed/nodes.ps1.", ""]
+    - ["Local stack composed Node: Atlas collector, Keystone scanner and Frontier gateway. Created by scripts/e2e/start-local-stack.ps1.", "One host that collects for Atlas, scans for Keystone and guards AI traffic for Frontier."]
+  steps: [{wait_ms: 1500}]
+  callouts:
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=button[name='Create node policy']", side: top}
+    - {target: "role=link[name='Local Atlas Keystone Frontier']", side: left}
+  alt: "The Node Policies tab with four Node Policies, their description, status, number of Nodes and revision"
+  caption: "Node Policies"
+- file: platform-ops-node-policy-create.webp
+  route: /console/infrastructure/nodes?tab=policies
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='Create node policy']"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+    - click: "role=dialog >> role=checkbox[name='gateway']"
+    - fill: ["role=dialog >> role=textbox[name=/^Name/]", "edge-gateways"]
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> :text-is('Node roles')", side: left}
+    - {target: "role=dialog >> role=button[name=/^Compatibility/]", side: left}
+    - {target: "role=dialog >> :text-matches('^Not with')", side: right}
+    - {target: "role=dialog >> role=textbox[name=/^Name/]", side: left}
+    - {target: "role=dialog >> role=button[name='Create policy']", side: top}
+  alt: "The Create node policy sheet with Frontier included, Polaris marked as not able to share the host, the compatibility matrix button, the policy name and the Create policy button"
+  caption: "Create a Node Policy"
+- file: platform-ops-node-policy-editor.webp
+  route: /console/infrastructure/nodes/policy/f4603528-d86a-4680-83cf-5685cbe00425
+  wait_for: "main h1"
+  replace:
+    - ["Local stack composed Node: Atlas collector, Keystone scanner and Frontier gateway. Created by scripts/e2e/start-local-stack.ps1.", "One host that collects for Atlas, scans for Keystone and guards AI traffic for Frontier."]
+  steps: [{wait_ms: 2500}]
+  callouts:
+    - {target: ":text-is('Core') >> visible=true", side: top}
+    - {target: "role=button[name='Publication reports']", side: left}
+    - {target: "role=button[name='Revision history']", side: top}
+    - {target: "role=button[name='Staged rollouts']", side: top}
+    - {target: "role=button[name=/^Publish to/]", side: top}
+    - {target: "role=button[name='Save draft']", side: top}
+  alt: "The Node Policy editor with its sections grouped under Core and each included product, and the Publication reports, Revision history, Staged rollouts, Publish and Save draft buttons"
+  caption: "The Node Policy editor"
+
+# Node groups and tokens. The token lists are mocked: the stack holds one expired install token and no
+# uninstall token.
+- file: platform-ops-node-groups.webp
+  route: /console/infrastructure/nodes?tab=groups
+  wait_for: "table tbody tr"
+  steps: [{wait_ms: 1500}]
+  callouts:
+    - {target: "role=button[name=/^Default node policy/]", side: top}
+    - {target: "role=button[name='Create group']", side: top}
+    - {target: "main >> text=/^Collectors$/", side: left}
+    - {target: "role=columnheader[name=/^Default node policy/]", side: top}
+  alt: "The Node Groups tab with seven groups, their description, default Node Policy, priority, members and Security Policies"
+  caption: "Node Groups"
+- file: platform-ops-node-group-create.webp
+  route: /console/infrastructure/nodes?tab=groups
+  wait_for: "table tbody tr"
+  steps: [{click: "role=button[name='Create group']"}, {wait_for: "role=dialog"}, {wait_ms: 1500}]
+  callouts:
+    - {target: "role=dialog >> role=textbox[name=/^Name/]", side: left}
+    - {target: "role=dialog >> role=textbox[name=/^Description/]", side: top}
+    - {target: "role=dialog >> role=spinbutton[name=/^Priority/]", side: left}
+    - {target: "role=dialog >> [role=combobox]", side: left}
+    - {target: "role=dialog >> role=button[name='Create group']", side: top}
+  alt: "The Create node group sheet with the name, description, priority and default Node Policy of the group"
+  caption: "Create a Node group"
+- file: platform-ops-node-group-manage.webp
+  route: /console/infrastructure/nodes?tab=groups
+  wait_for: "table tbody tr"
+  steps: [{click: "main >> text=/^Collectors$/"}, {wait_for: "role=dialog"}, {wait_ms: 1000}, {click: "role=dialog >> role=tab[name='Members']"}, {wait_ms: 1500}]
+  callouts:
+    - {target: "role=dialog >> role=tab[name='Details']", side: top}
+    - {target: "role=dialog >> role=tab[name='Members']", side: bottom}
+    - {target: "role=dialog >> role=tab[name='Security policies']", side: bottom}
+    - {target: "role=dialog >> :text-matches('^In this group')", side: left}
+    - {target: "role=dialog >> :text-is('Add a node')", side: left}
+    - {target: "role=dialog >> role=button[name='Done']", side: top}
+  alt: "The Manage node group sheet on its Members tab, with the Nodes in the group and the Nodes that can be added"
+  caption: "Manage a Node group"
+- file: platform-ops-install-tokens.webp
+  route: /console/infrastructure/nodes?tab=enrollment
+  wait_for: "table tbody tr"
+  mocks:
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens", file: .capture/ops-install-tokens.json}
+  steps: [{wait_ms: 1500}]
+  callouts:
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=columnheader[name=/^Uses/] >> :text-is('Uses')", side: top}
+    - {target: "role=columnheader[name=/^Status/] >> :text-is('Status')", side: top}
+    - {target: "table tbody tr >> nth=0 >> role=button", side: bottom}
+  alt: "The Install Tokens tab listing Node install tokens with their roles, uses, status and expiry, and the Revoke button of the active token"
+  caption: "Install Tokens"
+- file: platform-ops-uninstall-tokens.webp
+  route: /console/infrastructure/nodes?tab=uninstall
+  wait_for: "table tbody tr"
+  mocks:
+    - {match: "**/api/v1/nodes", file: .capture/ops-nodes.json}
+    - {match: "**/api/v1/nodes/uninstall-tokens", file: .capture/ops-uninstall-tokens.json}
+  steps: [{wait_ms: 1500}]
+  callouts:
+    - {target: "role=button[name='Generate token']", side: top}
+    - {target: "role=columnheader[name=/^Node/]", side: top}
+    - {target: "role=columnheader[name=/^Status/]", side: top}
+    - {target: "table tbody tr >> nth=0 >> role=button[name=/Revoke/]", side: left}
+  alt: "The Uninstall Tokens tab listing uninstall tokens by prefix, the Node each one is for, status, expiry and creation time"
+  caption: "Uninstall Tokens"
+
+# Indexers. Add Indexer mocks the token call so no token is created.
+- file: platform-ops-indexers-list.webp
+  route: /console/infrastructure/indexers
+  wait_for: "table tbody tr"
+  replace:
+    - ["http://localhost:8091", "https://indexer-01.example.com:9443"]
+    - ["http://localhost:8101", "https://indexer-02.example.com:9443"]
+  steps: [{wait_ms: 1500}]
+  callouts:
+    - {target: "role=button[name=/^Product/]", side: top}
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=button[name='Decommissioned records']", side: top}
+    - {target: "role=button[name=/^Add Indexer/]", side: top}
+    - {target: "main >> text=/^polarstrike-indexer-01$/", side: left}
+  alt: "The Indexers tab with an Atlas and a Forecast Indexer, their URL, status, version, storage, Indexes, ingest rate, query rate and last heartbeat"
+  caption: "The Indexers list"
+- file: platform-ops-add-indexer-menu.webp
+  route: /console/infrastructure/indexers
+  wait_for: "table tbody tr"
+  steps: [{click: "role=button[name=/^Add Indexer/]"}, {wait_for: "role=menu"}, {wait_ms: 500}]
+  callouts:
+    - {target: "role=menuitem[name=/^Atlas Indexer/]", side: left}
+    - {target: "role=menuitem[name=/^Forecast Indexer/]", side: left}
+  alt: "The Add Indexer menu asking which product will own the Indexer: Atlas Indexer or Forecast Indexer"
+  caption: "Choose the owning product"
+- file: platform-ops-add-indexer.webp
+  route: /console/infrastructure/indexers
+  wait_for: "table tbody tr"
+  mocks:
+    - {match: "**/api/v1/nodes/releases?*", file: .capture/ops-indexer-releases.json}
+    - {match: "**/api/v1/nodes/releases/*/installation", file: .capture/ops-indexer-install-plan.json}
+    - {match: "**/api/v1/indexers/enrollment-tokens", file: .capture/ops-enrollment-token.json}
+    - {match: "**/api/v1/indexers/enrollment-tokens/*/status", file: .capture/ops-enrollment-status.json}
+    - {match: "**/api/v1/indexers/enrollment-tokens/*", file: .capture/ops-enrollment-token-removed.json}
+  replace:
+    - ["http://127.0.0.1:8090", "https://cp.example.com:8443"]
+  steps:
+    - click: "role=button[name=/^Add Indexer/]"
+    - wait_for: "role=menu"
+    - click: "role=menuitem[name=/^Atlas Indexer/]"
+    - wait_for: "role=dialog"
+    - wait_ms: 3500
+    - scroll: "role=dialog >> #add-indexer-os"
+  callouts:
+    - {target: "role=dialog >> #add-indexer-os", side: bottom}
+    - {target: "role=dialog >> #add-indexer-format", side: bottom}
+    - {target: "role=dialog >> #add-indexer-version", side: bottom}
+    - {target: "role=dialog >> role=button[name=/^Copy/] >> nth=0", side: left}
+    - {target: "role=dialog >> :text-is('Waiting for Indexer to connect…')", side: left}
+  alt: "The Add Atlas Indexer sheet with the operating system, package and version, the join command to copy and the wait for the Indexer to connect"
+  caption: "Add an Atlas Indexer"
+- file: platform-ops-indexer-page.webp
+  route: /console/infrastructure/indexers
+  wait_for: "table tbody tr"
+  replace:
+    - ["http://localhost:8091", "https://indexer-01.example.com:9443"]
+    - ["http://localhost:8101", "https://indexer-02.example.com:9443"]
+  steps: [{click: "main >> text=/^polarstrike-indexer-01$/"}, {wait_for: "main h1"}, {wait_ms: 3000}]
+  callouts:
+    - {target: "role=button[name='Indexer actions']", side: left}
+    - {target: ":text-is('Health') >> visible=true", side: top}
+    - {target: ":text-is('Heartbeat') >> visible=true", side: top}
+    - {target: ":text-is('Product indexes') >> visible=true", side: right}
+  alt: "An Atlas Indexer's page with its health, ingest, query rate, storage, Indexes and heartbeat, the list of its sections and the Indexer actions menu"
+  caption: "An Indexer's page"
+- file: platform-ops-indexer-policies.webp
+  route: /console/infrastructure/indexers
+  wait_for: "table tbody tr"
+  steps: [{click: "role=tab[name='Indexer Policies']"}, {wait_for: "role=button[name='Create indexer policy']"}, {wait_ms: 2000}]
+  callouts:
+    - {target: "role=button[name=/^Product/]", side: top}
+    - {target: "role=button[name='Create indexer policy']", side: top}
+    - {target: "table tbody tr >> nth=0 >> a", side: left}
+  alt: "The Indexer Policies tab listing the Indexer Policies with their owning product, status, revision and assigned Indexers"
+  caption: "Indexer Policies"
+- file: platform-ops-indexer-groups.webp
+  route: /console/infrastructure/indexers
+  wait_for: "table tbody tr"
+  steps: [{click: "role=tab[name='Indexer Groups']"}, {wait_for: "role=button[name='Create group']"}, {wait_ms: 2000}]
+  callouts:
+    - {target: "role=button[name='Create group']", side: top}
+    - {target: "main >> text=/^Default Indexer Group$/", side: left}
+  alt: "The Indexer Groups tab listing the Indexer groups with their owning product, default Indexer Policy, priority and members"
+  caption: "Indexer Groups"
+- file: platform-ops-indexer-policy-editor.webp
+  route: /console/infrastructure/indexers?tab=policies
+  wait_for: "table tbody tr"
+  steps: [{click: "table tbody tr >> nth=0 >> a"}, {wait_for: "main h1"}, {wait_ms: 2500}]
+  callouts:
+    - {target: ":text-is('Storage') >> visible=true", side: right}
+    - {target: "role=button[name=/^Publish to/]", side: bottom}
+    - {target: "role=button[name='Save draft']", side: left}
+  alt: "The Indexer Policy editor with its sections for information, storage, lifecycle tiers, security, query and ingest, operations and change history, and its Publish and Save draft buttons"
+  caption: "The Indexer Policy editor"
+
+# Reference and troubleshooting. The error panel answers the Secrets list with a refusal, and the
+# enrollment state answers Add Node's status check with an expired token: both are mocks.
+- file: platform-ops-error-panel.webp
+  route: /console/management/system/secrets
+  wait_for: "[data-slot='error-state']"
+  mocks:
+    - {match: "**/api/v1/secrets", file: .capture/ops-error-forbidden.json, status: 403}
+    - {match: "**/api/v1/secrets?*", file: .capture/ops-error-forbidden.json, status: 403}
+  steps: [{wait_ms: 1500}]
+  callouts:
+    - {target: "[data-slot='error-state'] >> :text-is('You do not have permission to do this')", side: left}
+    - {target: "[data-slot='error-state'] >> :text-is('Possible causes')", side: left}
+    - {target: "[data-slot='error-state'] >> :text-is('What to do')", side: left}
+    - {target: "[data-slot='error-state'] >> role=button[name='Retry']", side: right}
+    - {target: "[data-slot='error-state'] >> role=button[name='Copy error details']", side: right}
+  alt: "The error panel on a page whose data was refused, with the title, the service's sentence, the possible causes, what to do, and the Retry and Copy error details buttons"
+  caption: "The error panel"
+- file: platform-ops-data-table.webp
+  route: /console/infrastructure/nodes?tab=groups
+  wait_for: "table tbody tr"
+  steps: [{click: "table tbody tr >> nth=0 >> role=checkbox"}, {wait_ms: 800}]
+  callouts:
+    - {target: "role=searchbox", side: bottom}
+    - {target: "role=button[name=/^Default node policy/]", side: bottom}
+    - {target: "role=columnheader[name=/^Name/] >> :text-is('Name')", side: right}
+    - {target: "role=button[name='Table options']", side: top}
+    - {target: "table tbody tr >> nth=0 >> role=checkbox", side: left}
+    - {target: ":text-matches('^1 selected$') >> visible=true", side: left}
+    - {target: ":text-is('Rows per page') >> visible=true", side: left}
+    - {target: "role=button[name='Next page']", side: top}
+  alt: "A Console table with its search box, a filter, a sortable column, Table options, a selected row with the bulk bar, the rows per page control and the pager"
+  caption: "The parts of a table"
+- file: platform-ops-user-menu.webp
+  route: /console/infrastructure/nodes?tab=groups
+  wait_for: "table tbody tr"
+  steps: [{click: "role=button[name=/user menu/]"}, {wait_for: "role=menu"}, {wait_ms: 500}]
+  callouts:
+    - {target: "role=menuitem[name='Documentation']", side: left}
+    - {target: "role=menu >> :text-is('API documentation')", side: left}
+  alt: "The user menu open, with Account, Documentation, API documentation and Logout"
+  caption: "API documentation in the user menu"
+- file: platform-ops-enrollment-attention.webp
+  route: /console/infrastructure/nodes?tab=nodes
+  wait_for: "table tbody tr"
+  mocks:
+    - {match: "**/api/v1/nodes", file: .capture/ops-nodes.json}
+    - {match: "**/api/v1/nodes/releases?*", file: .capture/ops-node-releases.json}
+    - {match: "**/api/v1/nodes/releases/*/installation", file: .capture/ops-node-install-plan.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens", file: .capture/ops-enrollment-token.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens/*/status", file: .capture/ops-enrollment-status-expired.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens/*/revoke", file: .capture/ops-enrollment-token-removed.json}
+  replace:
+    - ["http://127.0.0.1:8090", "https://cp.example.com:8443"]
+  steps:
+    - click: "role=button[name='Add Node']"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+    - click: "role=dialog >> [role=combobox]:has-text('Choose a node policy')"
+    - click: "role=option[name=/Default Keystone Node Policy/]"
+    - wait_for: "role=dialog >> :text-is('Enrollment needs attention')"
+    - scroll: "role=dialog >> :text-is('Enrollment needs attention')"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> :text-is('Enrollment needs attention')", side: left}
+    - {target: "role=dialog >> role=button[name='New token']", side: top}
+  alt: "The Add Node sheet showing Enrollment needs attention because the token expired before the host used it, with the New token button"
+  caption: "Enrollment needs attention"
+- file: platform-ops-node-role-compatibility.webp
+  route: /console/infrastructure/nodes?tab=policies
+  wait_for: "table tbody tr"
+  steps: [{click: "role=button[name='Create node policy']"}, {wait_for: "role=dialog"}, {wait_ms: 1500}, {click: "role=dialog >> role=button[name=/Compatibility/]"}, {wait_for: ":text-is('Role compatibility')"}, {wait_ms: 800}]
+  alt: "The Role compatibility matrix showing which products can share one host"
+  caption: "Role compatibility"
+
+# Platform administration pages: Software, High Availability, Licensing, Email (SMTP) and the
+# Control Plane configuration. Each entry switches to Platform administration first, then opens the
+# page from the navigation menu. Nothing is saved: sheets are opened and left unsent.
+- file: platform-ops-software-policy.webp
+  route: /console/management/system/software?tab=policies
+  wait_for: "text=This page belongs to Platform administration"
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Software']"
+    - click: "role=dialog >> role=link[name='Software']"
+    - wait_for: "role=tab[name='Policies']"
+    # Platform administration manages the software of the tenant it picks (owner, 2026-12-06).
+    - select: ["#software-tenant", "Default Realm"]
+    - wait_ms: 1500
+    - click: "role=tab[name='Policies']"
+    - wait_ms: 2500
+    - click: "role=button[name=/New policy/] >> nth=0"
+    - wait_for: "role=dialog"
+    - fill: ["role=dialog >> #name", "Workstation Nodes"]
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> #name", side: bottom}
+    - {target: "role=dialog >> #policy_component_type", side: bottom}
+    - {target: "role=dialog >> #policy_channel", side: bottom}
+    - {target: "role=dialog >> #policy_mode", side: bottom}
+    - {target: "role=dialog >> role=button[name='Create policy']", side: left}
+  alt: "The New update policy sheet with the policy name, what it updates, the channel, the mode and the Create policy button"
+  caption: "A new update policy"
+- file: platform-ops-software-installers.webp
+  route: /console/management/system/software?tab=installers
+  mocks:
+    - {match: "**/api/v1/nodes/releases", file: .capture/ops-releases-all.json}
+    - {match: "**/api/v1/nodes/releases?*", file: .capture/ops-releases-all.json}
+  wait_for: "text=This page belongs to Platform administration"
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Software']"
+    - click: "role=dialog >> role=link[name='Software']"
+    - wait_for: "table tbody tr"
+    - wait_ms: 1500
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=menu"
+    - wait_ms: 500
+  callouts:
+    - {target: "main button:has-text('Publish release')", side: top}
+    - {target: "main thead >> text=/^Status$/", side: top}
+    - {target: "role=menuitem[name=/^View package distribution/]", side: left}
+    - {target: "role=menuitem[name=/^Yank/]", side: left}
+  alt: "Software listing the published Node and Indexer packages with their version, target, channel, format, size, status and publication time, and the row menu of one package"
+  caption: "Published installers"
+- file: platform-ops-software-publish.webp
+  route: /console/management/system/software?tab=installers
+  mocks:
+    - {match: "**/api/v1/nodes/releases", file: .capture/ops-releases-all.json}
+    - {match: "**/api/v1/nodes/releases?*", file: .capture/ops-releases-all.json}
+  wait_for: "text=This page belongs to Platform administration"
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Software']"
+    - click: "role=dialog >> role=link[name='Software']"
+    - wait_for: "table tbody tr"
+    - wait_ms: 1000
+    - click: "role=button[name='Publish release']"
+    - wait_for: "role=dialog"
+    - fill: ["role=dialog >> #release-component", "node-suite"]
+    - fill: ["role=dialog >> #release-version", "0.2.0"]
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> #release-file", side: bottom}
+    - {target: "role=dialog >> #release-manifest", side: bottom}
+    - {target: "role=dialog >> #release-signature", side: bottom}
+    - {target: "role=dialog >> #release-component", side: bottom}
+    - {target: "role=dialog >> #release-format", side: bottom}
+    - {target: "role=dialog >> role=button[name='Publish release']", side: left}
+  alt: "The Publish an installer sheet with the artifact file, the publisher manifest and signature, the component, version, target, channel and format, and the Publish release button"
+  caption: "Publish an installer"
+- file: platform-ops-ha-instances.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  replace:
+    - ["https://localhost:8447", "https://cp-01.example.com:8443"]
+    - ["https://127.0.0.1:8447", "https://cp-01.example.com:8443"]
+    - ["https://localhost:8453", "https://cp-01.example.com:8453"]
+    - ["https://127.0.0.1:8453", "https://cp-01.example.com:8453"]
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='High Availability']"
+    - click: "role=dialog >> role=link[name='High Availability']"
+    - wait_for: "table tbody tr"
+    - wait_ms: 2000
+  callouts:
+    - {target: "role=tab[name='Installation hosts']", side: bottom}
+    - {target: "role=columnheader[name=/^Status/]", side: top}
+    - {target: "role=columnheader[name=/^Priority/]", side: top}
+    - {target: "role=button[name=/Add replica/] >> nth=0", side: top}
+  alt: "The Cluster instances tab of High Availability with the leader instance, its type, public URL, component address, status, join state, priority, version and heartbeat, and the Add replica button"
+  caption: "Control Plane instances"
+- file: platform-ops-add-replica.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  replace:
+    - ["https://localhost:8447", "https://cp-01.example.com:8443"]
+    - ["https://127.0.0.1:8447", "https://cp-01.example.com:8443"]
+    - ["https://localhost:8453", "https://cp-01.example.com:8453"]
+    - ["https://127.0.0.1:8453", "https://cp-01.example.com:8453"]
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='High Availability']"
+    - click: "role=dialog >> role=link[name='High Availability']"
+    - wait_for: "table tbody tr"
+    - wait_ms: 1500
+    - click: "role=button[name=/Add replica/] >> nth=0"
+    - wait_for: "role=dialog >> #replica-name"
+    - fill: ["role=dialog >> #replica-name", "polarstrike-cp-02"]
+    - fill: ["role=dialog >> #replica-url", "https://cp-02.example.com:8443"]
+    - fill: ["role=dialog >> #replica-mtls-url", "https://cp-02.example.com:8453"]
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> #replica-name", side: left}
+    - {target: "role=dialog >> #replica-url", side: left}
+    - {target: "role=dialog >> #replica-mtls-url", side: left}
+    - {target: "role=dialog >> role=button[name='Generate join material']", side: top}
+  alt: "The Add Control Plane Replica sheet with the instance name, the public base URL, the component mTLS address and the Generate join material button"
+  caption: "Add a Control Plane replica"
+- file: platform-ops-licensing.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Licensing']"
+    - click: "role=dialog >> role=link[name='Licensing']"
+    - wait_for: "role=tab[name='Enforcement']"
+    - wait_ms: 2500
+  callouts:
+    - {target: "main >> role=button[name='More actions'] >> nth=0", side: left}
+    - {target: ":text-is('Bound to') >> visible=true", side: top}
+    - {target: "role=tab[name='Catalog'] >> xpath=..", side: right}
+  alt: "The Licensing page with the License term, the host it is bound to and its signer, the More actions menu, and the Catalog, Capacity, Documents, Enforcement and Usage reporting tabs"
+  caption: "Licensing"
+- file: platform-ops-license-menu.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Licensing']"
+    - click: "role=dialog >> role=link[name='Licensing']"
+    - wait_for: "role=tab[name='Enforcement']"
+    - wait_ms: 2000
+    - click: "main >> role=button[name='More actions'] >> nth=0"
+    - wait_for: "role=menu"
+    - wait_ms: 500
+  callouts:
+    - {target: "role=menuitem[name=/^Export request/]", side: left}
+    - {target: "role=menu >> :text-is('Import response')", side: left}
+    - {target: "role=menuitem[name=/^Move to another host/]", side: left}
+    - {target: "role=menu >> :text-is('Apply revocation list')", side: left}
+  alt: "The More actions menu of Licensing with Export request, Import response, Move to another host and Apply revocation list"
+  caption: "License actions"
+- file: platform-ops-license-export.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Licensing']"
+    - click: "role=dialog >> role=link[name='Licensing']"
+    - wait_for: "role=tab[name='Enforcement']"
+    - wait_ms: 2000
+    - click: "main >> role=button[name='More actions'] >> nth=0"
+    - click: "role=menuitem[name='Export request']"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> label[for='offline-request-kind-activation']", side: left}
+    - {target: "role=dialog >> label[for='offline-request-kind-reconciliation']", side: left}
+    - {target: "role=dialog >> role=button[name='Export and download']", side: top}
+  alt: "The Export request sheet with the choice between Activation and Renewal and the Export and download button"
+  caption: "Export a request file"
+- file: platform-ops-smtp.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  mocks:
+    - {match: "**/api/v1/settings/smtp/senders", file: .capture/ops-smtp-senders.json}
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Email (SMTP)']"
+    - click: "role=dialog >> role=link[name='Email (SMTP)']"
+    - wait_for: "table tbody tr"
+    - wait_ms: 1500
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=menu"
+    - wait_ms: 500
+  callouts:
+    - {target: "main [aria-label^='Status:'] >> nth=0", side: top}
+    - {target: "main button:has-text('Add account')", side: top}
+    - {target: "main thead >> text=/^Used for$/", side: top}
+    - {target: "role=menuitem[name=/^Test and verify/]", side: left}
+  alt: "The Email (SMTP) page listing three mail accounts with their relay, sender, status, the emails each one sends and the last test"
+  caption: "Mail accounts"
+- file: platform-ops-smtp-account.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  mocks:
+    - {match: "**/api/v1/settings/smtp/senders", file: .capture/ops-smtp-senders.json}
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Email (SMTP)']"
+    - click: "role=dialog >> role=link[name='Email (SMTP)']"
+    - wait_for: "table tbody tr"
+    - click: "role=button[name='Add account']"
+    - wait_for: "role=dialog"
+    - fill: ["role=dialog >> input[name='smtp-account-key']", "alerts-mail"]
+    - fill: ["role=dialog >> input[name='smtp-host']", "smtp.example.com"]
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> input[name='smtp-account-key']", side: left}
+    - {target: "role=dialog >> input[name='smtp-host']", side: left}
+    - {target: "role=dialog >> select[name='smtp-encryption']", side: left}
+    - {target: "role=dialog >> role=button[name='Add account']", side: top}
+  alt: "The Add SMTP account sheet with the account name, the relay host, port, encryption and timeout, and the Add account button"
+  caption: "Add a mail account"
+- file: platform-ops-cp-configuration.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  mocks:
+    - {match: "**/api/v1/telemetry-routes", file: .capture/ops-telemetry-routes.json}
+    - {match: "**/api/v1/telemetry-routes?*", file: .capture/ops-telemetry-routes.json}
+  replace:
+    - ["https://localhost:8447", "https://cp-01.example.com:8443"]
+    - ["https://127.0.0.1:8447", "https://cp-01.example.com:8443"]
+    - ["https://localhost:8453", "https://cp-01.example.com:8453"]
+    - ["https://127.0.0.1:8453", "https://cp-01.example.com:8453"]
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name=/^Configuration$/]"
+    - click: "role=dialog >> role=link[name=/^Configuration$/]"
+    - wait_for: "text=Control Plane configuration"
+    - wait_ms: 2500
+  callouts:
+    - {target: ":text-is('Changed from default') >> visible=true", side: bottom}
+    - {target: "role=button[name='Save changes']", side: top}
+    - {target: ":text-is('Network and web') >> visible=true", side: right}
+  alt: "The Control Plane configuration page with what is in effect, how many settings differ from the default, the Save changes bar and the configuration sections"
+  caption: "Control Plane configuration"
+
+# Tenant administration: tenant settings, the Security Policy, Scoped Settings, Secrets, Jobs, the
+# integration Catalog and Smart LLM Pools. Sheets are opened and left unsaved.
+- file: platform-ops-tenant-settings.webp
+  route: /console/management/system/settings
+  wait_for: "text=Tenant settings"
+  steps: [{wait_for: "text=Log level"}, {wait_ms: 2000}]
+  callouts:
+    - {target: ":text-is('Runtime settings') >> visible=true", side: right}
+    - {target: ":text-is('Security policy') >> visible=true", side: right}
+    - {target: ":text-is('Telemetry routes') >> visible=true", side: right}
+    - {target: ":text-is('Log level') >> visible=true", side: top}
+  alt: "The Tenant settings page with its sections for runtime settings, the Security Policy, Telemetry routes and spool and Vela, and the log level and retention of the tenant"
+  caption: "Tenant settings"
+- file: platform-ops-security-policy.webp
+  route: /console/management/system/settings?domain=security-policy
+  wait_for: "text=Two-step sign-in"
+  steps: [{wait_ms: 2500}]
+  callouts:
+    - {target: ":text-is('Two-step sign-in') >> visible=true", side: top}
+    - {target: ":text-is('Require it of administrators') >> visible=true", side: right}
+    - {target: ":text-is('Require it of everyone') >> visible=true", side: right}
+    - {target: ":text-is('Require a passkey') >> visible=true", side: right}
+  alt: "The Security policy section of Tenant settings with who needs a second sign-in step, the methods it can be, and whether everyone needs a passkey"
+  caption: "The tenant Security Policy"
+- file: platform-ops-scoped-setting.webp
+  route: /console/management/system/scoped-settings
+  wait_for: "main h1"
+  steps:
+    - wait_ms: 2000
+    - click: "role=button[name='Set scoped value'] >> nth=0"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> [role=combobox]:has-text('Choose a setting')"
+    - click: "role=option[name=/^Require signed packs/]"
+    - wait_for: "role=dialog >> #scoped-owner"
+    - fill: ["role=dialog >> #scoped-reason", "Only publisher-signed content in this tenant"]
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> [role=combobox]:has-text('Require signed packs')", side: left}
+    - {target: "role=dialog >> #scoped-owner", side: left}
+    - {target: "role=dialog >> role=button[name='Review target']", side: left}
+    - {target: "role=dialog >> #scoped-value", side: left}
+    - {target: "role=dialog >> #scoped-reason", side: left}
+    - {target: "role=dialog >> role=button[name='Save reviewed value']", side: top}
+  alt: "The Set scoped value sheet with Require signed packs chosen, its scope, the Review target button, the new value, the reason and the Save reviewed value button"
+  caption: "Set a scoped value"
+- file: platform-ops-secrets.webp
+  route: /console/management/system/secrets
+  wait_for: "table tbody tr"
+  # Swaps are literal whole words: the seeded connector key's identifier hint is dropped.
+  replace:
+    - ["Polaris Atlas connector key ps_dev_c826f5", "Polaris Atlas connector key"]
+  steps: [{wait_ms: 1500}]
+  # Cryptography sits above Kind, so a fourth circle would cover a filter; the page names it in prose.
+  callouts:
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=button[name=/^Kind/]", side: top}
+    - {target: "role=button[name='Add secret']", side: bottom}
+  alt: "The Secrets page listing the secrets of the tenant with their kind, status, expiry, last rotation and creation time, and the Cryptography button"
+  caption: "Secrets"
+- file: platform-ops-add-secret.webp
+  route: /console/management/system/secrets
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='Add secret']"
+    - wait_for: "role=dialog >> #secret-name"
+    - fill: ["role=dialog >> #secret-name", "siem-hec-token"]
+    - click: "role=dialog >> #secret-kind"
+    - click: "role=option[name='API key']"
+    - wait_for: "role=dialog >> #secret-expires"
+    - wait_ms: 800
+  # API key is chosen because it is a kind with an expiry; its secret field is #field-api_key.
+  callouts:
+    - {target: "role=dialog >> #secret-name", side: left}
+    - {target: "role=dialog >> #secret-kind", side: top}
+    - {target: "role=dialog >> #field-api_key", side: left}
+    - {target: "role=dialog >> #secret-expires", side: left}
+    - {target: "role=dialog >> role=button[name='Save secret']", side: top}
+  alt: "The Add secret sheet with API key chosen as the kind, the name, the key, the optional identifier hint and expiry, and the Save secret button"
+  caption: "Add a secret"
+- file: platform-ops-jobs.webp
+  route: /console/management/system/jobs
+  wait_for: "main h1"
+  steps: [{wait_for: "role=button[name='New job']"}, {wait_ms: 2500}]
+  callouts:
+    - {target: "role=tab[name='Background workers']", side: bottom}
+    - {target: "role=button[name=/^Scope/]", side: top}
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=button[name='New job']", side: top}
+  alt: "The Jobs page listing background jobs with their type, tenant, status, progress, creation and finish time"
+  caption: "Jobs"
+- file: platform-ops-new-job.webp
+  route: /console/management/system/jobs
+  wait_for: "main h1"
+  steps:
+    - wait_for: "role=button[name='New job']"
+    - click: "role=button[name='New job']"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> [role=combobox]:has-text('Choose a job type')"
+    - click: "role=option[name=/^Rematerialize content packs/]"
+    - wait_ms: 1200
+  callouts:
+    - {target: "role=dialog >> [role=combobox]:has-text('Rematerialize content packs')", side: bottom}
+    - {target: "role=dialog >> #priority", side: bottom}
+    - {target: "role=dialog >> #max_attempts", side: bottom}
+    - {target: "role=dialog >> #delay_seconds", side: bottom}
+    - {target: "role=dialog >> role=button[name='Queue job']", side: left}
+  alt: "The New job sheet with Rematerialize content packs chosen as the job type, its priority, attempts and start delay, and the Queue job button"
+  caption: "Queue a job"
+- file: platform-ops-integrations.webp
+  route: /console/management/integrations
+  wait_for: "role=tab[name='Marketplace']"
+  steps: [{wait_ms: 2500}]
+  callouts:
+    - {target: "main >> role=tablist >> nth=0", side: right}
+    - {target: "role=searchbox[name='Search connectors']", side: bottom}
+    - {target: "main >> :text-is('Slack') >> visible=true", side: right}
+  alt: "The integration Catalog with the Marketplace and Installed tabs, the search box and the connector cards grouped by category"
+  caption: "The integration Catalog"
+- file: platform-ops-llm-pools.webp
+  route: /console/infrastructure/llm-pools
+  wait_for: "role=tab[name='Smart Pools']"
+  replace:
+    - [" Created by scripts/e2e/seed/frontier.ps1.", ""]
+    - [" Created by scripts/e2e/start-local-stack.ps1.", ""]
+  steps: [{click: "role=tab[name='Smart Pools']"}, {wait_ms: 2500}]
+  # One box round the four tabs: circles above or below single tabs would cover the title or the search.
+  callouts:
+    - {target: "role=tab[name='Provider Hosts'] >> xpath=..", side: right}
+    - {target: "role=button[name='Preferred models']", side: left}
+  alt: "The Smart Pools tab of Smart LLM Pools with the Provider Hosts, Model Endpoints and Assignments tabs and the Preferred models button"
+  caption: "Smart LLM Pools"
+- file: platform-ops-preferred-models.webp
+  route: /console/infrastructure/llm-pools
+  wait_for: "role=button[name='Preferred models']"
+  steps: [{click: "role=button[name='Preferred models']"}, {wait_for: "role=dialog"}, {wait_ms: 2000}]
+  # The sheet is dense: circles above or below the tabs and column headers would cover its text, so
+  # one box takes both tabs and the Fit filter is marked from below; the page lists the columns.
+  callouts:
+    - {target: "role=dialog >> role=tab >> nth=0 >> xpath=..", side: right}
+    - {target: "role=dialog >> role=button[name=/^Fit:/]", side: bottom}
+  alt: "The Preferred models sheet with a tab for Vela and one for Polaris, and each preferred model with its provider, fit, where it runs, context window, whether the realm has it and why"
+  caption: "Preferred models"
+
+# Notifications, approvals and Vela. Opening an unread notification marks it read, so that call is
+# answered by a mock. The broadcasts list and the approval requests are mocks: the stack has none.
+- file: platform-ops-notification-center.webp
+  route: /console/notifications
+  wait_for: "[aria-label='Notifications'] li"
+  mocks:
+    - {match: "**/api/v1/notifications", file: .capture/ops-notifications.json}
+    - {match: "**/api/v1/notifications?*", file: .capture/ops-notifications.json}
+    - {match: "**/api/v1/notifications/summary", file: .capture/ops-notification-summary.json}
+    - {match: "**/api/v1/notifications/*/read", file: .capture/ops-mutation-ok.json}
+    - {match: "**/api/v1/notifications/read-all", file: .capture/ops-mutation-ok.json}
+  steps:
+    - wait_ms: 1500
+    - click: "[data-testid='notification-row'] >> nth=0 >> button.text-left"
+    - wait_ms: 2000
+  callouts:
+    - {target: "role=tab[name=/^Read/]", side: right, box: false}
+    - {target: "[data-testid='notification-row'] >> nth=0", side: left}
+    - {target: "[aria-label='Reading pane'] >> role=button[name='Acknowledge']", side: right}
+  alt: "The notification inbox with its views, search and filters, the list of notifications, and the selected notification open in the reading pane"
+  caption: "The notification inbox"
+- file: platform-ops-notification-preferences.webp
+  route: /console/notifications/settings
+  wait_for: "text=Email delivery"
+  mocks:
+    - {match: "**/api/v1/account/emails", file: .capture/ops-account-emails.json}
+    - {match: "**/api/v1/account/security", file: .capture/ops-account-security.json}
+  replace:
+    - ["reaper@localhost.invalid", "alex.morgan@example.com"]
+  steps: [{wait_ms: 2500}]
+  callouts:
+    - {target: ":text-is('Email notifications') >> visible=true", side: right}
+    - {target: ":text-is('Minimum severity') >> visible=true", side: right}
+    - {target: ":text-is('Addresses') >> visible=true", side: right}
+  alt: "The notification preferences of the account with email notifications, the minimum severity and the addresses that receive alerts"
+  caption: "Notification preferences"
+- file: platform-ops-broadcasts.webp
+  route: /console/notifications/broadcasts
+  wait_for: "main h1"
+  mocks:
+    - {match: "**/api/v1/notifications/broadcasts", file: .capture/ops-broadcasts.json}
+    - {match: "**/api/v1/notifications/broadcasts?*", file: .capture/ops-broadcasts.json}
+  steps: [{wait_for: "table tbody tr"}, {wait_ms: 1500}, {click: "table tbody tr >> nth=0 >> td >> nth=1"}, {wait_for: "role=menu"}, {wait_ms: 500}]
+  callouts:
+    - {target: "main thead >> text=/^Audience$/", side: top}
+    - {target: "main thead >> text=/^Recipients$/", side: top}
+    - {target: "main thead >> text=/^State$/", side: top}
+    - {target: "role=menuitem[name=/^Retract/]", side: left}
+  alt: "The Broadcasts list with three sent broadcasts, their audience, recipients, sending time, sender, expiry and state"
+  caption: "Sent broadcasts"
+- file: platform-ops-broadcast-composer.webp
+  route: /console/notifications/broadcasts/new
+  wait_for: "role=form[name='Compose broadcast']"
+  steps:
+    - wait_ms: 1500
+    - fill: ["role=textbox[name=/^Eyebrow/]", "Platform | Maintenance"]
+    - fill: ["role=textbox[name=/^Headline/]", "Maintenance on Saturday"]
+    - fill: ["role=textbox[name=/^Summary/]", "The Control Plane restarts on Saturday at 06:00 UTC for about ten minutes."]
+    - fill: ["role=form[name='Compose broadcast'] >> textarea[id$='-md'] >> nth=0", "Nodes and Indexers keep collecting while the Control Plane restarts. Sign-in and searches pause for about ten minutes."]
+    - hover: "role=textbox[name=/^Eyebrow/]"
+    - wait_ms: 1000
+  callouts:
+    - {target: "role=form[name='Compose broadcast'] >> label[for$='-tone'] >> nth=0", side: top}
+    - {target: "role=form[name='Compose broadcast'] >> label[for$='-severity'] >> nth=0", side: top}
+    - {target: "role=form[name='Compose broadcast'] >> label[for$='-headline']", side: right}
+    - {target: "role=form[name='Compose broadcast'] >> label[for$='-summary']", side: right}
+    - {target: "aside[aria-label='Live preview']", side: left}
+  alt: "The broadcast composer with the tone, severity, headline and summary of a maintenance notice, and the live preview beside it"
+  caption: "Compose a broadcast"
+- file: platform-ops-approvals.webp
+  route: /console/approvals
+  wait_for: "main h1"
+  mocks:
+    - {match: "**/api/v1/approval-requests", file: .capture/ops-approvals.json}
+    - {match: "**/api/v1/approval-requests?*", file: .capture/ops-approvals.json}
+    - {match: "**/api/v1/approval-requests/*", file: .capture/ops-approval-request.json}
+    - {match: "**/api/v1/approval-requests/kinds", file: .capture/ops-approval-kinds.json}
+  steps: [{wait_for: "table tbody tr"}, {wait_ms: 1500}]
+  callouts:
+    - {target: "[aria-label='Approval views'] >> role=tab[name='All']", side: right, box: false}
+    - {target: "role=button[name=/^Request kind/]", side: top}
+    - {target: "role=columnheader[name=/^Approvals/]", side: top}
+    - {target: "table tbody tr >> nth=0 >> :text-is('Set the request timeout of this tenant to 60 seconds')", side: right}
+  alt: "The Approvals inbox on Needs my decision with three pending requests, their subject, state, approvals, who raised them, when, and when they expire"
+  caption: "Approvals"
+- file: platform-ops-approval-request.webp
+  route: /console/approvals
+  wait_for: "main h1"
+  mocks:
+    - {match: "**/api/v1/approval-requests", file: .capture/ops-approvals.json}
+    - {match: "**/api/v1/approval-requests?*", file: .capture/ops-approvals.json}
+    - {match: "**/api/v1/approval-requests/*", file: .capture/ops-approval-request.json}
+    - {match: "**/api/v1/approval-requests/kinds", file: .capture/ops-approval-kinds.json}
+  steps:
+    - wait_for: "table tbody tr"
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+  callouts:
+    - {target: "role=dialog >> :text-is('Who decides') >> visible=true", side: left}
+    - {target: "role=dialog >> :text-is('What approving runs') >> visible=true", side: right}
+    - {target: "role=dialog >> role=button[name='Approve']", side: top}
+    - {target: "role=dialog >> role=button[name='More actions']", side: left}
+  alt: "An approval request open in its sheet with who raised it, who decides, what approving runs, and the Approve and More actions buttons"
+  caption: "An approval request"
+- file: platform-ops-ask-vela.webp
+  route: /console/ask-vela
+  wait_for: "main"
+  mocks:
+    - {match: "**/api/v1/vela/conversations", file: .capture/ops-vela-conversations.json}
+    - {match: "**/api/v1/vela/conversations/*", file: .capture/ops-vela-conversation.json}
+  steps: [{wait_for: "role=textbox"}, {wait_ms: 2500}]
+  callouts:
+    - {target: "role=button[name=/New chat/] >> nth=0", side: right}
+    - {target: "role=searchbox[name='Search conversations']", side: right}
+    - {target: "role=textbox >> nth=-1", side: top}
+    - {target: "role=button[name='Send message']", side: left}
+  alt: "The Ask Vela workspace with the chat history, the search of conversations, the message box and the Send message button"
+  caption: "Ask Vela"

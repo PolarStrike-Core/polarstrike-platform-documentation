@@ -1,74 +1,64 @@
 ---
-description: "Sign in to the Console with a password, a passkey, single sign-on or a directory account, complete the second factor, and sign out."
+description: "Sign in to the Console with a password, a directory account, a passkey or single sign-on, complete the second step, and sign out."
 tags: [Platform, Sign-in, MFA]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Sign in to the Console
 
-The sign-in page, **Sign in to PolarStrike**, offers each method your deployment allows: single sign-on buttons, **Password sign in**, **Sign in with a passkey** and **Directory sign in**.
+Open the address of your Control Plane in a browser. The sign-in page, **Sign in to PolarStrike**, offers every way in that your deployment allows: a password, a directory account, a passkey and single sign-on.
 
 ## Before you begin
 
-- A Console account, created by an administrator, provisioned by SCIM, or created on first sign-in through an identity provider. See [Add a user](../identity/add-a-user.md).
-- For single sign-on, an enabled OIDC provider that is displayed on the login page. See [Configure OIDC single sign-on](../identity/configure-oidc.md).
-- For directory sign-in, an LDAP provider with directory sign-in allowed. See [Connect an LDAP directory](../identity/connect-ldap.md).
+- A Console account, created by an administrator, provisioned by your identity provider, or created the first time you sign in with single sign-on. See [Add a user](../identity/add-a-user.md).
+- For single sign-on, an OIDC provider shown on the sign-in page. See [Configure OIDC single sign-on](../identity/configure-oidc.md).
+- For a directory account, an LDAP provider that allows directory sign-in. See [Connect an LDAP directory](../identity/connect-ldap.md).
 
-## Sign in
+## Sign in with a password or a directory account
 
-{% tabs %}
-{% tab title="Password" %}
-1. Open `/console`.
-2. Under **Password sign in**, enter **Email or username** and **Password**.
-3. Select **Sign in**.
-{% endtab %}
-{% tab title="Passkey" %}
-1. Open `/console` at the address passkeys work at. On another address, the page names it.
-2. Select **Sign in with a passkey**.
-3. Follow your browser. The passkey says who is signing in, and no second step follows.
-{% endtab %}
-{% tab title="Single sign-on" %}
-1. Open `/console`.
-2. Select **Continue with {provider name}**. The default provider has the primary button style.
-3. Authenticate at your identity provider. The Console opens when it returns.
-{% endtab %}
-{% tab title="Directory" %}
-1. Open `/console`.
-2. Under **Directory sign in**, choose the **Directory**.
-3. Enter **Directory username** and **Directory password**.
-4. Select **Sign in with directory**.
-{% endtab %}
-{% endtabs %}
+<figure><picture><source srcset="../.gitbook/assets/platform-access-sign-in-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-sign-in.webp" alt="The sign-in page with the password sign in form and the directory sign in form"></picture><figcaption><p>Sign in with a password or a directory account</p></figcaption></figure>
 
-A tenant can keep passkeys as the second step only. **Sign in with a passkey** then shows `PASSKEY_SIGN_IN_DISABLED`. **Password sign in** is hidden when the tenant Security Policy turns off local sign-in. **Forgot your password?** appears only when a verified SMTP relay exists.
+1. **Email or username** takes the email address or username of your Console account.
+2. **Password** takes its password. The eye icon shows what you typed.
+3. **Sign in** signs you in with them.
+4. **Directory** chooses the directory your company account lives in, under **Directory sign in**. Then enter your **Directory username** and **Directory password**.
+5. **Sign in with directory** signs you in with your directory account.
 
-## Complete the second factor
+**Password sign in** is hidden when your tenant allows only single sign-on, and **Directory sign in** appears only when a directory allows it.
 
-When your account has a second factor, the Console opens **Verify your identity**.
+## Sign in with a passkey or single sign-on
 
-With a passkey, select **Use your passkey** and follow your browser. With a code:
+<figure><picture><source srcset="../.gitbook/assets/platform-access-sign-in-other-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-sign-in-other.webp" alt="The lower part of the sign-in page with Sign in with a passkey, two Continue with buttons for single sign-on and Forgot your password?"></picture><figcaption><p>Other ways in</p></figcaption></figure>
 
-1. Choose **Authenticator app**, **Email code** or **Recovery code**. Only the methods your account and policy allow appear.
-2. For **Email code**, select **Send code**. With several sign-in addresses, choose one under **Send the code to:**.
-3. Enter the code in **Verification code**, or the backup code in **Backup code**.
-4. Select **Verify**.
+1. **Sign in with a passkey** signs you in with your device's fingerprint, face, screen lock or a security key, with no password and no second step. On an address where passkeys cannot work, the page names the address to open instead.
+2. **Continue with** followed by a provider's name sends you to your company's sign-in page. The Console opens when it sends you back.
+3. **Forgot your password?** starts a password reset by email. It appears only when email delivery works. See [Reset a forgotten password](reset-a-forgotten-password.md).
 
-An authenticator challenge lasts 5 minutes and an email code 10 minutes. Each challenge allows 5 attempts. You can request 5 email codes in 15 minutes.
+## Complete the second step
+
+When your account has a second sign-in method, **Verify your identity** opens after your password.
+
+- With a passkey, select **Use your passkey** and follow your browser.
+- With a code, choose **Authenticator app**, **Email code** or **Recovery code**, enter the code and select **Verify**. For an email code, select **Send code** first.
 
 ## Where the Console opens
 
-After sign-in, the Console opens the page you were trying to reach. Otherwise it opens your last product, then the first licensed product, then **Management**. If your password is temporary or expired, it first opens **Change temporary password**.
-
-## Sessions and sign-out
-
-A session ends after 30 minutes of inactivity by default and after 24 hours at most. The tenant Security Policy can shorten both. The sign-in page then shows **You were signed out after a period of inactivity.** or **Your session expired.** You can hold at most 10 sessions. A new sign-in revokes the oldest.
+After you sign in, the Console opens the page you were trying to reach. Otherwise it opens your landing page, or the first product you may use. If your password is temporary or has expired, it first asks you to choose a new one.
 
 To sign out, open the user menu and select **Logout**.
 
-## Lockout
+## If something goes wrong
 
-Five failed attempts within 15 minutes lock the account. The tenant Security Policy sets the threshold and the lockout duration. The Console shows **Too many sign-in attempts**. An administrator can clear the lockout early. See [Manage a user account](../identity/manage-a-user.md).
+| You see | Why | What to do |
+| --- | --- | --- |
+| **You were signed out after a period of inactivity. Sign in again to continue.** | Your session was idle for longer than your tenant allows. | Sign in again. |
+| **Your session expired. Sign in again to continue.** | Your session reached its maximum length. | Sign in again. |
+| **The username or password is incorrect.** | The account does not exist, or the password is wrong. The page does not say which. | Check both, or reset your password. |
+| **The directory username or password is incorrect.** | The directory refused your directory account. | Check the **Directory** you chose and your directory password. |
+| **Too many failed sign-in attempts. Wait a few minutes before trying again.** | Several failed attempts in a short time locked the account for a while. | Wait for the lockout to end, or ask an administrator to clear it. See [Manage a user account](../identity/manage-a-user.md). |
+| **Password sign-in is turned off for your organization. Use single sign-on or directory sign-in.** | Your tenant allows only single sign-on or directory sign-in. | Use **Continue with** or **Sign in with directory**. |
+| No **Forgot your password?** link | Email delivery is not set up or not working, or password sign-in is turned off. | Ask an administrator to reset your password. |
 
 ## Next steps
 

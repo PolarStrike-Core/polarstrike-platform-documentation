@@ -1,32 +1,4 @@
 # Screenshots for the Platform documentation space. Captured from the seeded stack by
-# scripts/docs/capture_docs_screenshots.py (each entry also produces the -dark.png twin).
-- file: platform-nodes.png
-  route: /console/infrastructure/nodes
-  wait_for: "text=Last heartbeat"
-  steps: []
-  alt: "The Nodes list with an enrolled Node, its roles, Node Policy, policy application, health and last heartbeat"
-  caption: "The Nodes list with the enrolled Node."
-- file: platform-node-policies.png
-  route: /console/infrastructure/nodes?tab=policies
-  wait_for: "text=Create node policy"
-  steps: []
-  alt: "The Node Policies tab with the realm's Node Policies, their status, assigned Nodes and revision"
-  caption: "Node Policies with their status and revision."
-- file: platform-indexers.png
-  route: /console/infrastructure/indexers
-  wait_for: "text=Last heartbeat"
-  steps: []
-  alt: "The Indexers list with the Atlas and Forecast Indexers of the realm, their status, storage, Indexes held and last heartbeat"
-  caption: "The Indexers list after enrollment."
-- file: platform-licensing.png
-  route: /console/management/system/licenses
-  wait_for: "text=Entitlements"
-  steps: []
-  alt: "The Licensing page with the license summary and the Entitlements tab listing each product with its state"
-  caption: "Licensing with the Entitlements tab."
-- file: platform-notification-center.png
-  route: /console/notifications
-  wait_for: "text=Action needed"
-  steps: []
-  alt: "The notification center with the All, Unread, Action needed and Read views, the notification list and the reading pane"
-  caption: "The notification center with a notification open in the reading pane."
+# scripts/docs/capture_docs_screenshots.py (each entry also produces its -dark twin).
+# The space's figures are declared in screenshots.access.yaml and screenshots.ops.yaml.
+[]

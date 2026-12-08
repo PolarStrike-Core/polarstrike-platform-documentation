@@ -1,88 +1,94 @@
 ---
-description: "Add a passkey, an authenticator app or an email code, keep recovery codes, and change your password."
+description: "Add a passkey, an authenticator app or an email code as a second sign-in step, keep recovery codes, and remove a method."
 tags: [Platform, MFA, Account]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Set up multi-factor authentication
 
-A second step stops a stolen password alone from signing in. The Console supports passkeys, an authenticator app (TOTP), one-time codes sent to a verified email address, and recovery codes. You manage them in **Account** > **Sign-in methods**.
+A second sign-in step stops a stolen password alone from signing in. The Console accepts a passkey, an authenticator app, a one-time code sent to a verified email address, and recovery codes for when none of those is at hand. You manage them in the **Sign-in methods** section of your account.
+
+| You want to | Read |
+| --- | --- |
+| See which methods protect your account | [Read your sign-in methods](#read-your-sign-in-methods) |
+| Add a passkey, an app or an email code | [Add a method](#add-a-method) |
+| Add an authenticator app step by step | [Add an authenticator app](#add-an-authenticator-app) |
+| Get a new set of recovery codes | [Keep recovery codes](#keep-recovery-codes) |
+| Stop using a method | [Remove a method](#remove-a-method) |
 
 ## Before you begin
 
 - A signed-in Console session. See [Sign in to the Console](sign-in.md).
-- For email codes, a verified email address on your profile and a verified SMTP relay. See [Manage your profile and preferences](manage-your-profile.md) and [Configure email delivery](../administration/configure-smtp.md).
+- For email codes, a verified email address in your profile and working email delivery. See [Manage your profile and preferences](manage-your-profile.md) and [Configure email delivery](../administration/configure-smtp.md).
 - A tenant Security Policy that allows the method. See [Set the tenant Security Policy](../administration/set-the-security-policy.md).
 
-## Add a passkey
+## Read your sign-in methods
 
-A passkey is your device's fingerprint, face or screen lock, or a security key. It completes the second step, confirms sensitive actions, and can sign you in with no password. It works only on the Console it was created for, so it cannot be phished.
+<figure><picture><source srcset="../.gitbook/assets/platform-access-sign-in-methods-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-sign-in-methods.webp" alt="The Sign-in methods section of the Account page with an authenticator app enrolled, Add method, and the recovery codes with Regenerate recovery codes"></picture><figcaption><p>Your sign-in methods</p></figcaption></figure>
 
-1. Open the user menu and select **Account**. Go to **Sign-in methods**.
-2. Under **Methods**, select **Add method**.
-3. In **Add a sign-in method**, choose **Passkey**.
-4. Enter a **Passkey name** and confirm it is you.
-5. Select **Create passkey** and follow your browser.
+Open the user menu, select **Account**, then **Sign-in methods** in the list of sections.
 
-The Console shows **Passkey added**. To rename or remove one, use the icon buttons in its row. An account holds at most 20 passkeys.
+1. **Add method** adds a passkey, an authenticator app or an email code.
+2. **Authenticator app** is one method your account already has. Each method has its own row.
+3. **Disable authenticator app**, the bin icon in the row, removes that method.
+4. **Regenerate recovery codes** replaces your recovery codes with a new set.
+5. **Codes left** shows how many recovery codes you can still use.
+
+When your account has no method yet, the list says that your password alone can sign in.
+
+## Add a method
+
+<figure><picture><source srcset="../.gitbook/assets/platform-access-add-method-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-add-method.webp" alt="The Add a sign-in method dialog offering a passkey or an authenticator app"></picture><figcaption><p>Add a sign-in method</p></figcaption></figure>
+
+Select **Add method** to open **Add a sign-in method**. It offers only what your account and your tenant allow.
+
+1. **Passkey** uses your device's fingerprint, face or screen lock, or a security key. Enter a **Passkey name**, select **Create passkey** and follow your browser. A passkey also confirms sensitive actions and can sign you in without a password.
+2. **Authenticator app** uses six-digit codes from an app on your phone. See [Add an authenticator app](#add-an-authenticator-app).
+
+Each verified email address of your profile is offered too. Choose one, enter the code the Console emails to it, and select **Use this email**.
 
 {% hint style="info" %}
-A browser ties a passkey to the host name of the page. Passkeys do not work when the Console is opened at an IP address such as `127.0.0.1`, or over plain HTTP at any host other than `localhost`. The Console then names the address to open instead.
+A browser ties a passkey to the name of the address you opened the Console at. When you open the Console at a bare IP address, the dialog names the address to open instead.
 {% endhint %}
-
-A passkey marked **Not accepted** may have been copied: its use counter went backwards. It no longer signs you in. Remove it and add another.
 
 ## Add an authenticator app
 
-1. Open the user menu and select **Account**. Go to **Sign-in methods**.
-2. Under **Methods**, select **Add method**.
-3. In **Add a sign-in method**, choose **Authenticator app**.
-4. In **Set up authenticator app**, scan the QR code with your authenticator app, or select **Copy secret** and enter it manually.
-5. Enter the code from the app in **Six-digit code**.
-6. Select **Verify and enable**.
+<figure><picture><source srcset="../.gitbook/assets/platform-access-totp-setup-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-totp-setup.webp" alt="The Set up authenticator app dialog with the QR code, the secret to copy, the six-digit code boxes and Verify and enable"></picture><figcaption><p>Set up an authenticator app</p></figcaption></figure>
 
-The Console shows **Authenticator app enabled**.
+In **Add a sign-in method**, choose **Authenticator app**. **Set up authenticator app** opens.
 
-## Add an email code
-
-1. Under **Methods**, select **Add method**.
-2. Choose one of your verified email addresses.
-3. In **Use this email as a sign-in method**, enter the code the Console emailed you.
-4. Select **Use this email**.
-
-Confirming the change signs your sessions out. Sign in again with your updated methods.
+1. **The QR code** adds your account to the app. Scan it with your authenticator app.
+2. **Copy secret** copies the same secret, for an app that cannot scan.
+3. **Six-digit code** takes the code the app now shows.
+4. **Verify and enable** turns the method on. The Console says **Authenticator app enabled**.
 
 ## Keep recovery codes
 
-**Recovery codes** shows how many are left. To get a new set:
+A recovery code signs you in once when you cannot use any other method.
 
 1. Select **Regenerate recovery codes**.
-2. Verify your identity in the dialog, then select **Regenerate**.
-3. Select **Download** to save `recovery-codes.txt`. The codes are not shown again.
+2. Confirm it is you, then select **Regenerate**.
+3. Select **Download** to save the codes. They are not shown again.
 
-You receive 10 codes of 12 characters. The previous codes stop working.
+The new set replaces the old one: earlier codes stop working.
 
 ## Remove a method
 
-To remove a passkey, select the icon button **Remove {name}** in its row, verify your identity and select **Remove passkey**. To remove the authenticator app, select the icon button **Disable authenticator app** in its row, verify your identity in the dialog and select **Disable**. Your sessions are signed out. To stop using an email address, select **Remove {email} as a sign-in method** in its row, enter the emailed code and select **Stop using this email**.
+Select the bin icon in the method's row, confirm it is you, then confirm the removal. Removing the authenticator app signs out your sessions.
 
 {% hint style="warning" %}
-You cannot turn off the authenticator app while any realm you can reach requires MFA. The Control Plane refuses with `AUTH_MFA_003`. Another method, such as a passkey, lets you. You cannot remove your last passkey while a passkey is required (`PASSKEY_REQUIRED_BY_POLICY`).
+You cannot remove your last method while a tenant you can reach requires a second sign-in step, or your last passkey while a passkey is required. Add another method first.
 {% endhint %}
 
-## Change your password
+## If something goes wrong
 
-1. Under **Password**, enter **Current password**, **New password** and **Confirm new password**.
-2. Select **Change password**.
-
-The Console shows **Password changed**. An account without a local password shows "This account has no local password. Use your identity provider or an available password reset flow."
-
-## When MFA is required
-
-When the Security Policy requires MFA and your account has no factor, every page except your account shows **Multi-factor authentication is required** (`MFA_ENROLLMENT_REQUIRED`). Add a method here, then open the page again.
-
-When the Security Policy requires a passkey and your account has none, they show **Your organization requires a passkey** (`PASSKEY_ENROLLMENT_REQUIRED`). Add one here. A session that was not proved with a passkey shows **Your organization requires your passkey** (`PASSKEY_VERIFICATION_REQUIRED`) and asks for it.
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Multi-factor authentication is required** on every page but your account | Your tenant requires a second step and your account has none. | Add a method here, then open the page again. |
+| **Your organization requires a passkey** | Your tenant requires a passkey and your account has none. | Add a passkey here. |
+| **Add method** is greyed out | Your tenant's Security Policy allows no further method. Point at the button to read why. | Ask your administrator which methods are allowed. |
+| **Regenerate recovery codes** is greyed out with **Your security policy does not allow recovery codes.** | Your tenant turned recovery codes off. | Use another method as your fallback. |
 
 ## Next steps
 

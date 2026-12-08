@@ -1,84 +1,87 @@
 ---
-description: "Find approval requests from every product, approve or reject them, withdraw your own, and follow what an approved command ran."
+description: "Find the requests that wait for your decision in Approvals, read what approving runs, approve or reject them, and withdraw a request of your own."
 tags: [Platform, Approvals]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Approve or reject a request
 
-Some actions in the products wait for a human decision before their command runs. **Approvals** lists every such request you can see, from every product. Open it from the **Account** group of the navigation.
+Some actions wait for a person to decide before they run, such as deleting an Index or a change staged by Vela. **Approvals** lists every such request you can see, from every product. Open it from the **Account** group of the navigation.
 
-## Before you begin
+A request waits under **Needs my decision** for the people who may decide it. When it has all the approvals it needs, the action runs, and the result stays on the request.
 
-- The decide permission of the request's kind. Each kind names its own view and decide permissions. See [Request kinds](#request-kinds).
-- For a kind that separates duties, another person than the requester. See [Who decides](#who-decides).
+| You want to | Read |
+| --- | --- |
+| See what waits for you | [Find a request](#find-a-request) |
+| Read a request and decide | [Decide](#decide) |
+| Take back a request you raised | [Withdraw your own request](#withdraw-your-own-request) |
+| Know who may decide a kind of request | [Request kinds](#request-kinds) |
 
 ## Find a request
 
-Choose a view:
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-approvals-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-approvals.webp" alt="The Approvals inbox on Needs my decision with three pending requests, their subject, state, approvals, who raised them, when, and when they expire"></picture><figcaption><p>Approvals</p></figcaption></figure>
 
-| View | Shows |
-| --- | --- |
-| **Needs my decision** | Requests you may approve or reject now |
-| **Pending** | Every pending request you can see |
-| **My requests** | Requests raised in your name |
-| **Closed** | Applied, rejected, expired and withdrawn requests |
-| **All** | Every request you can see |
+Each row shows the **Request**, its **Subject**, **State**, who it was **Raised by**, when it was **Raised**, and when it **Expires** without a decision.
 
-Search with **Search requests**, or filter by **Request kind**. Each row shows the **Request**, **Subject**, **State**, **Approvals** ("{x} of {y}"), **Raised by**, **Raised** and **Expires**.
+1. **Needs my decision**: the requests you may approve or reject now. **Pending**, **My requests**, **Closed** and **All** follow. **Search requests** finds a request by its words.
+2. **Request kind**: keeps one kind of request.
+3. **Approvals**: how many approvals the request has, out of how many it needs.
+4. **Set the request timeout of this tenant to 60 seconds**: a request. Select a row to open it.
 
 ## Decide
 
-1. Select the request. The detail sheet shows **Request**, **What approving runs** (the exact command arguments and their **Payload digest**), **Decisions** and **Result**.
-2. Choose:
-   - **Approve**, then confirm with **Approve**. If yours is the last approval needed, the command runs now, as you, with your permissions checked again.
-   - **Reject**, enter the **Reason** (required, up to 2000 characters), and select **Reject request**. One rejection closes the request and the requester sees your reason.
-3. If the request needs details only the raising product can collect, the sheet shows **Approve where it was raised**. Select **Open where it was raised** to approve it there. You can still reject it here.
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-approval-request-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-approval-request.webp" alt="An approval request open in its sheet with who raised it, who decides, what approving runs, and the Approve and More actions buttons"></picture><figcaption><p>An approval request</p></figcaption></figure>
 
-The arguments cannot change after the request is raised.
+The sheet shows who the request was **Raised by**, its **Decisions** so far, and its **Result**.
+
+1. **Who decides**: anyone with the permission to decide, someone other than the requester, or only the person it was made for. See [Request kinds](#request-kinds).
+2. **What approving runs**: the exact values the action receives. They cannot change after the request is raised.
+3. **Approve**: approves the request. Confirm in the dialog. When yours is the last approval needed, the action runs at once, as you, with your permissions checked again.
+4. **More actions**: holds **Reject**, **Withdraw** for your own request, and **Open where it was raised**.
+
+To reject, select **Reject** under **More actions**, give the reason, and select **Reject request**. One rejection closes the request, its action never runs, and the requester sees your reason.
+
+Some requests need details that only the page where they were raised collects. The sheet then shows **Approve where it was raised**: select **Open where it was raised** to approve it there. You can still reject it here.
+
+If the approved action fails, the request stays pending and the sheet says why. Correct the cause and approve again, or select **Run the approved command again** on an approved request.
 
 ## Withdraw your own request
 
-Open your request and select **Withdraw**, then **Withdraw request**. Its command never runs.
-
-## When the command refuses
-
-If the approved command fails, the sheet shows **The command refused: {code}** and the request stays pending. Correct the cause, then approve again, or select **Run command again** on an approved request.
-
-## Who decides
-
-| Rule | Meaning |
-| --- | --- |
-| **Anyone with the decide permission** | The requester may approve their own request |
-| **Someone other than the requester** | Four-eyes: the requester may not decide |
-| **Only the person it was made for** | Suggestions made for one user, visible only to them |
-
-A request needs one to five approvals. It expires after at most 90 days.
+Open a request you raised, select **Withdraw** under **More actions**, then **Withdraw request**. Its action never runs.
 
 ## Request kinds
 
-| Kind | Product | Decide permission | Who decides |
+| Kind | Product | Who decides | Permission to decide |
 | --- | --- | --- | --- |
-| Incident change proposed by Vela | Atlas | `incidents:update` | Anyone with the decide permission |
-| Index deletion | Atlas | `indexes:delete:approve` | Someone other than the requester |
-| Realm cryptographic erase | Atlas | `indexes:crypto_erase:approve` | Someone other than the requester |
-| Indicator publication proposed by automation | Forecast | `forecast:publish` | Someone other than the requester |
-| Entity merge suggested by Forecast AI | Forecast | `forecast:intelligence.resolve` | Only the person it was made for |
-| Search suggested by Forecast AI | Forecast | `forecast:read` | Only the person it was made for |
-| Report draft suggested by Forecast AI | Forecast | `forecast:manage` | Only the person it was made for |
+| Change staged by Vela | Platform | Only the person it was made for | `vela:use` |
+| Case change proposed by Vela | Atlas | Anyone with the permission to decide | `cases:update` |
+| Index deletion | Atlas | Someone other than the requester | `indexes:delete:approve` |
+| Realm cryptographic erase | Atlas | Someone other than the requester | `indexes:crypto_erase:approve` |
+| Indicator publication proposed by automation | Forecast | Someone other than the requester | `forecast:publish` |
+| Activate a Forecast event policy | Forecast | Someone other than the requester | `forecast:automation.approve` |
 
-## Errors
+A request needs from one to five approvals, and waits at most 90 days. Index deletion and Realm cryptographic erase are decided from the Atlas Indexes page, and Activate a Forecast event policy from Forecast settings.
 
-| Code | Meaning |
+## Who can do what
+
+Each kind of request names its own permissions: one to see it, and one to decide it. The decide permission of each kind is in [Request kinds](#request-kinds).
+
+| You want to | Permission |
 | --- | --- |
-| `APPROVAL_NOT_PENDING` | The request was already decided, withdrawn or applied. |
-| `APPROVAL_EXPIRED` | The request expired before a decision. |
-| `APPROVAL_CHANGED` | The request changed since you opened it. Reload it. |
-| `APPROVAL_OWN_REQUEST` | The kind separates duties and you raised the request. |
-| `APPROVAL_ALREADY_DECIDED` | You already decided this request. |
-| `APPROVAL_NOT_REQUESTER` | Only the requester may withdraw. |
-| `APPROVAL_PAYLOAD_INTEGRITY_FAILED` | The arguments no longer match their digest. |
+| See a Case change proposed by Vela | `cases:read` |
+| See an Indicator publication or a Forecast event policy request | `forecast:read` |
+| See an Index deletion | `indexes:delete:approve` |
+| See a Realm cryptographic erase | `indexes:crypto_erase:approve` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| "You cannot decide this request." | You raised it and its kind needs someone else, you lack its decide permission, or you already decided. | Ask another approver. |
+| The request is no longer pending | Someone decided, withdrew or applied it, or it expired. | Read its **Result**. |
+| "The request was not withdrawn" | Only the requester may withdraw, or it is no longer pending. | Ask the requester, or read its state. |
+| "Give the reason for rejecting." | A rejection needs a reason. | Write what the requester is told. |
 
 ## Next steps
 

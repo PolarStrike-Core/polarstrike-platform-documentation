@@ -1,56 +1,60 @@
 ---
-description: "Find who changed what: the change history on an object, the audit trail of a user, and the full audit Index in Atlas Discover."
+description: "Find who changed what: the change history of a record, the audit trail of a user, the questions asked of Vela, and the full audit Index in Atlas Discover."
 tags: [Platform, Administration, Audit]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Review the audit trail
 
-The Control Plane audits every state-changing request made with a signed-in session, and records specific events such as Security Policy changes. The database is the source of record. The audit records are also delivered to the Atlas Index `audit`, where you search them with StrikeQL.
+The Control Plane records every change made with a signed-in session, and named events such as a Security Policy change, a secret rotation or a job that was queued. Each record links to the one before it, so a removed or altered record shows. The records are also delivered to the Atlas Index named audit, where you search them in Discover.
+
+| You want to | Read |
+| --- | --- |
+| See who changed one record | [Read a record's change history](#read-a-records-change-history) |
+| See what one person did | [Read a user's activity](#read-a-users-activity) |
+| Search every record | [Search the audit Index](#search-the-audit-index) |
+| See the questions asked of Vela | [Review Vela runs](#review-vela-runs) |
 
 ## Before you begin
 
-- `audit:read` for any audit route. See [Permissions](../reference/permissions.md).
-- For the full trail, Atlas licensed, an Atlas Indexer that holds the `audit` Index, and `discover:read`. See [Enroll an Indexer](../infrastructure/enroll-an-indexer.md).
+- For the full trail, Atlas licensed and an Atlas Indexer that holds the audit Index. See [Enroll an Indexer](../infrastructure/enroll-an-indexer.md).
 
-## What a record holds
+## Read a record's change history
 
-| Field in the `audit` Index | Holds |
-| --- | --- |
-| `event.action` | `http.{METHOD}` for a request, or a named event |
-| `event.outcome` | The outcome of the action |
-| `actor.type`, `actor.id`, `actor.display_name` | Who acted |
-| `resource.type`, `resource.id` | The resource, taken from the request path for a request |
-| `http.request_id` | The request ID, also shown in the change history |
-| `audit.integrity_hash`, `audit.previous_hash` | The hash chain that links each record to the previous one |
-
-Named events include `security_policy.update`, `secret.created`, `secret.rotated`, `secret.revoked`, `smtp.settings.update`, `job.enqueue`, `setting.scoped.set` and `control_plane.configuration_updated`.
-
-## Read the change history of an object
-
-A Node Policy shows its change history. The table lists **When**, **Actor**, **Action**, **Result** and **Request** for each change. **Open full audit trail in Discover** opens the complete record.
+A record with a **Change history**, such as a Node Policy, lists each change with **When** it happened, the **Actor**, the **Action** and its **Result**. **Open full audit trail in Discover** opens every record of it in Atlas Discover.
 
 ## Read a user's activity
 
-Open the user's detail page and select **View audit trail** under **Audit**. Atlas Discover opens with a query on the user's ID. See [Manage a user account](../identity/manage-a-user.md).
+Open the user's page and select **View audit trail** under **User audit trail**. Atlas Discover opens with the records of that user. See [Manage a user account](../identity/manage-a-user.md).
 
 ## Search the audit Index
 
-In Atlas Discover, search the `audit` Index. For example, this query lists the changes to the tenant Security Policy:
+In Atlas Discover, choose the audit Index. Each record holds who acted, the action, its outcome, the record it changed, and when. Filter by the actor or the action to follow one person or one kind of change. See the [StrikeQL quickstart](/docs/strikeql/guides/getting-started.md) for the query language.
 
-{% code title="Security Policy changes" %}
-```strikeql
-from index=audit event.action = "security_policy.update"
-| table @timestamp, actor.display_name, event.outcome
-```
-{% endcode %}
+## Review Vela runs
 
-See the [StrikeQL quickstart](/docs/strikeql/guides/getting-started.md) for the query language.
+**Administration**, **Vela Audit** lists every question asked of Vela in the tenant. Select a run to see the answer, the tools Vela used, its citations and the changes it staged. **Show only this person's runs** keeps the runs of the person who asked it.
 
 ## Retention
 
-**Audit retention days** in **Management** > **Configuration** > **Operations** > **Runtime settings** sets how long audit records are kept. The default is 90 days. See [Change Control Plane configuration](change-configuration.md).
+**Audit retention** in **Tenant settings**, under **Runtime settings**, sets how many days audit records are kept. See [Change Control Plane configuration](change-configuration.md#change-a-tenants-settings).
+
+## Who can do what
+
+| You want to | Permission |
+| --- | --- |
+| Read change histories and audit records | `audit:read` |
+| Search the audit Index in Discover | `discover:read` |
+| Read every Vela run in the tenant | `vela:runs:read` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| "No recorded changes" | Nothing changed yet, or the records are older than the retention period. | Check **Audit retention** in **Tenant settings**. |
+| Discover finds no audit records | No Atlas Indexer holds the audit Index. | Place the audit Index on an Atlas Indexer. See [Manage an Indexer](../infrastructure/manage-an-indexer.md#place-indexes). |
+| "Reading Vela runs requires the vela:runs:read permission in this realm." | You cannot read other people's Vela runs. | Ask an administrator. |
 
 ## Next steps
 

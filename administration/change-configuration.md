@@ -1,56 +1,91 @@
 ---
-description: "Review and change the saved Control Plane configuration, live runtime settings, telemetry routes and the default application."
+description: "Change the configuration of the Control Plane in Platform administration, and the runtime settings, Telemetry routes and Vela limits of a tenant in Tenant settings."
 tags: [Platform, Administration, Configuration]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Change Control Plane configuration
 
-**Management** > **Configuration** shows the saved configuration of the Control Plane deployment, the tenant Security Policy and telemetry routing. Some settings apply live. Others wait for a Control Plane restart. Secret fields show their provider reference, never the secret value.
+**Platform settings**, **Configuration** opens one of two pages, depending on the scope you work in. In Platform administration it shows the configuration of the Control Plane itself. In a tenant it shows **Tenant settings**: how that tenant runs and how its people sign in. Each section is saved on its own.
 
-## Before you begin
+| You want to | Read |
+| --- | --- |
+| Change how the Control Plane runs | [Change the Control Plane configuration](#change-the-control-plane-configuration) |
+| Change logging and retention for a tenant | [Change a tenant's settings](#change-a-tenants-settings) |
+| Send a tenant's records somewhere | [Route a tenant's Telemetry](#route-a-tenants-telemetry) |
+| Choose where people land after sign-in | [Choose the default application](#choose-the-default-application) |
 
-- Platform scope and `control_plane:read` to open the page, and `control_plane:manage` to save, reset or cancel. See [Switch realm or platform scope](../realms/switch-scope.md) and [Permissions](../reference/permissions.md).
-- For the live sections, the tenant permissions they name: `settings:runtime:manage` for runtime settings, `telemetry:manage` for telemetry routes and `settings:update` for the default application. See [Permissions](../reference/permissions.md).
+## Change the Control Plane configuration
 
-## Change saved settings
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-cp-configuration-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-cp-configuration.webp" alt="The Control Plane configuration page with what is in effect, how many settings differ from the default, the Save changes bar and the configuration sections"></picture><figcaption><p>Control Plane configuration</p></figcaption></figure>
 
-1. Open **Management** > **Configuration**.
-2. Choose a section in the left navigation: **Operations**, **Network & Web**, **Identity & Access**, **Data & Query**, **Trust & PKI**, **Observability & Runtime** or **Console**.
-3. Edit the fields. Each field's helper line shows its key and tags such as **changes require restart**, **applies without restart** or **secret reference**.
-4. Select **Review {n} changes** in the control bar.
-5. In **Review configuration changes**, read each change. It is tagged **Requires restart**, **Applies live** or **Removes unsupported override**, with the **Currently effective**, **Previously saved** and **Proposed** values.
-6. Select **Save reviewed changes**.
+Switch to Platform administration and open **Configuration**. See [Realms and scopes](../concepts/realms-and-scopes.md). The header shows the **Control Plane** that answered, the **Saved configuration**, and **In effect** once every instance applied it.
 
-Saving does not restart services. Each Control Plane instance reports when the changes take effect. A banner such as "{n} saved setting changes are waiting for this CP instance to restart." lists what still waits. To return a field to its default, select its reset button, **Reset to default (clear override)**.
+1. **Changed from default**: how many settings differ from their default.
+2. **Save changes**: saves what you changed in every section. **Discard changes** beside it drops your edits.
+3. **Network and web**: one of the sections, listed below.
 
-{% hint style="warning" %}
-Settings tagged **Requires restart** take effect only after you restart each Control Plane instance. Plan the restart before you save.
-{% endhint %}
+| Section | What it holds |
+| --- | --- |
+| **Network and web** | Where the Control Plane answers, who may call it, and the Console it serves. |
+| **Identity and access** | Sessions, sign-in limits, passkeys, single sign-on and API keys of the whole deployment. |
+| **Data and trust** | The Control Plane's own event store and Telemetry spool, certificate lifetimes, and how tenants' secrets are sealed. |
+| **Observability and runtime** | Deployment, logging, self-monitoring and the process itself. |
+| **Telemetry routes**, **Telemetry spool** | Where the Control Plane's own records go, and what waits until a destination confirms them. |
+| **Vela models**, **Vela limits** | The model pool Vela uses, and the question limits a tenant gets without its own. |
+| **Software updates** | How the last look for new releases went. |
+| **Default application** | Where a person lands after sign-in, and whose artwork the sign-in page shows. |
 
-## Change live runtime settings
+To change a setting:
 
-Under **Operations** > **Runtime settings**, set **Log level**, **Request timeout seconds**, **Event retention days** and **Audit retention days** for the selected tenant, then select **Save changes** in the controls above the page. These apply without a restart.
+1. Edit it in its section. A changed field shows **Changed from its default**, and **Use the default again** brings the default back.
+2. Select **Save changes**. **Review configuration changes** opens, with the **Currently effective** and the **Previously saved** value of each change, and whether it **Applies at once**.
+3. Select **Save reviewed changes**.
 
-## Route platform Telemetry
+Saved changes apply while the Control Plane runs. Each instance reports when it applied them; until then the page reads **Not fully applied yet**. A secret field shows only where the secret comes from, never the secret.
 
-Under **Operations** > **Platform telemetry routes**, select **Add route**. Enter **Name**, **Priority (low = first)**, **Minimum severity** and **Match stream or index**, then choose the **Destination**: **Assigned Indexer primary**, **Syslog (external SIEM)** or **Local file spool**. For Syslog, enter **Host**, **Port**, **Protocol** and **Format**, and keep **Verify the server certificate** on with TLS.
+## Change a tenant's settings
+
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-tenant-settings-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-tenant-settings.webp" alt="The Tenant settings page with its sections for runtime settings, the Security Policy, Telemetry routes and spool and Vela, and the log level and retention of the tenant"></picture><figcaption><p>Tenant settings</p></figcaption></figure>
+
+In a tenant, open **Configuration**. The page reads **Tenant settings**.
+
+1. **Runtime settings**: the tenant's logging, request time limit and retention. They apply at once.
+2. **Security policy**: how people sign in to the tenant. See [Set the tenant Security Policy](set-the-security-policy.md).
+3. **Telemetry routes**: where the tenant's records from the Control Plane go. See [Route a tenant's Telemetry](#route-a-tenants-telemetry). **Telemetry spool**, below it, shows what waits until its destination confirms it.
+4. **Log level**: how much the tenant logs. **Request timeout** sets how many seconds a request may take, **Event retention** and **Audit retention** how many days events and the audit log are kept.
+
+**Vela models** chooses the model pool Vela uses in the tenant, and **Vela limits** its question limits. A tenant without its own Vela limits uses the platform's. Save each section with the **Save changes** bar that appears when you edit it.
+
+## Route a tenant's Telemetry
+
+Under **Telemetry routes**, add a route and choose where the records go: the tenant's Indexers, a syslog destination such as an external SIEM, or a file on the Control Plane host. A route can keep only records from a minimum severity, or from one Index. For syslog over TLS, keep the server certificate check on.
 
 ## Choose the default application
 
-Under **Console** > **Default application**, choose where users land after signing in, and whose brand themes the sign-in page. **Automatic** picks the first licensed product alphabetically. Select **Save changes**.
+In Platform administration, under **Default application**, choose the product people land in after they sign in. **Automatic** keeps working when the License changes, and only licensed products are offered. When nothing is licensed, signing in opens Management.
 
-## If a save is unconfirmed
+## Who can do what
 
-When a save's outcome is unknown, the page shows "Configuration save outcome awaiting confirmation." Select **Check saved result**. To stop a delayed save, select **Cancel uncommitted save**. If it already committed, its receipt is returned and the saved settings are kept.
-
-## Errors
-
-| Code or message | Meaning |
+| You want to | Permission |
 | --- | --- |
-| `CONFLICT` "platform configuration or instance defaults changed; reload before saving" | Someone saved a newer configuration. Select **Discard changes** and review the current values. |
-| `VALIDATION_001` "configuration key is unknown or file-only" | The key cannot be edited from the Console. Change it in the configuration file on the Control Plane host. |
+| Open the Control Plane configuration | `control_plane:read` |
+| Save the Control Plane configuration | `control_plane:manage` |
+| Open Tenant settings | `settings:read` |
+| Save runtime settings | `settings:runtime:manage` |
+| Change Telemetry routes | `telemetry:manage` |
+| Change the default application | `settings:update` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| "Configuration changed. Review the latest settings before saving." | Someone saved a newer configuration while you edited. | Select **Discard changes**, then make your change again. |
+| "A section cannot be saved as it is. It says why." | A value in one section is not valid. | Open the section, correct the marked field, then save. |
+| "The saved configuration is invalid, so this Control Plane keeps running on its last valid one." | A saved value cannot be used. | Correct the setting the page marks, or bring back its default. |
+| "Configuration save outcome awaiting confirmation." | The Console did not hear back from the Control Plane. | Select **Check saved result** before you change anything else. |
+| "Changing this requires the control_plane:manage permission." | You can read the configuration but not change it. | Ask a platform administrator. |
 
 ## Next steps
 

@@ -1,52 +1,69 @@
 ---
-description: "Understand realms, the platform scope, roles and permissions, and how they decide what you see and change in the Console."
+description: "Understand tenants, Platform administration, roles and permissions, and how they decide what you see and change in the Console."
 tags: [Platform, Realms, Permissions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Realms and scopes
 
-A realm is a security boundary for identities and their data. The **Tenants** page calls a realm a tenant: both words name the same thing. Users, groups, roles, Nodes, Indexers and product data belong to one realm, and the database isolates each realm's rows from every other realm.
+A tenant keeps one organization's people and data apart from every other tenant on the deployment. The Console also calls a tenant a realm: both words name the same thing. Users, groups, roles, API keys, Nodes, Indexers and product data all belong to one tenant, and no tenant ever sees another tenant's records.
 
-<figure><picture><source srcset="../.gitbook/assets/platform-scopes-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-scopes.svg" alt="The platform scope sits above root tenants. A root tenant can hold child tenants. The scope selector switches between the sign-in scope, Platform and each realm where you hold a role."></picture><figcaption><p>The platform scope, root tenants and child tenants.</p></figcaption></figure>
+Above the tenants sits **Platform administration**, where platform administrators run the deployment itself. Where you work at a given moment, one tenant or Platform administration, is your scope.
 
-## Scopes
+## Where your scope shows
 
-Every request the Console sends carries a scope:
+<figure><picture><source srcset="../.gitbook/assets/platform-access-scope-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-scope-menu.webp" alt="The scope menu open with a search box, Platform administration and Platform space under Administration, and the tenants under Tenants with the current one checked"></picture><figcaption><p>The scope menu</p></figcaption></figure>
 
-| Scope | What it reaches | Who can select it |
+1. **Find a tenant or platform** filters the list as you type.
+2. **Platform administration** manages the deployment and its tenants. Only people with a platform role see it.
+3. **Platform space** opens Atlas on the Control Plane's own Telemetry, which no tenant sees.
+4. **Tenants** lists every tenant where you hold a role.
+5. **The check mark** shows the scope you are in now.
+
+The scope menu changes the scope of the current browser tab only, so two tabs can work in two tenants at once. See [Switch realm or platform scope](../realms/switch-scope.md).
+
+## What each scope reaches
+
+| Scope | What you manage there | Who can choose it |
 | --- | --- | --- |
-| A realm | The users, infrastructure and product data of that realm | Anyone with a live role binding in the realm |
-| Platform | Deployment-wide administration: configuration, license documents, root tenants, tenant offboarding and deletion | Users who hold platform roles |
+| A tenant | Its users, groups, roles, identity providers, API keys, service accounts, Nodes, Indexers and product data | Anyone who holds a role in that tenant |
+| **Platform administration** | The deployment: configuration, the License, email delivery, software updates, high availability, and creating, offboarding and deleting tenants | People who hold a platform role |
 
-Your sign-in scope is the realm you signed in to. The scope selector in the top bar switches scope for the current browser tab and reloads the page. See [Switch realm or platform scope](../realms/switch-scope.md).
+Each scope shows its own pages. Inside a tenant, the deployment's pages are hidden, and Platform administration holds no products. Opening a deployment page from inside a tenant shows **This page belongs to Platform administration** instead of the page.
 
-Two error codes tell you that an operation needs the other scope:
+## Tenant status
 
-| Code | Console message |
+A tenant is **Active**, **Suspended** or **Archived**. People of a suspended or archived tenant cannot sign in, and the scope menu shows such a tenant greyed out with its status. Offboarding archives a tenant. See [Create a tenant](../realms/create-a-tenant.md) and [Offboard and delete a tenant](../realms/offboard-a-tenant.md).
+
+## Roles and permissions
+
+A permission allows one action in one area, for example reading users or managing Nodes. Each permission has a domain and a risk level. **Identity & Access**, **Permissions** lists every permission. See [See who has access](../identity/access-overview.md).
+
+A role bundles permissions. The deployment comes with built-in roles, such as **Super Admin**, **Realm Owner**, **Security Administrator**, **Security Analyst**, **Node Operator** and **Auditor**. Built-in roles cannot be edited. You can build custom roles of your own. You give a role to a user or to a group, and what a person may do is everything their own roles and their groups' roles allow together. See [Create a custom role](../identity/create-a-role.md) and [Assign a role](../identity/assign-a-role.md).
+
+You can never give a permission that you do not hold yourself.
+
+## Who can do what
+
+| Action | Who can do it |
 | --- | --- |
-| `PLATFORM_SCOPE_REQUIRED` | This is platform administration. Switch to the platform scope to use it. Your session is still active. |
-| `REQUEST_REALM_REQUIRED` | Select a tenant to use this operation. Your session is still active. |
+| Work inside a tenant | Anyone with a role in that tenant |
+| Open **Platform administration** | People with a platform role |
+| Create, offboard or delete a tenant | Platform administrators |
+| Create roles and assign them | People whose role lets them manage roles, for example **Realm Owner** or **IAM Administrator** |
 
-## Tenant hierarchy
+## If something goes wrong
 
-At platform scope you create root tenants. From inside a tenant you create child tenants beneath it. A tenant has a status: `active`, `suspended` or `archived`. Users of a suspended or archived tenant cannot sign in. See [Create a tenant](../realms/create-a-tenant.md) and [Offboard and delete a tenant](../realms/offboard-a-tenant.md).
+| You see | Why | What to do |
+| --- | --- | --- |
+| **This is platform administration. Switch to the platform scope to use it. Your session is still active.** | The action changes the deployment, and you are inside a tenant. | Choose **Platform administration** in the scope menu, then try again. |
+| **Select a tenant to use this operation. Your session is still active.** | The action belongs to one tenant, and you are in Platform administration. | Choose the tenant in the scope menu, then try again. |
+| **You cannot grant roles or permissions you do not hold yourself.** | You tried to give a permission or role that goes beyond your own. | Ask someone who holds that access to grant it. |
+| **Verify your identity** | The action needs a fresh proof that it is you. | Confirm with your password, passkey or authenticator app, then submit the action again. |
 
-## Permissions and roles
-
-A permission names one action on one resource, written `resource:action`, such as `users:read`, `nodes:manage` or `integrations:oidc:manage`. Each permission has a domain and a risk level. **Management** > **Permissions** lists the whole catalog and the API routes each permission governs.
-
-A role bundles permissions. Built-in roles such as `super_admin`, `realm_owner`, `security_admin`, `security_analyst` and `auditor` are managed by the platform and cannot be edited. Custom roles are yours. You grant a role to a user or a group through a role binding. A user's effective permissions are the union of the roles bound directly and the roles inherited from groups. See [Create a custom role](../identity/create-a-role.md) and [Assign a role](../identity/assign-a-role.md).
-
-You cannot grant a permission that you do not hold yourself. The Control Plane refuses such a change with `PRIVILEGE_ESCALATION_DENIED`, and the Console shows **The service refused this grant**.
-
-## Fresh identity checks
-
-Some sensitive actions, such as saving the Security Policy or deleting a tenant, can require a fresh identity check when step-up is enabled on the deployment. The Control Plane answers `STEP_UP_REQUIRED`, and the Console opens **Verify your identity**. Verify with an enrolled method, then submit the action again.
-
-## Related
+## Next steps
 
 - [Switch realm or platform scope](../realms/switch-scope.md)
+- [Create a tenant](../realms/create-a-tenant.md)
 - [Permissions](../reference/permissions.md)
-- [Assign a role](../identity/assign-a-role.md)

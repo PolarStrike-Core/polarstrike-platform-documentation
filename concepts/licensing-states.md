@@ -1,70 +1,77 @@
 ---
-description: "Understand the license states a product can be in, what each one allows, and how the Console signals them."
+description: "Understand the license states a product can be in, what each one still allows, and how the Console tells you."
 tags: [Platform, Licensing]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Licensing states
 
-A license document grants products, their features and their limits to a deployment. The Control Plane computes a state for each product from the documents it holds and the usage it meters. The state decides what the product's console and API allow. Retained data is never deleted in any state.
+A License grants products, their features and their limits to the whole deployment. Every tenant shares it. The Control Plane works out a state for each product from the License it holds and the usage it measures, and the state decides what that product still lets people do. Retained data is never deleted in any state.
 
-<figure><picture><source srcset="../.gitbook/assets/platform-license-states-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-license-states.svg" alt="Two ladders. As a license term ends, a product moves from Active to Grace to Expired. When usage exceeds the licensed limit, a product moves from Active to Read-only to Locked. Not licensed means no document entitles the product."></picture><figcaption><p>The two ways a product leaves the Active state.</p></figcaption></figure>
+A product leaves **Active** in one of two ways: its term ends, or its usage stays over the licensed limit.
+
+1. **Active.** Everything works.
+2. **Grace.** The term ended. Everything still works until the grace window closes.
+3. **Expired.** The grace window closed. Reading the product's data is restricted. Collection, retention and recovery go on.
+
+1. **Active.** Usage is within the License.
+2. **Read-only.** Usage went over the License. You can still search, view and export, and data keeps arriving, but changes wait until a License that covers the usage is applied or the days over the limit age out.
+3. **Locked.** The overuse went on. The product's pages are locked. License management and local sign-in stay open, so you can fix it.
 
 ## Product states
 
-**Management** > **Licensing** shows each product's state on the **Catalog** tab:
+The states appear on the Licensing page. See [Import a license](../administration/import-a-license.md).
 
-| State | Label | What it allows |
-| --- | --- | --- |
-| `active` | **Active** | Full function. |
-| `grace` | **Grace** | The entitlement expired. Full function continues until the grace window ends. |
-| `expired` | **Expired** | Grace has ended. Product data reads are restricted. Collection, retention and recovery continue. |
-| `soft_locked` | **Read-only** | Usage exceeded the license. You can search and view. Changes are refused with `LICENSE_READ_ONLY` until a license covering the usage is applied or the violating days age out. Ingestion and inline protection continue. |
-| `hard_locked` | **Locked** | A prolonged violation locked the product surface. License management and local sign-in remain available. |
-| `unlicensed` | **Not licensed** | No document entitles the product. |
-
-The catalog also flags installation mismatches: **Licensed but not installed: upgrade the binary or SKU to run it.**
+| State | What still works |
+| --- | --- |
+| **Active** | Everything. |
+| **Grace** | Everything, until the grace window ends. The page says when. |
+| **Expired** | Collection, retention and recovery. Reading product data is restricted. |
+| **Read-only** | Search, view, export, ingestion and inline protection. Changes are paused. |
+| **Locked** | License management and local sign-in. The product's pages are locked. |
+| **Not licensed** | Nothing in that product: the License does not include it. |
 
 ## The built-in trial
 
-A new deployment runs a 28-day trial of every product the license catalog offers. The Licensing header reads **Built-in trial**, then **Trial grace period** and **Trial expired**. During the trial, **Import license** reads **Upgrade license**.
+A new deployment starts with a built-in trial of the products, so you can set it up before a License arrives. The Licensing page then reads **Built-in trial**, later **Trial grace period** and finally **Trial expired**. Import or activate the License issued to your organization before the trial ends. See [Import a license](../administration/import-a-license.md).
 
-## How the Console signals a state
+## How the Console tells you
 
-The license banner under the top bar shows the worst condition, with **Review licensing**:
+A strip under the top bar shows the single worst licensing condition, with **Review licensing**. A healthy deployment shows no strip.
 
-| Banner headline | Condition |
+| The strip says | Why |
 | --- | --- |
-| **Licensing state unavailable** | The Control Plane cannot confirm licensing authority (`LICENSE_STATE_UNAVAILABLE` or `LICENSE_ESTATE_UNAVAILABLE`). |
-| **Licensing status unavailable** | Current entitlements could not be read. |
-| **License tamper suspected** | A clock rollback or an installation binding mismatch was detected. |
-| **{products} is licence-locked** | A product is `hard_locked`. |
-| **{products} has passed the license grace window** | A product is `expired`. |
-| **Read-only: your license is exceeded for {meter}** | A product is `soft_locked`. |
-| **{products} is in the license grace window** | A product is in `grace`. |
 | **Trial license: N days remaining** | The built-in trial is running. |
-| **Licensing enforcement is not armed** | Entitlements are not enforced on this deployment. |
+| **Trial license is in its grace window** | The trial ended; everything still works for a while. |
+| **Trial and grace window have expired** | The trial and its grace window are over. |
+| *Product* **is in the license grace window** | That product's term ended. |
+| **Read-only: your license is exceeded for** *meter* | That product used more than the License allows. |
+| *Product* **has passed the license grace window** | That product is expired. |
+| The product is locked by its License | That product is locked. |
+| **License tamper suspected** | The clock went backwards, or the installation no longer matches the one the License was issued to. |
+| **Licensing status unavailable** | The Console could not read the current License and usage. |
+| **Licensing state unavailable** | The Control Plane cannot confirm the License right now. Licensed work pauses; license administration stays open. |
+| **Licensing enforcement is not armed** | This deployment does not enforce the License, so every product is reachable. |
 
-A healthy deployment shows no banner. The app switcher badges each product with the same condition, and a product that is locked, not licensed or unavailable shows a lock screen instead of its pages. `grace` and `soft_locked` never lock the screen.
+The product switcher marks each product with the same condition, for example **Grace period**, **License expired**, **Read-only**, **Locked** or **Not licensed**. Opening a product that is locked, not licensed, not installed or whose License cannot be confirmed shows a lock screen in place of its pages, for example **Atlas is locked** or **Atlas is not licensed**. **Grace**, **Read-only** and **Expired** never lock the screen. Management and Infrastructure are never locked this way. See [Troubleshoot licensing locks](../troubleshooting/troubleshoot-licensing.md).
 
-## Capacity meters
+## What a License measures
 
-A license meters only what is billed:
+A License limits only what is billed:
 
-| Product | Meter |
+| Product | Measured |
 | --- | --- |
-| Atlas | Daily ingest volume |
-| Frontier | Daily ingest volume |
+| Atlas | Data taken in per day |
+| Frontier | Data taken in per day |
 | Keystone | Cryptographic assets tracked |
-| Forecast | Indicators tracked, configured feeds |
+| Forecast | Indicators tracked and feeds configured |
 | Polaris | AI analyses per day |
-| Breaker | Attack campaigns per month |
 
-Nodes, Indexers, users, scan targets, repositories and intelligence objects are never limited. Some meters are admission meters: over the limit, the next item, such as a Forecast feed, is refused with `LICENSE_CAPACITY_EXHAUSTED`. Daily ingest volume and AI analyses never refuse data. Their violations feed the read-only ladder. The **Capacity** tab shows each meter, its window, its enforcement and its usage.
+Nodes, Indexers, users, scan targets and repositories are never limited. Some limits refuse the next item once they are reached, for example a new Forecast feed. Data taken in and AI analyses are never refused: going over them leads to **Read-only** instead.
 
-## Related
+## Next steps
 
 - [Import a license](../administration/import-a-license.md)
 - [Troubleshoot licensing locks](../troubleshooting/troubleshoot-licensing.md)
-- [Product activation](https://polarstrike.com/docs/platform/licensing) on the PolarStrike website
+- [Console layout and navigation](console-layout.md)

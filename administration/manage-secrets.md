@@ -1,59 +1,85 @@
 ---
-description: "Store an encrypted secret for integrations, providers and components, rotate its value, and revoke it."
+description: "Store the encrypted secrets that integrations, identity providers and components use, rotate or revoke them, and see how they are protected."
 tags: [Platform, Administration, Secrets]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-06"
 ---
 
 # Store and rotate secrets
 
-**Management** > **Secrets** holds the encrypted secrets that integrations, identity providers and components reference. A form never stores a raw secret: it stores a reference to a secret kept here, or a `vault:` or `kms:` reference. The API never returns a secret value.
+**Administration**, **Secrets** holds the encrypted secrets of a tenant: passwords, API keys, files and certificates that integrations, identity providers and components use. A form never holds a secret itself, only a reference to one stored here. A stored value is never shown again.
+
+| You want to | Read |
+| --- | --- |
+| See the tenant's secrets | [Find a secret](#find-a-secret) |
+| Store a new secret | [Add a secret](#add-a-secret) |
+| Replace a value, or stop a secret from working | [Rotate or revoke a secret](#rotate-or-revoke-a-secret) |
+| See how secrets are protected | [Read the cryptography](#read-the-cryptography) |
 
 ## Before you begin
 
-- A tenant selected in the scope selector. See [Switch realm or platform scope](../realms/switch-scope.md).
-- `secrets:read` to open **Secrets**, and `secrets:manage` to add, rotate or revoke one. Without `secrets:manage`, **Add secret** is hidden. See [Permissions](../reference/permissions.md).
+- The tenant selected in the scope menu. See [Realms and scopes](../concepts/realms-and-scopes.md).
+
+## Find a secret
+
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-secrets-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-secrets.webp" alt="The Secrets page listing the secrets of the tenant with their kind, status, expiry, last rotation and creation time, and the Cryptography button"></picture><figcaption><p>Secrets</p></figcaption></figure>
+
+Each row shows the secret's **Name**, **Kind**, **Status**, when it **Expires**, when it was **Rotated** and **Created**.
+
+1. **Status**: keeps the secrets that are **Active**, **Expired** or **Revoked**.
+2. **Kind**: keeps one kind of secret.
+3. **Add secret**: stores a new secret. See [Add a secret](#add-a-secret).
+
+**Cryptography**, above the filters, shows how secrets are protected. See [Read the cryptography](#read-the-cryptography).
+
+Each row also holds **Copy reference**, which copies the reference a form uses, **Rotate** and **Revoke**.
 
 ## Add a secret
 
-1. Open **Management** > **Secrets** and select **Add secret**.
-2. Enter a **Name**, for example `smtp-password`.
-3. Choose the **Kind**: **Username and password**, **API key**, **Secret text**, **Secret file**, **SSH private key** or **Certificate**.
-4. Enter the value. For an API key or a certificate, you can set **Expires (optional)**.
-5. Select **Save secret**.
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-add-secret-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-add-secret.webp" alt="The Add secret sheet with API key chosen as the kind, the name, the key, the optional identifier hint and expiry, and the Save secret button"></picture><figcaption><p>Add a secret</p></figcaption></figure>
 
-The value is encrypted at rest and never returned by the API. You can also create a secret from any secret picker with **Create new secret**.
+1. **Name**: a name others recognize, for example `siem-hec-token`.
+2. **Kind**: **Username and password**, **API key**, **Secret text**, **Secret file**, **SSH private key** or **Certificate**. The fields below follow the kind.
+3. **API key**: the secret itself, under **Material**. Each kind names it in its own words: **Password**, **Secret value**, **File**, **Private key** or **Private key (PEM)**. It is encrypted and never shown again. An API key also takes an **Identifier hint (optional)**, such as its prefix, so people can recognize it.
+4. **Expires (optional)**: the date after which the secret counts as expired. Only an API key and a certificate have it.
+5. **Save secret**: stores the secret.
 
-## Rotate a secret
+A secret picker in any form also offers **Create new secret…**, which opens the same sheet. The sheet keeps an unsaved draft in this page only; leaving or reloading the page clears it.
 
-1. Select **Rotate** on the secret row.
-2. In **Rotate {name}**, enter the new value.
-3. Select **Rotate secret**.
+## Rotate or revoke a secret
 
-References keep working with the new value.
+To replace the value, select **Rotate** on the row, enter the **New material**, and select **Rotate secret**. Every reference keeps working with the new value.
 
-## Revoke a secret
-
-Select **Revoke** on the row and confirm with **Revoke**. Integrations that reference the secret lose access immediately.
+To stop a secret from working, select **Revoke** on the row and confirm. Integrations that reference it lose access at once.
 
 {% hint style="warning" %}
-Revoking a secret breaks every integration and provider that references it. Rotate the value instead when you only need to change it.
+Revoking a secret breaks every integration and provider that uses it. Rotate it instead when you only need a new value.
 {% endhint %}
 
-## Cryptography
+## Read the cryptography
 
-Select **Cryptography** on the page's header to see how secrets are protected: **Post-quantum** or **Classical only**, the suites in use, the key inventory and the supported suites. Holders of platform `crypto:rotate` find **Rotate wrapping key** and **Rotate attestation key** under **More actions**.
+Select **Cryptography**. The sheet shows whether secrets are protected with **Post-quantum** or **Classical only** algorithms, the **Suites in use**, whether FIPS mode is on, and the **Key inventory**.
 
-Deployment credentials that tenant integrations must not resolve are kept separately as **Platform credentials** in **Management** > **Configuration** > **Trust & PKI**.
+**Rotate wrapping key** and **Rotate attestation key** start using new key material for future operations. The previous key is kept, so existing secrets and certificates stay valid.
 
-## Errors
+In Platform administration, **Secrets** lists the **Platform secrets** owned by the deployment, and the secrets of every tenant. For each platform secret you choose which tenants may use it in integrations, also see its details, or also rotate it.
 
-| Code | Meaning |
+## Who can do what
+
+| You want to | Permission |
 | --- | --- |
-| `SECRET_REF_001` | The secret reference is malformed. |
-| `SECRET_REF_404` | The referenced secret does not exist. |
-| `SECRET_FIELD_001`, `SECRET_FIELD_002` | A secret field is missing or invalid. |
-| `SECRET_COMMAND_CONFLICT` | Another change to this secret is in progress. |
+| See secrets | `secrets:read` |
+| Add, rotate or revoke a secret | `secrets:manage` |
+| Rotate the wrapping or attestation key | `crypto:rotate` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| **Add secret** is missing | You can read secrets but not manage them. | Ask an administrator. |
+| An integration stopped working after a change | The secret it uses was revoked or expired. | Store a new secret and choose it in the integration. |
+| "This credential kind cannot be rotated with this form." | That kind of secret is replaced, not rotated. | Add a new secret and choose it where the old one was used. |
+| "Select a realm with secret read access." | No tenant is selected, or you cannot read its secrets. | Choose the tenant in the scope menu. |
 
 ## Next steps
 

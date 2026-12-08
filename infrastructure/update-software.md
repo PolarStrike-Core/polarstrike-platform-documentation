@@ -1,63 +1,95 @@
 ---
-description: "Update Nodes, Indexers and the Control Plane to a signed release: one target from its detail page, or many through update policies with rings and approvals."
+description: "Update Nodes, Indexers and the Control Plane to a signed version: one target from its page, or many through an update policy with rings, approvals and a maintenance window."
 tags: [Platform, Infrastructure, Updates, Releases]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Update Nodes, Indexers and the Control Plane
 
-**Management** > **Software** holds signed component versions, update policies, approvals and rollout progress. Control Plane updates always go through an approved update policy. Nodes and Indexers can also be updated from their list or detail page.
+**Administration**, **Software** holds the signed versions the Control Plane can install, the update policies that decide when they install, the approvals, and the progress of every rollout. Nodes and Indexers can also be updated one at a time from their own page. The Control Plane is only updated through an approved update policy.
+
+| You want to | Read |
+| --- | --- |
+| Update a few Nodes or Indexers now | [Update one target or a few](#update-one-target-or-a-few) |
+| Update many targets in stages | [Create an update policy](#create-an-update-policy) |
+| Let a rollout start, or refuse it | [Approve a rollout](#approve-a-rollout) |
+| See how far a rollout got, or stop it | [Follow or stop a rollout](#follow-or-stop-a-rollout) |
 
 ## Before you begin
 
-- `updates:read` to open **Software**, and `updates:manage` to request updates, create policies and decide approvals. Viewing the release source needs platform `control_plane:read`. See [Permissions](../reference/permissions.md).
-- A published, verified release of the component. See [Publish installer artifacts](publish-installers.md).
+- In a tenant, **Software** manages that tenant's Nodes and Indexers. In Platform administration, choose the tenant under **Tenant** at the top of **Software** first: the policies, approvals, rollouts and update history below it are that tenant's. **Platform space** manages the platform's own installations. See [Realms and scopes](../concepts/realms-and-scopes.md).
+- A published, verified package of the version. See [Publish installer artifacts](publish-installers.md).
 
-## Update one or more Nodes or Indexers
+## Update one target or a few
 
-1. On **Infrastructure** > **Nodes** or **Infrastructure** > **Indexers**, select the targets and choose **Update…**, or open one target and select **Update…**.
-2. In the update sheet, choose the **Release (component · SKU · version · channel)**.
-3. Select **Request updates (N)**.
+1. Open **Infrastructure**, **Nodes** or **Infrastructure**, **Indexers**. Select the targets and choose **Update…**, or open one target and choose **Update…** in its actions menu.
+2. Under **Release (component | SKU | version | channel)**, choose the exact version to install.
+3. Select **Request updates**.
 
-Each target receives its own update job. Acceptance is not completion: follow each job in **Update history** with **View target outcomes**.
-
-To go back to an earlier version, request that version as a new update. On a Node detail page, **Request previous version** does this for a manual update job.
+Each target gets its own update job. A job that was accepted is not yet installed: follow it in **Software**, **Update history**, where **View target outcomes** shows each target's result. To go back to an earlier version, request that version the same way.
 
 ## Create an update policy
 
-1. On **Software**, under **Update policies**, select **New policy**.
-2. Enter **Name** and choose **Component**: `node`, `indexer` or `control_plane`.
-3. Choose **Channel**: `stable`, `rc`, `beta` or `alpha`, and the **Package component** and **SKU (binary flavor)**.
-4. Choose **Mode**: `require-approval`, `auto` or `manual`.
-5. Set **Max parallel** and **Failure threshold %**.
-6. Define **Rings (JSON: cumulative percent, last must be 100)**. The default is a canary ring of 5 percent with a 60-minute bake, then a broad ring of 100 percent.
-7. Optional: set **Selector (JSON)** and **Maintenance window (JSON, optional)**.
-8. Save the policy.
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-software-policy-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-software-policy.webp" alt="The New update policy sheet with the policy name, what it updates, the channel, the mode and the Create policy button"></picture><figcaption><p>A new update policy</p></figcaption></figure>
 
-Control Plane policies require approval, update one instance at a time and stop on the first failure.
+Open **Software**, select the **Policies** tab, then **New policy**.
+
+1. **Name**: a name that says which installations it covers, for example `Workstation Nodes`.
+2. **Updates of**: **Nodes**, **Indexers** or **Control Planes**. It cannot change after the policy is created.
+3. **Channel**: the release channel the policy follows, from the most tested to the newest: stable, rc, beta or alpha. Choose the **Package** and the **SKU**, the build flavor to install, below it.
+4. **Mode**: **After an approval**, **By itself**, or **When somebody starts it**. **At the same time, at most** limits how many targets update together, and **Stops at failures (percent)** halts the rollout when that share of targets fails.
+5. **Create policy**: saves the policy.
+
+Lower in the sheet:
+
+| Section | What it sets |
+| --- | --- |
+| **Targets** | Every Node, Indexer or Control Plane, or only chosen Nodes and Node groups. |
+| **Rings** | The stages of a rollout. Each ring **Reaches (percent)** of the targets, **Then waits (minutes)** before the next one. The last ring reaches 100 percent. |
+| **When** | **Only in a maintenance window**: the days, the time the window **Opens** and **Closes**, and the **Time zone**. When it is off, updates start at any time. |
+
+A Control Plane policy always waits for an approval, updates one instance at a time, and stops at the first failure.
 
 ## Approve a rollout
 
-Under **Approvals**, filter **Decision status** by **Pending**. Select **Review rollout**, then **Approve** or **Reject**. Approving a Control Plane update asks you to confirm **Approve Control Plane update to {version}** with **Approve update**.
+On the **Approvals** tab, set **Decision status** to **Pending**.
 
-## Follow and stop a rollout
+1. Select **Review rollout** to see the version, the targets and the rings.
+2. Select **Approve** to let the rollout start, or **Reject** to refuse it.
 
-**Rollouts** lists each rollout with its status: `pending_approval`, `scheduled`, `ring_active`, `baking`, `stopping`, `completed`, `halted` or `failed`. Ring progress shows succeeded, failed and rolled back targets. Select **View targets**, or **View instances** for a Control Plane rollout.
-
-To stop, select **Stop remaining updates** and enter a reason. Remaining dispatch and activation stop. Applied updates are not rolled back.
+Approving a Control Plane update asks you to confirm with **Approve update**.
 
 {% hint style="warning" %}
-A Control Plane update runs database migrations that cannot be reversed. Back up the database before you approve it.
+A Control Plane update restarts the Control Plane and changes its database in a way that cannot be undone. Back up the database before you approve it.
 {% endhint %}
 
-## Errors
+## Follow or stop a rollout
 
-| Code | Meaning |
+The **Rollouts** tab lists each rollout with its version, status and current ring. Select **View targets** to see each target's result, or **View instances** for a Control Plane rollout.
+
+To stop a rollout, select **Stop remaining updates** and enter a reason. Targets that were not reached are left alone. Targets that already updated keep the new version.
+
+**Update history** lists every update job, from which version to which. **Recovery** and **Package repair** hold the requests to restore or repair an installation, and **Manifests** lists the signed release manifests the Control Plane knows.
+
+## Who can do what
+
+| You want to | Permission |
 | --- | --- |
-| `UPDATE_PACKAGE_REFUSED` | The target refused the package. |
-| `UPDATE_ROLLOUT_STOPPED`, `UPDATE_OPERATION_STOPPED` | The rollout or the operation was stopped. |
-| `UPDATE_INVALID_SIGNATURE` | The release signature is not valid. |
+| Open **Software** | `updates:read` |
+| Request updates, create policies, approve or stop a rollout | `updates:manage` |
+| See the release source | `control_plane:read` |
+| Create a Control Plane policy | `control_plane:manage` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| "No versions discovered" | No signed version is known yet. | Publish a package, or let the Control Plane download versions from its release source. See [Publish installer artifacts](publish-installers.md). |
+| **Approve** cannot be selected | Someone else must decide, or the approval has no exact plan. The tooltip says which. | Ask another approver, or start a new rollout. |
+| "This release has no registered update archive." | The version has no package for that target. | Publish the package for the target's system and architecture. |
+| A rollout shows **Halted** | Too many targets failed. | Open **View targets**, fix the failing hosts, then start a new rollout. |
+| "Connection paused. Reconnect before submitting requests." | The Console lost its connection to the Control Plane. | Wait until it reconnects, then try again. |
 
 ## Next steps
 

@@ -2,67 +2,71 @@
 description: "Use the controls every Console table shares: search, filters, sorting, columns, density, saved views, paging, selection and export."
 tags: [Platform, Reference, Console]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Data tables
 
-Most Console lists use the same table. Its controls work the same way on every page.
+Most Console lists use the same table, so its controls work the same way on every page. This page explains them once.
 
-## Search and filters
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-data-table-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-data-table.webp" alt="A Console table with its search box, a filter, a sortable column, Table options, a selected row with the bulk bar, the rows per page control and the pager"></picture><figcaption><p>The parts of a table</p></figcaption></figure>
 
-The toolbar holds a search box, with **Clear search**, and the page's filters. A filter button shows its label and **All** or the number of selected options.
+1. **Search node groups**: the search box. It narrows the rows to those that match what you type, and names what it searches. **Clear search** empties it.
+2. **Default node policy**: a filter. Each filter button shows its name and **All**, or how many options you picked. See [Filters](#filters).
+3. **Name**: a column header. Select it to sort by that column, and again to reverse the order. An arrow marks the sorted column.
+4. **Table options**: the three dots at the end of the header row. It holds **Columns**, and **Views** on pages that save views.
+5. **Collectors**: the checkbox before a row selects it. The checkbox in the header selects every row the filters show.
+6. **1 selected**: the bulk bar, shown when rows are selected. It holds the page's bulk actions and **Clear**.
+7. **Rows per page**: 10, 25, 50 or 100. Every table opens with 10.
+8. **Next page**: one of the first, previous, next and last page buttons. Beside them, the table shows the range of rows shown and the page you are on.
 
-| Filter control | Behavior |
+## Filters
+
+| Filter | How it works |
 | --- | --- |
-| Option checklist | Changes apply immediately. **Show all** restores every option. |
-| Last option | At least one option stays selected. Choose another first, or use **Show all**. |
-| Single-choice filter | Choosing an option shows only it. |
-| Time filter | **Any time**, **Last hour**, **Last 24 hours**, **Last 7 days**, **Last 30 days** |
-| Severity filter | Critical, High, Medium, Low, Info |
+| Option list | Your choice applies at once. **Show all** brings every option back. At least one option stays picked. |
+| Single choice | Choosing an option shows only the rows with it. |
+| Time | **Any time**, **Last hour**, **Last 24 hours**, **Last 7 days** or **Last 30 days**. |
+| Severity | Critical, High, Medium, Low and Info. |
 
-Some pages keep filters in the address, so a link reopens the same view. Those pages show chips under **Filtered by**, each with a remove button, and **Clear all**.
+Some pages keep the filters in the address, so a link opens the same view again. Those pages list the active filters as chips under **Filtered by**, each with a remove button, and **Clear all**. When the filters hide every row, the table says "No results match the current filters."
 
-When filters hide every row, the table shows "No results match the current filters."
+## Sort, resize and arrange columns
 
-## Sorting and columns
+- Tables that load their rows page by page from the Control Plane sort only on the columns the Control Plane can sort.
+- Drag a column's edge to resize it, or focus the edge and press the left or right arrow key.
+- Open **Table options**, **Columns** to show, hide and reorder columns, and set **Row density** to comfortable or compact. **Reset columns** brings back the standard layout. At least one column stays visible.
 
-- Select a column header to sort by it. Select it again to reverse the order. Tables paged by the server do not sort.
-- Drag a column edge to resize it, or focus the handle **Resize {header} column** and press Left or Right.
-- Open **Table options** (the three dots) > **Columns** to show, hide and reorder columns, and to set **Row density** to **Comfortable** or **Compact**. **Reset columns** returns to the standard layout. At least one column stays visible.
+## Save a view
 
-## Saved views
-
-On pages that support them, **Table options** > **Views** saves the current layout: sort, filters, search, column order, hidden columns, page size and density.
+On pages that offer views, **Table options**, **Views** keeps the current layout under a name: the sort, filters, search, column order, hidden columns, rows per page and density.
 
 1. Arrange the table.
 2. Open **Views** and select **Save current view**.
-3. To change a saved view, arrange the table and select **Update "{name}"**. **Manage views** renames and deletes views.
+3. To change a saved view, arrange the table and choose to update it. **Manage views** renames and deletes views.
 
-An unsaved change shows a dot and **| Unsaved** on the view name.
+A view with unsaved changes shows a dot beside its name. **Save as new view** keeps the changes under a new name.
 
-## Paging and selection
+## Select rows
 
-Tables show 10 rows per page by default. **Rows per page** offers 10, 25, 50 and 100. The pager shows the range and **Page {n} of {m}**, with **First page**, **Previous page**, **Next page** and **Last page**.
-
-Tick rows to select them. The header checkbox selects every filtered row across pages, or every row on the page in a table paged by the server. The bulk bar shows "{n} selected" and the page's bulk actions, with **Clear**.
+Tick rows to select them. On a table that holds all its rows, the header checkbox selects every row the filters show, on every page; on a table that loads page by page, it selects the rows of the page. The bulk bar says how many rows are on other pages, and one selection holds a limited number of rows.
 
 ## Export
 
-Where a page offers it, **Export CSV ({n})** downloads the rows currently loaded. Cells that a spreadsheet could run as formulas are neutralized.
+Where a page offers it, **Export CSV** downloads the rows that are loaded, in the columns shown. A cell a spreadsheet could run as a formula is made harmless first.
 
 ## States
 
 | State | What you see |
 | --- | --- |
-| Loading | A skeleton that mirrors the toolbar and columns |
-| Error | The error panel inside the table, with **Retry**. See [Error messages and codes](error-codes.md). |
-| Empty | The page's own empty state, often with its primary action |
-| Partial load | "Showing {loaded} of {total} {noun}, {withheld} not loaded." with **Load more** |
+| Loading | A placeholder shaped like the toolbar and the columns. |
+| Error | The error panel inside the table, with **Retry** where it helps. See [Error messages and codes](error-codes.md). |
+| Empty | The page's own empty state, often with its main action. |
+| Partly loaded | "Showing … of …, … not loaded." with **Load more**. Counts and charts on the page then describe only what is loaded. |
 
-A disabled control shows the reason in a tooltip when you point at it.
+A control you cannot use explains why in a tooltip when you point at it.
 
-## Related
+## Next steps
 
 - [Console layout and navigation](../concepts/console-layout.md)
 - [Error messages and codes](error-codes.md)

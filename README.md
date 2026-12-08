@@ -1,54 +1,46 @@
 ---
-description: "Learn what the PolarStrike platform provides to every product console and where to start on a new deployment."
+description: "Learn what the PolarStrike platform gives every product, and where to start on a new deployment."
 tags: [Platform, Overview]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Platform overview
 
-The PolarStrike platform is the Control Plane and the parts of the Console that every product shares: sign-in and multi-factor authentication, realms, users, roles and identity providers, Nodes and Indexers with their policies and updates, settings and secrets, notifications, approvals, licensing, audit and the Vela assistant. Platform administrators use it to run the deployment. Realm administrators use it to manage the people and infrastructure of their realm. Every Console user meets it when they sign in, switch realm, read a notification or decide an approval.
+The platform is the Control Plane and the parts of the Console that every product shares: sign-in, your account, tenants, users and roles, identity providers, Nodes and Indexers, settings and secrets, notifications, approvals, the License, the audit trail and the Vela assistant. Platform administrators use it to run the deployment. Tenant administrators use it to manage the people and the hosts of their tenant. Everyone meets it when they sign in, switch tenant, read a notification or decide an approval.
+
+1. **Node collects.** A Node is a host that runs the roles its Node Policy gives it, such as the Atlas collector or the Keystone scanner, and sends Telemetry.
+2. **Indexer stores.** An Indexer keeps the Indexes of the product that owns it, Atlas or Forecast, and answers searches over them.
+3. **Product analyzes.** Each product works on that data: Detection Rules, hunts, scans, intelligence.
+4. **You act.** Alerts, cases, investigations and approvals reach the people who handle them, in the Console.
+
+Underneath, the Control Plane decides who may do what, which Node runs which roles, and what the License allows. Nodes and Indexers join it with a one-time token and then prove who they are with their own certificate. See [How enrollment works](concepts/how-enrollment-works.md).
 
 ## Start here
 
-1. [Getting started](getting-started.md): the order to follow from the first sign-in to a working product.
-2. [Before you begin](before-you-begin.md): what the deployment needs before you configure it.
-3. [Console layout and navigation](concepts/console-layout.md): the top bar, the app switcher, global search and the banners.
-4. [Realms and scopes](concepts/realms-and-scopes.md): how realms separate data and how permissions apply.
-5. [Cross-product features](cross-product-features.md): what the products do together on one platform.
-
-## Prerequisites
-
-| You need | Documented in |
+| You want to | Read |
 | --- | --- |
-| An installed Control Plane that your browser can reach | [Before you begin](before-you-begin.md) |
-| The first administrator account | [Create the first administrator](account/create-the-first-administrator.md) |
-| A license or the built-in trial | [Licensing states](concepts/licensing-states.md), [Import a license](administration/import-a-license.md) |
-| A verified SMTP relay for invitations, password resets and email codes | [Configure email delivery](administration/configure-smtp.md) |
-| Published installer artifacts before you enroll Nodes or Indexers | [Publish installer artifacts](infrastructure/publish-installers.md) |
-
-## How the platform fits together
-
-<figure><picture><source srcset=".gitbook/assets/platform-overview-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/platform-overview.svg" alt="The Console at /console calls the Control Plane API. The Control Plane holds identity, licensing, notifications, policies, enrollment, releases and replicas. Nodes run product roles and send Telemetry to Indexers owned by Atlas or Forecast."></picture><figcaption><p>The Console, the Control Plane, Nodes and Indexers.</p></figcaption></figure>
-
-The Console runs at `/console` on the Control Plane origin. Every page calls the Control Plane API under `/api/v1`. The API reference is at `/api/docs`. See [API reference](reference/api.md).
-
-A Node is a host that runs the roles its Node Policy assigns, such as the Atlas `collector`, the Keystone `scanner` or the Frontier `gateway`. An Indexer stores and searches the Indexes of the product that owns it, Atlas or Forecast. Both enroll with a one-time token and then authenticate to the Control Plane with their own identity certificate. See [How enrollment works](concepts/how-enrollment-works.md).
+| Set up a new deployment, step by step | [Getting started](getting-started.md) |
+| Check what you need before you start | [Before you begin](before-you-begin.md) |
+| Find your way around the Console | [Console layout and navigation](concepts/console-layout.md) |
+| Understand tenants and Platform administration | [Realms and scopes](concepts/realms-and-scopes.md) |
+| See what the products do together | [Cross-product features](cross-product-features.md) |
 
 ## How this space is organized
 
 | Group | Covers |
 | --- | --- |
-| Sign in and your account | First administrator, sign-in, password reset, MFA, profile, sessions |
-| Realms | Scope switching, tenant creation, offboarding and deletion |
-| Identity and access | Users, groups, roles, OIDC, SAML, LDAP, SCIM, API keys, service accounts, access reviews |
-| Infrastructure | Installers, Nodes, Node Policies, Indexers, Indexer Policies, updates, replicas, Smart LLM Pools |
-| Administration | Configuration, Security Policy, scoped settings, secrets, email, integrations, licensing, jobs, audit, packs |
+| Sign in and your account | The first administrator, signing in, password reset, two-step sign-in, your profile and preferences, your sessions |
+| Realms | Switching between tenants and Platform administration, creating, offboarding and deleting tenants |
+| Identity and access | Who has access, users, groups, roles, OIDC, SAML, LDAP, SCIM, API keys, service accounts, access reviews |
+| Infrastructure | Installers, Nodes, Node Policies, Indexers, updates, replicas, Smart LLM Pools |
+| Administration | Configuration, the Security Policy, scoped settings, secrets, email, integrations, the License, jobs, the audit trail, content packs |
 | Notifications, approvals and Vela | The notification center, preferences, broadcasts, the approvals inbox, the assistant |
-| Reference | Permissions, Node roles, data tables, notification content, error codes, API |
+| Reference | Permissions, Node roles, data tables, notification content, error codes, the API |
 
-## Related
+## Next steps
 
 - [Getting started](getting-started.md)
+- [Console layout and navigation](concepts/console-layout.md)
 - [StrikeQL](/docs/strikeql)
 - [Vela](/docs/vela)

@@ -34,6 +34,7 @@
 
 ## Identity and access
 
+* [See who has access](identity/access-overview.md)
 * [Add a user](identity/add-a-user.md)
 * [Manage a user account](identity/manage-a-user.md)
 * [Create a group](identity/create-a-group.md)
@@ -70,7 +71,7 @@
 * [Store and rotate secrets](administration/manage-secrets.md)
 * [Configure email delivery](administration/configure-smtp.md)
 * [Add an integration from the Catalog](administration/add-an-integration.md)
-* [Import a license](administration/import-a-license.md)
+* [Import a License](administration/import-a-license.md)
 * [Monitor background jobs](administration/monitor-jobs.md)
 * [Review the audit trail](administration/review-the-audit-trail.md)
 * [Content packs on the platform](administration/content-packs.md)
@@ -87,6 +88,7 @@
 
 * [Permissions](reference/permissions.md)
 * [Node roles](reference/node-roles.md)
+* [Preferred models](reference/preferred-models.md)
 * [Data tables](reference/data-tables.md)
 * [Rich notification content](reference/rich-notifications.md)
 * [Error messages and codes](reference/error-codes.md)

@@ -1,68 +1,76 @@
 ---
-description: "Enroll a host as a Node with a published Node Policy, a one-time token and the join command, and confirm its first heartbeat."
+description: "Enroll a host as a Node: choose its Node Policy and package in Add Node, run the join command on the host, and wait until the Node connects."
 tags: [Platform, Infrastructure, Nodes, Enrollment]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-05"
 ---
 
 # Enroll a Node
 
-A Node is a host that runs the roles of its Node Policy. **Add Node** opens a sheet that issues a one-time token, builds the join command and waits for the host to connect. The Node record exists only once the host connects with that token.
+A Node is a host that runs the roles of its Node Policy: it collects Telemetry, scans, guards AI traffic or runs investigation actions. **Add Node** prepares a one-time token and a join command for the host, and the Node exists only once the host connects with that token.
 
 ## Before you begin
 
-- `nodes:read` to open **Nodes**, and `nodes:manage` to issue an enrollment token. See [Permissions](../reference/permissions.md).
-- A published Node Policy whose roles all belong to licensed products. See [Create and publish a Node Policy](publish-a-node-policy.md).
-- A published, verified `node-suite` release in the format you will install. See [Publish installer artifacts](publish-installers.md).
+- A published Node Policy whose roles all belong to licensed products. Add Node lists only those. See [Create and publish a Node Policy](publish-a-node-policy.md).
+- A published Node package for the host's operating system. See [Publish installer artifacts](publish-installers.md).
 - Root or Administrator access to the host, and a network path from the host to the Control Plane. See [How enrollment works](../concepts/how-enrollment-works.md).
 
-## Open the sheet and choose the placement
+## Choose the policy and the package
 
-1. Open **Infrastructure** > **Nodes** and select **Add Node**.
-2. In **Node policy (required)**, choose a published policy. The roles of the Node come from it.
-3. If the policy includes the `gateway` role, you can enter **Initial upstream URL (optional)**, for example `http://127.0.0.1:11434` for a model server on the same host. Leave it blank to enroll fail-closed and add routes later.
-4. In **Node group (optional)**, keep **Default group** or choose a group.
-5. Choose the **Operating system**, the **Package** and the **Version**. The sheet starts at the newest published package. A package that is not published is marked so and cannot be chosen.
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-add-node-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-add-node.webp" alt="The Add Node sheet with a Node Policy chosen, the optional upstream URL and Node group, and the operating system, package and version of the host"></picture><figcaption><p>Add Node: placement and package</p></figcaption></figure>
 
-Once the policy and the package are chosen, the sheet issues the token automatically: one use, valid for 1 hour. Changing the policy, group or upstream URL issues a new one. Changing the package does not.
+Open **Infrastructure**, **Nodes** and select **Add Node**. The sheet opens on the right.
 
-When no Node package is published, the sheet says so and links to **System** > **Software**.
+1. **Node policy (required)**: choose the published Node Policy the host will run. Its roles become the Node's roles. A policy is missing from the list when one of its roles belongs to a product the License does not cover; the sheet says how many are hidden.
+2. **Initial upstream URL (optional)**: shown only when the policy includes the Gateway role. Enter the address of the model server this Node fronts, for example a model server on the same host. Leave it blank to enroll the Node closed to traffic and add routes later.
+3. **Node group (optional)**: keep **Default group** to let the Control Plane place the Node, or choose a group. The Node joins it at enrollment. See [Group Nodes](group-nodes.md).
+4. **Operating system**: Linux or Windows. A system with no published package shows "(not published)".
+5. **Package**: the package format, such as a DEB package, an RPM package, a tar.gz archive, a ZIP archive or the MSI installer. The hint under it says how that format installs.
+6. **Version**: the published version and architecture. The sheet starts at the newest one.
 
-## Run the join command
+As soon as the policy and a package are chosen, the sheet creates the token by itself: one use, valid for one hour. Changing the policy, the group or the upstream URL replaces the token. Changing the operating system, package or version only changes the command.
 
-{% tabs %}
-{% tab title="Linux" %}
-Under **Run in a root shell**, select **Copy command** and run it on the host. The command downloads the installer the Control Plane authorizes, checks its SHA-256 digest and enrolls with the token.
-{% endtab %}
-{% tab title="Windows ZIP" %}
-Under **Run in PowerShell (Administrator)**, select **Copy command** and run it on the host. If the installer changed since you copied the command, it stops with "Installer changed. Copy a fresh command."
-{% endtab %}
-{% tab title="Windows MSI" %}
-Select **Download {package} {version}** and open the MSI on the host. Under **Open the downloaded MSI**, copy **Control Plane host**, **HTTPS port**, **Machine host**, **Machine HTTPS port**, **Enrollment token** and **Node roles** into the installer's Enrollment page. Keep the sheet open during installation.
-{% endtab %}
-{% endtabs %}
-
-## Wait for the Node to connect
-
-The sheet shows **Waiting for Node to connect…** and checks every 3 seconds. The host must reach the enrollment address shown. When that address is this machine's own, such as `127.0.0.1`, the sheet says that only this machine can enroll: open the Console at the Control Plane's own address to enroll another host.
-
-When the Control Plane confirms the identity and the first authenticated heartbeat, the sheet shows **Node enrolled!** with "It is now visible in the Nodes list." Select **Done**.
-
-{% hint style="warning" %}
-Select **Cancel** before the host connects and the unused token is revoked. After the Node connects, closing the sheet keeps its enrollment.
+{% hint style="info" %}
+When no Node package is published, the sheet shows **No Node package is published** with a link to **System**, **Software**. Publish one there, then come back.
 {% endhint %}
 
-<figure><picture><source srcset="../.gitbook/assets/platform-nodes-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-nodes.png" alt="The Nodes list with an enrolled Node, its roles, Node Policy, policy application, health and last heartbeat"></picture><figcaption><p>The Nodes list with the enrolled Node.</p></figcaption></figure>
+## Run the join command and wait
 
-## If enrollment needs attention
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-add-node-command-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-add-node-command.webp" alt="The lower part of the Add Node sheet: the one-time enrollment token, the package download, the join command to copy and the wait for the Node to connect"></picture><figcaption><p>Add Node: join command and wait</p></figcaption></figure>
 
-The sheet shows **Enrollment needs attention** with the Control Plane's code. Common causes:
+1. **Show enrollment token**: shows the one-time token. It is a secret, shown once, and the join command already includes it. You need it on its own only for the MSI installer.
+2. **Download DEB package 0.1.0**: downloads the chosen package, for a host that installs it by hand. The label names the package and version you chose.
+3. **Copy command**: copies the join command. Run it on the host in a root shell on Linux, or in PowerShell as Administrator on Windows. The command downloads the installer the Control Plane serves, checks its fingerprint and enrolls the host with the token.
+4. **Waiting for Node to connect…**: the sheet checks every few seconds. Under it, the sheet names the address the host must reach.
+5. **Cancel**: closes the sheet and removes the unused token. After the Node has connected, the button reads **Close** and closing keeps the enrollment.
 
-| State | Meaning | What to do |
+For the MSI installer the sheet shows no command. Open the downloaded MSI on the host and copy the values the sheet lists, among them the Control Plane host and port and the enrollment token, into the installer's Enrollment page. Keep the sheet open while it installs.
+
+When the Control Plane has issued the Node's identity and received its first heartbeat, the sheet shows **Node enrolled!** and "It is now visible in the Nodes list." Select **Done**.
+
+{% hint style="warning" %}
+When the address under **Waiting for Node to connect…** is this machine's own, such as a loopback address, the sheet warns **Only this machine reaches this address**. To enroll another host, open the Console at the Control Plane's own address and add the Node from there.
+{% endhint %}
+
+## Who can do what
+
+| You want to | Permission |
+| --- | --- |
+| Open **Nodes** | `nodes:read` |
+| Add a Node | `nodes:manage` |
+
+Permissions are listed on **Identity & Access**, **Permissions**. See [Permissions](../reference/permissions.md).
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| Token expired | The token expired without an issued identity. | Select **New token**. |
-| Token revoked | The token was revoked without an issued identity. | Select **New token**. |
-| More than one identity is linked to this token | The token was used more than once. | Review the enrollment history before continuing. |
+| **Enrollment needs attention** with "The CP confirmed this token expired without an issued identity." | The host did not use the token within the hour. | Select **New token**, copy the new command and run it again. |
+| **Enrollment needs attention** with "The CP confirmed this token was revoked without an issued identity." | The token was revoked, for example on **Install Tokens**. | Select **New token**. |
+| **Enrollment needs attention** with a License message | The License allows no more Nodes, or does not cover a role of the policy. | Free a Node or extend the License, then select **New token**. See [Troubleshoot licensing](../troubleshooting/troubleshoot-licensing.md). |
+| "More than one identity is linked to this token." | The token was used more than once. | Review the Nodes that enrolled with it on **Install Tokens** before you continue. |
+| "Identity issued. Waiting for this component's authenticated heartbeat." stays | The host enrolled but cannot send its heartbeat to the Control Plane. | Check that the host reaches the address the sheet names, then wait. |
+| The policy you need is not listed | It is not published, or a role in it belongs to a product the License does not cover. | Publish the policy, or check the License. |
 
 See [Troubleshoot enrollment](../troubleshooting/troubleshoot-enrollment.md) for every state.
 

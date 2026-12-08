@@ -1,46 +1,58 @@
 ---
-description: "Request a password reset link by email and choose a new password for your local account."
+description: "Request a password reset link by email and choose a new password for your Console account."
 tags: [Platform, Account, Password]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Reset a forgotten password
 
-A local account can reset its password with a link sent by email. Accounts that sign in through OIDC, SAML or LDAP reset their password at the identity provider.
+When you no longer know your password, the sign-in page can email you a link to choose a new one. This works for accounts with a Console password. Accounts that sign in through single sign-on or a directory reset their password with that provider.
 
 ## Before you begin
 
-- A local account with a verified email address. See [Manage your profile and preferences](manage-your-profile.md).
-- A verified SMTP relay on the deployment. Without one, **Forgot your password?** does not appear. See [Configure email delivery](../administration/configure-smtp.md).
+- A Console account with a verified primary email address. The link goes only to that address. See [Manage your profile and preferences](manage-your-profile.md).
+- Working email delivery on the deployment. Without it, **Forgot your password?** does not appear on the sign-in page. See [Configure email delivery](../administration/configure-smtp.md).
 
 ## Request a reset link
 
-1. On the sign-in page, select **Forgot your password?**
-2. Enter **Email or username**.
-3. Select **Send reset link**.
+<figure><picture><source srcset="../.gitbook/assets/platform-access-forgot-password-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-forgot-password.webp" alt="The Forgot your password? page with the email or username field, Send reset link and Back to sign in"></picture><figcaption><p>Request a reset link</p></figcaption></figure>
 
-The Console shows **Check your email** whether or not an account matches. The link expires in 30 minutes. You can request 3 links in 15 minutes. A fourth request shows "A password reset was requested recently. Wait 15 minutes before sending another link."
+On the sign-in page, select **Forgot your password?**
+
+1. **Email or username** takes the email address or username of your account.
+2. **Send reset link** emails a link to the address of that account.
+3. **Back to sign in** returns to the sign-in page without sending anything.
+
+The page then says **Check your email**, whether or not an account matches what you typed. The link works for 30 minutes and only once.
 
 ## Choose a new password
 
-1. Open the link from the email. The Console shows **Choose a new password**.
-2. Enter **New password** and **Confirm new password**. The checklist shows each rule as you type.
-3. Select **Reset password**.
+<figure><picture><source srcset="../.gitbook/assets/platform-access-reset-password-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-reset-password.webp" alt="The Choose a new password page with the new password and confirmation fields, the password rules and Reset password"></picture><figcaption><p>Choose a new password</p></figcaption></figure>
 
-The Console shows **Password updated**. Every active session of the account is signed out. Select **Go to sign in**.
+Open the link in the email. The Console opens **Choose a new password**.
+
+1. **New password** takes your new password.
+2. **Confirm new password** takes it again.
+3. **The rules** tick off as you type: at least 12 characters, at most 256, an uppercase letter, a lowercase letter, a number and a symbol or space. Your tenant can add rules of its own.
+4. **Reset password** saves it.
+
+The page says **Password updated**, and every session of your account is signed out. Select **Go to sign in** and sign in with the new password.
 
 {% hint style="info" %}
-Signed in already and know your password? Change it in **Account** > **Security** > **Password** instead. See [Set up multi-factor authentication](set-up-mfa.md).
+Signed in and still know your password? Change it in your account instead. See [Change your password](manage-your-profile.md#change-your-password).
 {% endhint %}
 
-## If the reset fails
+## If something goes wrong
 
-| Screen or code | Meaning | What to do |
+| You see | Why | What to do |
 | --- | --- | --- |
-| **Reset link expired** (`AUTH_PASSWORD_004`) | The link is invalid or older than 30 minutes. | Select **Request a new link**. |
-| **Password reset not confirmed** | The response did not arrive. The password may have changed. | Try to sign in with the new password, then request a new link. |
-| `AUTH_PASSWORD_REUSED` | The password is current, in your password history or in a breach list. | Choose a different password. |
+| No **Forgot your password?** link | Email delivery is not set up or not working, or password sign-in is turned off. | Ask an administrator to reset your password. |
+| No email arrives | No account matches what you typed, the account has no verified primary email address, or it signs in through single sign-on or a directory. | Check your spam folder, then ask an administrator. |
+| **A password reset was requested recently. Wait 15 minutes before sending another link.** | Three links were requested within 15 minutes. | Use the link you already received, or wait 15 minutes. |
+| **Reset link expired** | The link is older than 30 minutes or was already used. | Select **Request a new link**. |
+| **That password was used recently or appears in a known breach corpus. Choose a different one.** | The password is one you used before or a known leaked password. | Choose a different password. |
+| **Password reset not confirmed** | The answer from the Control Plane did not arrive. Your password may already have changed. | Try to sign in with the new password. If that fails, select **Request a new reset link**. |
 
 ## Next steps
 

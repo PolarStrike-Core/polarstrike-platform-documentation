@@ -1,0 +1,1164 @@
+# Screenshots for the Platform space pages about the Console shell, your account, sign-in, realms and
+# Identity & Access. Captured by scripts/docs/capture_docs_screenshots.py (each entry also writes the
+# -dark twin). Mocks live under .capture/ and answer only the capture browser.
+
+# ---- Console shell -------------------------------------------------------------------------------
+- file: platform-access-shell.webp
+  route: /console/account
+  wait_for: "text=Recovery codes"
+  callouts:
+    - {target: "role=button[name='Open navigation menu']", side: bottom}
+    - {target: "header [role=combobox]", side: bottom}
+    - {target: "role=button[name=/^Switch scope/]", side: bottom}
+    - {target: "header >> text=Ask Vela", side: bottom}
+    - {target: "header button[aria-label*='otification']", side: bottom}
+    - {target: "role=button[name=/user menu for/]", side: bottom}
+  alt: "The Console top bar with the navigation menu, search, scope menu, Ask Vela, notifications and the user menu"
+  caption: "The top bar"
+
+- file: platform-access-nav-sheet.webp
+  route: /console/management/access
+  wait_for: "text=Users by status"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/api-keys*", file: .capture/platform-access-api-keys.json}
+  steps:
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog"
+    - wait_ms: 600
+  callouts:
+    - {target: "role=button[name=/switch product$/]", side: right}
+    - {target: "[aria-label='Filter navigation']", side: right}
+    - {target: "role=navigation[name='Primary'] >> text=/^Identity & Access$/", side: right}
+    - {target: "role=dialog >> text=/^Account$/ >> nth=0", side: right}
+    - {target: "role=dialog >> role=link[name='Documentation']", side: right}
+  alt: "The navigation menu open over the page, with the product switcher, the Jump to box, the section groups, the Account group and the Documentation link"
+  caption: "The navigation menu"
+
+- file: platform-access-user-menu.webp
+  route: /console/management/access
+  wait_for: "text=Users by status"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/api-keys*", file: .capture/platform-access-api-keys-three.json}
+  steps:
+    - click: "role=button[name=/user menu for/]"
+    - wait_for: "role=menu"
+    - wait_ms: 400
+  callouts:
+    - {target: "role=menu >> text=/^Account$/", side: left}
+    - {target: "role=menu >> text=/^Logout$/", side: bottom}
+  alt: "The user menu open under the initials, with Account, Documentation, API documentation and Logout"
+  caption: "The user menu"
+
+- file: platform-access-search.webp
+  route: /console/management/access
+  wait_for: "text=Users by status"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/api-keys*", file: .capture/platform-access-api-keys.json}
+  steps:
+    - click: "header [role=combobox]"
+    - fill: ["header [role=combobox]", "node"]
+    - wait_for: "#polarstrike-global-search-results [role=option]"
+    - wait_ms: 1500
+  callouts:
+    - {target: "#polarstrike-global-search-results >> text=/^Pages$/", side: left}
+    - {target: "#polarstrike-global-search-results [role=option] >> nth=0", side: right}
+    - {target: "#polarstrike-global-search-results >> text=/^Dashboards$/", side: left}
+    - {target: 'text=/navigate\s*$/', side: bottom}
+  alt: "Console search with the word node typed, matching pages, dashboards and Nodes listed in groups, and keyboard hints at the bottom"
+  caption: "Searching the Console"
+
+# ---- Scopes --------------------------------------------------------------------------------------
+- file: platform-access-scope-menu.webp
+  route: /console/management/access
+  wait_for: "text=Users by status"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/api-keys*", file: .capture/platform-access-api-keys.json}
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - wait_for: "role=option[name=/^Platform administration/]"
+    - wait_ms: 600
+  callouts:
+    - {target: "[aria-label='Find scope']", side: left}
+    - {target: "role=option[name=/^Platform administration/]", side: left}
+    - {target: "role=option[name=/^Platform space/]", side: right}
+    - {target: "[aria-label='Select scope'] >> text=/^Tenants$/", side: left}
+    - {target: "[aria-label='Current scope']", side: left, box: false}
+  alt: "The scope menu open with a search box, Platform administration and Platform space under Administration, and the tenants under Tenants with the current one checked"
+  caption: "The scope menu"
+
+- file: platform-access-scope-menu-platform.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  mocks:
+    - {match: "**/api/v1/realms", file: .capture/platform-access-realms.json}
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Tenants']"
+    - click: "role=dialog >> role=link[name='Tenants']"
+    - wait_for: "role=button[name='Create tenant']"
+    - wait_ms: 1000
+    - click: "role=button[name='Switch scope, current Platform administration']"
+    - wait_for: "role=button[name=/^Use sign-in default/]"
+    - wait_ms: 600
+  callouts:
+    - {target: "role=option[name=/^Platform administration/]", side: left}
+    - {target: "role=option[name=/^Default Realm/]", side: left}
+    - {target: "role=button[name=/^Use sign-in default/]", side: left}
+  alt: "The scope menu opened in Platform administration, with Platform administration checked, the tenants below it and Use sign-in default at the bottom"
+  caption: "Back from Platform administration"
+
+# ---- Your account --------------------------------------------------------------------------------
+- file: platform-access-account-overview.webp
+  route: /console/account
+  wait_for: "text=Recovery codes"
+  callouts:
+    - {target: "text=/actions recommended$/", side: right}
+    - {target: "text=/^Permissions$/ >> nth=0", side: top}
+    - {target: "text=/^Two-step sign-in$/ >> nth=0", side: top}
+    - {target: "text=/^Active sessions$/ >> nth=0", side: top}
+    - {target: "[aria-label='Account sections'] >> text=/^Sign-in methods$/", side: right}
+  alt: "The top of the Account page with the recommended actions badge, your roles, tenant and permissions, and the password, two-step sign-in, recovery codes and sessions summary"
+  caption: "Your account at a glance"
+
+- file: platform-access-account-profile.webp
+  route: /console/account
+  wait_for: "text=Recovery codes"
+  steps:
+    - scroll: "#profile"
+    - wait_ms: 600
+  callouts:
+    - {target: "role=textbox[name='Display name']", side: top}
+    - {target: "role=textbox[name='Username']", side: top}
+    - {target: "role=button[name=/Upload image/]", side: right}
+    - {target: "text=/^Initials colour$/", side: left}
+    - {target: "role=button[name='Save changes']", side: bottom}
+  alt: "The Profile section of the Account page with display name, username, picture upload and initials colour, and the Save changes bar"
+  caption: "Your profile"
+
+- file: platform-access-account-preferences.webp
+  route: /console/account
+  wait_for: "text=Recovery codes"
+  steps:
+    - scroll: "#preferences"
+    - wait_ms: 600
+  callouts:
+    - {target: "#account-theme", side: top}
+    - {target: "#account-chart_theme", side: top}
+    - {target: "#account-density", side: bottom}
+  alt: "The Appearance section of the Account page with theme, chart palette, density and navigation sections"
+  caption: "Appearance preferences"
+
+- file: platform-access-account-password.webp
+  route: /console/account
+  wait_for: "text=Recovery codes"
+  mocks:
+    - {match: "**/api/v1/account/security", file: .capture/platform-access-account-security.json}
+  steps:
+    - scroll: "#password"
+    - wait_ms: 800
+  callouts:
+    - {target: "#password >> text=/^Current password$/", side: right}
+    - {target: "#password >> text=/^New password$/", side: right}
+    - {target: "#password >> text=/^At least 12 characters$/", side: right}
+    - {target: "#password >> role=button[name='Change password']", side: left}
+    - {target: "role=button[name=/Send a password reset link/]", side: left}
+  alt: "The Password section of the Account page with the current and new password fields, the password rules, Change password and Send a password reset link"
+  caption: "Your password"
+
+- file: platform-access-sign-in-methods.webp
+  route: /console/account
+  wait_for: "text=Recovery codes"
+  mocks:
+    - {match: "**/api/v1/account/security", file: .capture/platform-access-account-security.json}
+  steps:
+    - scroll: "#security"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=button[name='Add method']", side: left}
+    - {target: "#security >> text=/^Authenticator app$/ >> nth=0", side: right, box: false}
+    - {target: "role=button[name='Disable authenticator app']", side: left}
+    - {target: "role=button[name='Regenerate recovery codes']", side: left}
+    - {target: "#security >> text=/^Codes left$/", side: top}
+  alt: "The Sign-in methods section of the Account page with an authenticator app enrolled, Add method, and the recovery codes with Regenerate recovery codes"
+  caption: "Your sign-in methods"
+
+- file: platform-access-add-method.webp
+  route: /console/account
+  wait_for: "text=Recovery codes"
+  mocks:
+    - {match: "**/api/v1/account/security", file: .capture/platform-access-account-security-new.json}
+    - {match: "**/api/v1/account/passkeys", file: .capture/platform-access-account-passkeys.json}
+  steps:
+    - scroll: "#security"
+    - wait_ms: 600
+    - click: "role=button[name='Add method']"
+    - wait_for: "role=dialog"
+    - wait_ms: 600
+  callouts:
+    - {target: "role=dialog >> text=/^Passkey$/ >> nth=0", side: left}
+    - {target: "role=dialog >> text=/^Authenticator app$/ >> nth=0", side: left}
+  alt: "The Add a sign-in method dialog offering a passkey or an authenticator app"
+  caption: "Add a sign-in method"
+
+- file: platform-access-totp-setup.webp
+  route: /console/account
+  wait_for: "text=Recovery codes"
+  mocks:
+    - {match: "**/api/v1/account/security", file: .capture/platform-access-account-security-new.json}
+    - {match: "**/api/v1/account/mfa/totp/setup", file: .capture/platform-access-totp-setup.json}
+  steps:
+    - scroll: "#security"
+    - wait_ms: 600
+    - click: "role=button[name='Add method']"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> text=/^Authenticator app$/ >> nth=0"
+    - wait_for: "[aria-label='TOTP provisioning QR code']"
+    - wait_ms: 600
+  callouts:
+    - {target: "[aria-label='TOTP provisioning QR code']", side: left}
+    - {target: "role=dialog >> role=button[name=/Copy/]", side: left}
+    - {target: "role=dialog >> text=/^Six-digit code$/", side: left}
+    - {target: "role=button[name='Verify and enable']", side: left}
+  alt: "The Set up authenticator app dialog with the QR code, the secret to copy, the six-digit code boxes and Verify and enable"
+  caption: "Set up an authenticator app"
+
+- file: platform-access-account-sessions.webp
+  route: /console/account
+  wait_for: "text=Recovery codes"
+  mocks:
+    - {match: "**/api/v1/account/security", file: .capture/platform-access-account-security.json}
+    - {match: "**/api/v1/account/sessions*", file: .capture/platform-access-account-sessions.json}
+  steps:
+    - scroll: "#sessions"
+    - wait_ms: 800
+  callouts:
+    - {target: "#sessions >> role=searchbox", side: top}
+    - {target: "role=button[name=/^Revoke other sessions/]", side: top}
+    - {target: "#sessions >> text=/^This device$/ >> nth=0", side: right}
+    - {target: "#sessions >> role=columnheader[name=/^Status/]", side: top}
+  alt: "The Sessions section of the Account page listing this device, another browser, the command line tool and a script, with search and Revoke other sessions"
+  caption: "Your sessions"
+
+# ---- Roles ---------------------------------------------------------------------------------------
+- file: platform-access-roles.webp
+  route: /console/management/access/roles
+  wait_for: "role=link[name='Realm Owner']"
+  callouts:
+    - {target: "role=searchbox", side: top}
+    - {target: "role=button[name=/^Type/]", side: top}
+    - {target: "role=button[name='Create role']", side: top}
+  alt: "The Roles list with search, the Type filter, Create role, and each role with its description, type, protection and number of permissions"
+  caption: "Roles"
+
+- file: platform-access-role-detail.webp
+  route: /console/management/access/roles
+  wait_for: "role=link[name='Realm Owner']"
+  steps:
+    - click: "role=link[name='Realm Owner']"
+    - wait_for: "text=Assigned by"
+    - wait_ms: 1500
+  callouts:
+    - {target: "text=/^Assignments$/ >> nth=0", side: bottom}
+    - {target: "text=/^High-risk$/ >> nth=0", side: bottom}
+    - {target: "main >> text=/^Administrator$/ >> nth=0", side: left}
+    - {target: "role=button[name='Role actions']", side: left}
+    - {target: "role=button[name='Assign role']", side: top}
+  alt: "A role page with its permission, domain, assignment and high-risk counts, the Assigned by section with Assign role, and the role actions menu"
+  caption: "A role and who holds it"
+
+- file: platform-access-assign-role.webp
+  route: /console/management/access/roles
+  wait_for: "role=link[name='Security Analyst']"
+  steps:
+    - click: "role=link[name='Security Analyst']"
+    - wait_for: "text=Assigned by"
+    - wait_ms: 1500
+    - click: "role=button[name='Assign role']"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+  callouts:
+    - {target: "#assign-type", side: right}
+    - {target: "#assign-subject", side: right}
+    - {target: "role=dialog >> role=button[name='Assign']", side: bottom}
+  alt: "The Assign role dialog with the subject type, the user to choose and Assign"
+  caption: "Assign the role"
+
+- file: platform-access-new-role.webp
+  route: /console/management/access/roles
+  wait_for: "role=link[name='Realm Owner']"
+  steps:
+    - click: "role=button[name='Create role']"
+    - wait_for: "text=New role"
+    - wait_ms: 1500
+    - fill: ["#role-name", "Node viewer"]
+    - fill: ["#role-description", "Sees Nodes, Indexes and alerts without changing them"]
+    - fill: ["input[placeholder='Search permissions']", "nodes:read"]
+    - wait_ms: 400
+    - click: "[aria-label='Permissions not in the role'] >> text=/^nodes:read$/"
+    - wait_for: "role=menuitem[name='Include nodes:read']"
+    - click: "role=menuitem[name='Include nodes:read']"
+    - wait_ms: 400
+    - fill: ["input[placeholder='Search permissions']", "indexes:read"]
+    - wait_ms: 400
+    - click: "[aria-label='Permissions not in the role'] >> text=/^indexes:read$/"
+    - wait_for: "role=menuitem[name='Include indexes:read']"
+    - click: "role=menuitem[name='Include indexes:read']"
+    - wait_ms: 400
+    - fill: ["input[placeholder='Search permissions']", "alerts:read"]
+    - wait_ms: 400
+    - click: "[aria-label='Permissions not in the role'] >> text=/^alerts:read$/"
+    - wait_for: "role=menuitem[name='Include alerts:read']"
+    - click: "role=menuitem[name='Include alerts:read']"
+    - wait_ms: 400
+    - fill: ["input[placeholder='Search permissions']", ""]
+    - wait_ms: 800
+  callouts:
+    - {target: "text=/^Draft$/ >> nth=0", side: right}
+    - {target: "#role-name", side: top}
+    - {target: "text=/^Permissions not in the role$/ >> nth=0", side: right}
+    - {target: "text=/^Included in the role$/ >> nth=0", side: right}
+    - {target: "role=button[name='Create role']", side: bottom}
+  alt: "A new role page marked Draft, with its name and description, the permissions not in the role and those included, and Create role"
+  caption: "A new role"
+
+- file: platform-access-access-overview.webp
+  route: /console/management/access
+  wait_for: "text=Ticketing connector"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/api-keys*", file: .capture/platform-access-api-keys.json}
+  steps:
+    - wait_ms: 1500
+  callouts:
+    - {target: "[data-chart-surface] >> nth=0", side: top}
+    - {target: "[data-chart-surface] >> nth=2", side: top}
+    - {target: "[data-chart-surface] >> nth=4", side: top}
+    - {target: "text=/^Last sign-ins$/ >> nth=0", side: top}
+    - {target: "text=/^API keys in use$/ >> nth=0", side: top}
+    - {target: "role=button[name=/Export/]", side: left}
+  alt: "The Identity and Access overview with charts of users by status, users by sign-in and permissions by role, the last sign-ins, the API keys in use and Export"
+  caption: "Who has access, at a glance"
+
+- file: platform-access-permissions.webp
+  route: /console/management/access/permissions
+  wait_for: "text=access_review:manage"
+  callouts:
+    - {target: "role=searchbox", side: top}
+    - {target: "role=button[name=/^Domain/]", side: top}
+    - {target: "role=button[name=/^Risk/]", side: top}
+  alt: "The Permissions list with search, the Domain and Risk filters, and each permission with its domain, risk and the number of routes it governs"
+  caption: "Every permission"
+
+# ---- Users ---------------------------------------------------------------------------------------
+- file: platform-access-users.webp
+  route: /console/management/access/users
+  wait_for: "role=button[name='Add user']"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/groups*", file: .capture/platform-access-groups.json}
+  steps:
+    - wait_for: "text=Threat Hunter"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=searchbox", side: top}
+    - {target: "role=button[name='Add user']", side: top}
+    - {target: "text=/^password reset$/i >> nth=0", side: right}
+    - {target: "text=/^locked$/i >> nth=0", side: right}
+  alt: "The Users list with search, Add user, and each person with email, username, status, sign-in source and last login"
+  caption: "Users"
+
+- file: platform-access-create-user.webp
+  route: /console/management/access/users
+  wait_for: "role=button[name='Add user']"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/groups*", file: .capture/platform-access-groups.json}
+  steps:
+    - click: "role=button[name='Add user']"
+    - wait_for: "role=dialog"
+    - wait_ms: 600
+    - fill: ["role=dialog >> role=textbox[name='Email']", "soc.analyst@example.com"]
+    - fill: ["role=dialog >> role=textbox[name='Username']", "soc-analyst"]
+    - fill: ["role=dialog >> role=textbox[name='Display name']", "SOC Analyst"]
+  callouts:
+    - {target: "role=dialog >> role=textbox[name='Email']", side: bottom}
+    - {target: "role=dialog >> role=textbox[name='Username']", side: bottom}
+    - {target: "role=dialog >> role=textbox[name='Display name']", side: bottom}
+    - {target: "role=dialog >> role=button[name='Create user']", side: top}
+  alt: "The Create user sheet with the email, username and display name filled in, and the Create user button"
+  caption: "Create a user"
+
+- file: platform-access-create-user-access.webp
+  route: /console/management/access/users
+  wait_for: "role=button[name='Add user']"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/groups*", file: .capture/platform-access-groups.json}
+  steps:
+    - click: "role=button[name='Add user']"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+    - scroll: "role=dialog >> role=group[name='Authentication']"
+    - wait_ms: 600
+  callouts:
+    - {target: "role=dialog >> role=group[name='Authentication']", side: left}
+    - {target: "role=dialog >> text=/^Initial password$/", side: left}
+    - {target: "role=dialog >> text=/^Require password change on first login$/", side: right}
+    - {target: "#user-status", side: right}
+    - {target: "role=dialog >> text=/^Groups$/", side: right}
+  alt: "The lower part of the Create user sheet with the authentication choice, the initial password, the initial status and the groups and roles to give"
+  caption: "Sign-in and access for a new user"
+
+- file: platform-access-platform-admin.webp
+  route: /console/management/access/users
+  wait_for: "role=button[name='Add user']"
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Users']"
+    - click: "role=dialog >> role=link[name='Users']"
+    - wait_for: "role=button[name='Add platform administrator']"
+    - wait_ms: 1500
+    - click: "role=button[name='Add platform administrator']"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> role=combobox[name='Person']", side: top}
+    - {target: "role=dialog >> role=combobox[name='Role']", side: top}
+    - {target: "role=dialog >> role=button[name='Add']", side: top}
+  alt: "The Add a platform administrator sheet in Platform administration with the person and the platform role to choose, and Add"
+  caption: "Add a platform administrator"
+- file: platform-access-user-detail.webp
+  route: /console/management/access/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01
+  wait_for: "role=button[name='Edit profile']"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/groups*", file: .capture/platform-access-groups.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01", file: .capture/platform-access-user.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/sessions*", file: .capture/platform-access-user-sessions.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/emails*", file: .capture/platform-access-user-emails.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/mfa-methods*", file: .capture/platform-access-user-mfa.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/effective-permissions*", file: .capture/platform-access-user-permissions.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/audit*", file: .capture/platform-access-user-audit.json}
+  steps:
+    - wait_for: "text=Member since"
+    - wait_ms: 1500
+  callouts:
+    - {target: "role=button[name='Edit profile'] >> nth=0", side: top}
+    - {target: "role=button[name='Disable user'] >> nth=0", side: top}
+    - {target: "main >> text=/^Permissions$/ >> nth=0", side: bottom}
+    - {target: "main >> text=/^Active sessions$/ >> nth=0", side: bottom}
+    - {target: "main >> text=/^Last login$/ >> nth=0", side: bottom}
+  alt: "A user page with Edit profile and Disable user, the permission, session and last sign-in facts, the user's sections and the profile"
+  caption: "A user"
+
+- file: platform-access-user-security.webp
+  route: /console/management/access/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01
+  wait_for: "role=button[name='Edit profile']"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/groups*", file: .capture/platform-access-groups.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01", file: .capture/platform-access-user.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/sessions*", file: .capture/platform-access-user-sessions.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/emails*", file: .capture/platform-access-user-emails.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/mfa-methods*", file: .capture/platform-access-user-mfa.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/effective-permissions*", file: .capture/platform-access-user-permissions.json}
+    - {match: "**/api/v1/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01/audit*", file: .capture/platform-access-user-audit.json}
+  steps:
+    - wait_for: "text=Member since"
+    - wait_ms: 1500
+    - scroll: "#security"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=button[name='Reset password']", side: left}
+    - {target: "role=button[name='Force password change']", side: bottom}
+    - {target: "role=button[name='Unlock account']", side: bottom}
+    - {target: "role=button[name='Reset all MFA']", side: left}
+    - {target: "role=button[name='Revoke all']", side: left}
+  alt: "The Security, MFA and Sessions parts of a user page with Reset password, Force password change, Unlock account, Reset all MFA and Revoke all"
+  caption: "Reset a user's sign-in"
+
+# ---- Groups --------------------------------------------------------------------------------------
+- file: platform-access-groups.webp
+  route: /console/management/access/groups
+  wait_for: "role=button[name='Create group']"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/groups*", file: .capture/platform-access-groups.json}
+  steps:
+    - wait_for: "text=Security Engineering"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=searchbox", side: top}
+    - {target: "role=button[name='Create group']", side: top}
+    - {target: "role=row[name=/Security Engineering/] >> text=/^cn=/", side: bottom}
+    - {target: "role=row[name=/Security Engineering/] >> text=/^ldap$/", side: right}
+  alt: "The Groups list with search, Create group, and local, directory and SCIM groups with their mapping reference, external ID and source"
+  caption: "Groups"
+
+- file: platform-access-create-group.webp
+  route: /console/management/access/groups
+  wait_for: "role=button[name='Create group']"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users-short.json}
+    - {match: "**/api/v1/groups*", file: .capture/platform-access-groups.json}
+  steps:
+    - click: "role=button[name='Create group'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1200
+    - fill: ["role=dialog >> role=textbox[name='Name']", "Threat Hunting"]
+    - fill: ["role=dialog >> role=textbox[name='Description']", "Hunts across Telemetry with StrikeQL"]
+    - wait_ms: 400
+  callouts:
+    - {target: "role=dialog >> role=textbox[name='Name']", side: left}
+    - {target: "role=dialog >> role=textbox[name='Description']", side: top}
+    - {target: "role=dialog >> text=/^Initial members$/", side: right}
+    - {target: "role=dialog >> text=/^Initial roles$/", side: right}
+    - {target: "role=dialog >> role=button[name='Create group']", side: top}
+  alt: "The Create local group sheet with name, description, the initial members and initial roles tables, and the Create group button"
+  caption: "Create a local group"
+
+- file: platform-access-group-access.webp
+  route: /console/management/access/groups
+  wait_for: "role=button[name='Create group']"
+  mocks:
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+    - {match: "**/api/v1/groups*", file: .capture/platform-access-groups.json}
+  steps:
+    - click: "role=table >> text=/^SOC Tier 1$/"
+    - wait_for: "role=dialog >> text=/^Assigned roles$/"
+    - wait_ms: 1200
+  callouts:
+    - {target: "role=dialog >> text=/^Members$/ >> nth=0", side: right}
+    - {target: "role=dialog >> role=button[name='Save memberships']", side: right}
+    - {target: "role=dialog >> text=/^Assigned roles$/ >> nth=0", side: right}
+    - {target: "role=dialog >> role=button[name='Save roles']", side: top}
+    - {target: "role=dialog >> role=button[name='More actions']", side: right}
+  alt: "The Access sheet of a group with its members, Save memberships, the roles it grants, Save roles and More actions"
+  caption: "Members and roles of a group"
+
+# ---- Identity providers --------------------------------------------------------------------------
+- file: platform-access-oidc-providers.webp
+  route: /console/management/access/providers?protocol=oidc
+  wait_for: "role=button[name='Add OIDC provider']"
+  mocks:
+    - {match: "**/api/v1/integrations/oidc/providers*", file: .capture/platform-access-oidc-providers.json}
+  steps:
+    - wait_for: "text=Contractor SSO"
+    - wait_ms: 800
+  callouts:
+    - {target: "text=/^OIDC$/ >> nth=0", side: right}
+    - {target: "role=searchbox", side: top}
+    - {target: "role=button[name='Add OIDC provider']", side: top}
+    - {target: "role=row[name=/Corporate SSO/] >> text=/^enabled$/", side: right}
+  alt: "The OIDC section of Identity Providers with search, Add OIDC provider, and each provider with its issuer and status"
+  caption: "OIDC providers"
+
+- file: platform-access-add-oidc.webp
+  route: /console/management/access/providers?protocol=oidc
+  wait_for: "role=button[name='Add OIDC provider']"
+  mocks:
+    - {match: "**/api/v1/integrations/oidc/providers*", file: .capture/platform-access-oidc-providers.json}
+  steps:
+    - click: "role=button[name='Add OIDC provider'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1200
+  callouts:
+    - {target: "role=dialog >> role=textbox[name='Provider name']", side: left}
+    - {target: "role=dialog >> role=textbox[name='Issuer URL']", side: top}
+    - {target: "role=dialog >> role=textbox[name='Client ID']", side: left}
+    - {target: "role=dialog >> button:has-text('Select a stored secret')", side: left}
+    - {target: "role=dialog >> role=switch[name='Enabled']", side: left}
+    - {target: "role=dialog >> role=switch[name='Show on the sign-in page']", side: left}
+    - {target: "role=dialog >> role=switch[name='Default provider']", side: right}
+  alt: "The Add OIDC provider sheet with provider name, issuer URL, client ID, client secret and the Enabled, Show on the sign-in page and Default provider switches"
+  caption: "Add an OIDC provider"
+
+- file: platform-access-add-oidc-accounts.webp
+  route: /console/management/access/providers?protocol=oidc
+  wait_for: "role=button[name='Add OIDC provider']"
+  mocks:
+    - {match: "**/api/v1/integrations/oidc/providers*", file: .capture/platform-access-oidc-providers.json}
+  steps:
+    - click: "role=button[name='Add OIDC provider'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1200
+    - scroll: "role=dialog >> text=/^Security and accounts$/"
+    - wait_ms: 600
+  callouts:
+    - {target: "role=dialog >> role=textbox[name='Allowed email domains']", side: left}
+    - {target: "role=dialog >> role=combobox[name='Default role']", side: right}
+    - {target: "role=dialog >> role=switch[name='Create accounts on first sign-in']", side: left}
+    - {target: "role=dialog >> role=switch[name='Require a verified email']", side: left}
+  alt: "The Security and accounts part of the Add OIDC provider sheet with allowed email domains, the default role and the account switches"
+  caption: "Who may sign in, and what they get"
+
+- file: platform-access-oidc-sheet.webp
+  route: /console/management/access/providers?protocol=oidc
+  wait_for: "role=button[name='Add OIDC provider']"
+  mocks:
+    - {match: "**/api/v1/integrations/oidc/providers", file: .capture/platform-access-oidc-providers.json}
+    - {match: "**/api/v1/integrations/oidc/providers?*", file: .capture/platform-access-oidc-providers.json}
+    - {match: "**/api/v1/integrations/oidc/providers/1f2e3d4c-5b6a-4789-8a0b-1c2d3e4f5a61*", file: .capture/platform-access-oidc-provider.json}
+  steps:
+    - click: "role=table >> text=/^Corporate SSO$/"
+    - wait_for: "role=dialog >> text=/^Last test$/"
+    - wait_ms: 800
+    - click: "role=dialog >> role=button[name='More actions']"
+    - wait_for: "role=menuitem[name='Test discovery']"
+    - wait_ms: 400
+  callouts:
+    - {target: "[role=dialog] >> text=/^Last test$/", side: top}
+    - {target: "[role=dialog] >> text=/^Default provider$/", side: left}
+    - {target: "[role=dialog] >> text=/^Edit configuration$/", side: top}
+    - {target: "role=menuitem[name='Test discovery']", side: left}
+    - {target: "role=menuitem[name='Remove provider']", side: left}
+  alt: "An OIDC provider sheet with its state, last test and default provider, Edit configuration, and the More actions menu open on Test discovery"
+  caption: "An OIDC provider"
+- file: platform-access-saml-providers.webp
+  route: /console/management/access/providers?protocol=saml
+  wait_for: "role=button[name='Add SAML provider']"
+  mocks:
+    - {match: "**/api/v1/saml/providers*", file: .capture/platform-access-saml-providers.json}
+  steps:
+    - wait_for: "text=Partner federation"
+    - wait_ms: 800
+    - click: "role=table >> text=/^Partner federation$/"
+    - wait_for: "role=menuitem[name='Edit Partner federation configuration']"
+    - wait_ms: 400
+  callouts:
+    - {target: "button:has-text('Add SAML provider')", side: top}
+    - {target: "tr:has-text('Partner federation') >> text=/^Partner Analyst$/", side: bottom}
+    - {target: "tr:has-text('Partner federation') >> text=/^ACS:/", side: bottom}
+    - {target: "[role=menu]", side: right}
+  alt: "The SAML section of Identity Providers with each provider, its status, its default role, the two addresses to give the identity provider, and the row actions"
+  caption: "SAML providers"
+
+- file: platform-access-add-saml.webp
+  route: /console/management/access/providers?protocol=saml
+  wait_for: "role=button[name='Add SAML provider']"
+  mocks:
+    - {match: "**/api/v1/saml/providers*", file: .capture/platform-access-saml-providers.json}
+  steps:
+    - click: "role=button[name='Add SAML provider'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1200
+  callouts:
+    - {target: "role=dialog >> role=textbox[name='Provider name']", side: left}
+    - {target: "role=dialog >> role=textbox[name='SP entity ID']", side: left}
+    - {target: "role=dialog >> role=textbox[name='IdP metadata XML']", side: left}
+  alt: "The Add SAML provider sheet with provider name, service provider entity ID and the identity provider metadata XML"
+  caption: "Add a SAML provider"
+
+- file: platform-access-ldap-providers.webp
+  route: /console/management/access/providers?protocol=ldap
+  wait_for: "role=button[name='Add LDAP provider']"
+  mocks:
+    - {match: "**/api/v1/integrations/ldap/providers", file: .capture/platform-access-ldap-providers.json}
+    - {match: "**/api/v1/integrations/ldap/providers?*", file: .capture/platform-access-ldap-providers.json}
+  steps:
+    - wait_for: "text=Lab directory"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=searchbox >> nth=0", side: top}
+    - {target: "role=button[name='Add LDAP provider']", side: top}
+    - {target: "role=row[name=/Head office directory/] >> text=/:636$/", side: right}
+    - {target: "role=row[name=/Head office directory/] >> text=/^enabled$/", side: right}
+  alt: "The LDAP section of Identity Providers with search, Add LDAP provider, and each directory with its endpoint and status"
+  caption: "LDAP directories"
+
+- file: platform-access-add-ldap.webp
+  route: /console/management/access/providers?protocol=ldap
+  wait_for: "role=button[name='Add LDAP provider']"
+  mocks:
+    - {match: "**/api/v1/integrations/ldap/providers", file: .capture/platform-access-ldap-providers.json}
+    - {match: "**/api/v1/integrations/ldap/providers?*", file: .capture/platform-access-ldap-providers.json}
+  steps:
+    - click: "role=button[name='Add LDAP provider'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1200
+  callouts:
+    - {target: "role=dialog >> role=textbox[name='Provider name']", side: left}
+    - {target: "#directory_type", side: bottom}
+    - {target: "role=dialog >> role=textbox[name='Host']", side: left}
+    - {target: "role=dialog >> role=spinbutton[name='Port']", side: top}
+    - {target: "#encryption", side: left}
+    - {target: "role=dialog >> role=textbox[name='Bind DN']", side: left}
+  alt: "The Add LDAP provider sheet with provider name, directory type, host, port, encryption and the bind account"
+  caption: "Add an LDAP directory"
+
+- file: platform-access-ldap-sync.webp
+  route: /console/management/access/providers?protocol=ldap
+  wait_for: "role=button[name='Add LDAP provider']"
+  mocks:
+    - {match: "**/api/v1/integrations/ldap/providers", file: .capture/platform-access-ldap-providers.json}
+    - {match: "**/api/v1/integrations/ldap/providers?*", file: .capture/platform-access-ldap-providers.json}
+  steps:
+    - click: "role=button[name='Add LDAP provider'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1200
+    - scroll: "role=dialog >> text=/^Synchronization$/"
+    - wait_ms: 600
+  callouts:
+    - {target: "#sync_mode", side: left}
+    - {target: "role=dialog >> role=spinbutton[name='Every (seconds)']", side: top}
+    - {target: "#deprovision_behavior", side: bottom}
+    - {target: "#conflict_behavior", side: left}
+  alt: "The Synchronization part of the LDAP provider sheet with how it runs, the interval, what happens when a user disappears and when identity data conflicts"
+  caption: "Synchronization settings"
+
+- file: platform-access-scim-clients.webp
+  route: /console/management/access/providers?protocol=scim
+  wait_for: "text=Workforce identity provider"
+  mocks:
+    - {match: "**/api/v1/scim/clients*", file: .capture/platform-access-scim-clients.json}
+  steps:
+    - wait_ms: 1000
+  callouts:
+    - {target: "input[placeholder='Search clients']", side: bottom}
+    - {target: "role=button[name='Create client']", side: bottom}
+    - {target: "main tbody >> text=/^Provisioning$/ >> nth=0", side: right}
+    - {target: "role=columnheader[name=/^Updated/]", side: top}
+  alt: "The SCIM section of Identity Providers with search, Create client, and each provisioning client with its status and when it was created and last changed"
+  caption: "Provisioning clients"
+
+- file: platform-access-create-scim-client.webp
+  route: /console/management/access/providers?protocol=scim
+  wait_for: "role=button[name='Create client']"
+  mocks:
+    - {match: "**/api/v1/scim/clients*", file: .capture/platform-access-scim-clients.json}
+  steps:
+    - click: "role=button[name='Create client'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+  callouts:
+    - {target: "#scim-client-name", side: bottom}
+    - {target: "#scim-client-lifetime", side: bottom}
+    - {target: "role=dialog >> role=button[name='Create client']", side: left}
+  alt: "The Create client sheet for SCIM provisioning with the client name and the lifetime of its first credential"
+  caption: "Create a provisioning client"
+
+# ---- Service accounts ----------------------------------------------------------------------------
+- file: platform-access-service-accounts.webp
+  route: /console/management/access/service-accounts
+  wait_for: "text=LDAP synchronization"
+  mocks:
+    - {match: "**/api/v1/service-accounts*", file: .capture/platform-access-service-accounts.json}
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+  steps:
+    - wait_ms: 1000
+  callouts:
+    - {target: "input[placeholder='Search service accounts']", side: bottom}
+    - {target: "role=button[name='Create service account']", side: bottom}
+    - {target: "role=columnheader[name=/^Owner/]", side: top}
+    - {target: "role=columnheader[name=/^Expires/]", side: top}
+    - {target: "main >> text=/^CI pipeline$/", side: right}
+  alt: "The Service accounts list with search, Create service account, and each account with its description, owner, status and expiry"
+  caption: "Service accounts"
+
+- file: platform-access-create-service-account.webp
+  route: /console/management/access/service-accounts
+  wait_for: "role=button[name='Create service account']"
+  mocks:
+    - {match: "**/api/v1/service-accounts*", file: .capture/platform-access-service-accounts.json}
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+  steps:
+    - click: "role=button[name='Create service account'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+    - fill: ["role=dialog >> input[name='name']", "Cloud log collector"]
+    - fill: ["role=dialog >> input[name='description']", "Reads cloud audit logs for the collector Nodes"]
+    - fill: ["role=dialog >> input[name='expires']", "2027-06-30T18:00"]
+  callouts:
+    - {target: "role=dialog >> input[name='name']", side: bottom}
+    - {target: "role=dialog >> input[name='description']", side: bottom}
+    - {target: "#sa-owner", side: bottom}
+    - {target: "role=dialog >> input[name='expires']", side: bottom}
+    - {target: "role=dialog >> role=button[name='Create']", side: top}
+  alt: "The Create service account sheet with name, description, owner and expiration, and Create"
+  caption: "Create a service account"
+
+# ---- API keys ------------------------------------------------------------------------------------
+- file: platform-access-api-keys.webp
+  route: /console/management/access/api-keys
+  wait_for: "text=Ticketing connector"
+  mocks:
+    - {match: "**/api/v1/api-keys*", file: .capture/platform-access-api-keys.json}
+  callouts:
+    - {target: "role=searchbox", side: top}
+    - {target: "role=button[name=/^Environment/]", side: top}
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=link[name='Create API key']", side: top}
+  alt: "The API keys list with search, the Environment and Status filters, Create API key, and each key with its environment, status, scopes and last use"
+  caption: "API keys"
+
+- file: platform-access-new-api-key.webp
+  route: /console/management/access/api-keys
+  wait_for: "role=link[name='Create API key']"
+  mocks:
+    - {match: "**/api/v1/api-keys*", file: .capture/platform-access-api-keys.json}
+  steps:
+    - click: "role=link[name='Create API key']"
+    - wait_for: "text=Key details"
+    - wait_ms: 1500
+    - fill: ["main >> input[name='name']", "Case management connector"]
+    - fill: ["main >> input[name='description']", "Opens cases from alerts and writes their status back"]
+    - click: "#environment"
+    - press: "Escape"
+    - press: "p"
+    - fill: ["main >> input[name='expiresAt']", "2027-06-30T18:00"]
+    - fill: ["main >> input[name='allowedIps']", "10.20.0.0/16"]
+    - wait_ms: 500
+  callouts:
+    - {target: "main >> input[name='name']", side: bottom}
+    - {target: "#environment", side: bottom}
+    - {target: "main >> input[name='expiresAt']", side: bottom}
+    - {target: "main >> input[name='allowedIps']", side: bottom}
+    - {target: "main >> input[name='allowedOrigins']", side: bottom}
+    - {target: "role=button[name='Create API key']", side: bottom}
+  alt: "The New API key page with the key's name, description, environment and expiry, the allowed addresses and origins, and Create API key"
+  caption: "A new API key"
+
+- file: platform-access-new-api-key-permissions.webp
+  route: /console/management/access/api-keys
+  wait_for: "role=link[name='Create API key']"
+  mocks:
+    - {match: "**/api/v1/api-keys*", file: .capture/platform-access-api-keys.json}
+  steps:
+    - click: "role=link[name='Create API key']"
+    - wait_for: "text=Key details"
+    - wait_ms: 1500
+    - fill: ["main >> input[placeholder='Search permissions']", "internal:alerts"]
+    - wait_ms: 400
+    - click: "[aria-label='Permissions not in the API key'] >> text=/^internal:alerts:read$/"
+    - wait_for: "role=menuitem[name='Include internal:alerts:read']"
+    - click: "role=menuitem[name='Include internal:alerts:read']"
+    - wait_ms: 400
+    - click: "[aria-label='Permissions not in the API key'] >> text=/^internal:alerts:write$/"
+    - wait_for: "role=menuitem[name='Include internal:alerts:write']"
+    - click: "role=menuitem[name='Include internal:alerts:write']"
+    - wait_ms: 400
+    - fill: ["main >> input[placeholder='Search permissions']", ""]
+    - scroll: "#permissions"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=combobox[name='Permission preset']", side: right}
+    - {target: "role=button[name='Include permissions']", side: right}
+    - {target: "text=/^Permissions not in the API key$/ >> nth=0", side: right}
+    - {target: "text=/^Included in the API key$/ >> nth=0", side: right}
+  alt: "The Permissions part of a new API key with the permission preset, the permissions not in the key and the two permissions included"
+  caption: "Choose what the key may do"
+
+- file: platform-access-api-key-sheet.webp
+  route: /console/management/access/api-keys
+  wait_for: "text=Ticketing connector"
+  mocks:
+    - {match: "**/api/v1/api-keys*", file: .capture/platform-access-api-keys.json}
+  steps:
+    - click: "main >> text=/^Ticketing connector$/"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+  callouts:
+    - {target: "role=dialog >> text=/^Details$/ >> nth=0", side: right}
+    - {target: "role=dialog >> text=/^Access restrictions$/ >> nth=0", side: right}
+    - {target: "role=dialog >> role=button[name=/^Rotate/]", side: top}
+    - {target: "role=dialog >> role=button[name='More actions']", side: top}
+  alt: "An API key sheet with its details, access restrictions and scopes, and Rotate and More actions in the footer"
+  caption: "An API key"
+
+# ---- Access review -------------------------------------------------------------------------------
+- file: platform-access-review-campaigns.webp
+  route: /console/management/access/access-review
+  wait_for: "text=Q4 2026 access review"
+  mocks:
+    - {match: "**/api/v1/access-review/runs*", file: .capture/platform-access-review-runs.json}
+    - {match: "**/api/v1/access-review/items*", file: .capture/platform-access-review-items.json}
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+  steps:
+    - wait_ms: 1000
+  callouts:
+    - {target: "input[placeholder='Search campaigns']", side: bottom}
+    - {target: "role=button[name=/^Status/]", side: bottom}
+    - {target: "role=button[name=/^Reviewer/]", side: bottom}
+    - {target: "role=button[name='Start access review']", side: bottom}
+    - {target: "text=/^3 of 7 recorded$/", side: right}
+  alt: "The Access review page with search, the Status and Reviewer filters, Start access review, and each campaign with its status, decisions, reviewer and dates"
+  caption: "Access review campaigns"
+
+- file: platform-access-start-review.webp
+  route: /console/management/access/access-review
+  wait_for: "text=Q4 2026 access review"
+  mocks:
+    - {match: "**/api/v1/access-review/runs*", file: .capture/platform-access-review-runs.json}
+    - {match: "**/api/v1/access-review/items*", file: .capture/platform-access-review-items.json}
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+  steps:
+    - click: "role=button[name='Start access review'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+  callouts:
+    - {target: "role=dialog >> role=textbox", side: right}
+    - {target: 'role=dialog >> text=/^Reviewer \(optional\)/ >> nth=0', side: right}
+    - {target: 'role=dialog >> text=/^Due date \(optional\)/ >> nth=0', side: right}
+    - {target: "role=dialog >> role=button[name='Start access review']", side: bottom}
+  alt: "The Start access review dialog with the campaign name, an optional reviewer and an optional due date"
+  caption: "Start an access review"
+
+- file: platform-access-review-campaign.webp
+  route: /console/management/access/access-review/8f1e2d3c-4b5a-4697-8a1b-2c3d4e5f6a70
+  wait_for: "text=Awaiting a decision"
+  mocks:
+    - {match: "**/api/v1/access-review/runs*", file: .capture/platform-access-review-runs.json}
+    - {match: "**/api/v1/access-review/items*", file: .capture/platform-access-review-items.json}
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+  steps:
+    - wait_ms: 1000
+  callouts:
+    - {target: "main >> text=/^Decisions$/ >> nth=0", side: right}
+    - {target: "main >> text=/^Awaiting a decision$/ >> nth=0", side: right}
+    - {target: "main >> text=/^Reviewer$/ >> nth=0", side: right}
+    - {target: "main >> text=/^Due$/ >> nth=0", side: right}
+    - {target: "main >> text=/^Certified$/ >> nth=0", side: right}
+    - {target: "role=link[name=/^Findings/] >> nth=0", side: right}
+  alt: "An open access review campaign with its status, decisions recorded, findings awaiting a decision, reviewer, dates and certification, and the link to its findings"
+  caption: "An access review campaign"
+
+- file: platform-access-review-findings.webp
+  route: /console/management/access/access-review/8f1e2d3c-4b5a-4697-8a1b-2c3d4e5f6a70
+  wait_for: "text=Awaiting a decision"
+  mocks:
+    - {match: "**/api/v1/access-review/runs*", file: .capture/platform-access-review-runs.json}
+    - {match: "**/api/v1/access-review/items*", file: .capture/platform-access-review-items.json}
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+  steps:
+    - wait_for: "text=Wildcard role binding"
+    - scroll: "#findings"
+    - wait_ms: 1000
+  callouts:
+    - {target: "role=button[name=/^Decision/]", side: bottom}
+    - {target: "role=columnheader[name=/^Finding/]", side: top}
+    - {target: "role=columnheader[name=/^Principal/]", side: top}
+    - {target: "role=columnheader[name=/^Risk/]", side: top}
+    - {target: "main >> text=/^Reduce$/ >> nth=0", side: left}
+  alt: "The findings of an access review campaign with the Decision filter, and each finding with its principal, risk and decision"
+  caption: "The findings of a campaign"
+
+- file: platform-access-review-finding.webp
+  route: /console/management/access/access-review/8f1e2d3c-4b5a-4697-8a1b-2c3d4e5f6a70
+  wait_for: "text=Awaiting a decision"
+  mocks:
+    - {match: "**/api/v1/access-review/runs*", file: .capture/platform-access-review-runs.json}
+    - {match: "**/api/v1/access-review/items*", file: .capture/platform-access-review-items.json}
+    - {match: "**/api/v1/users*", file: .capture/platform-access-users.json}
+  steps:
+    - wait_for: "text=Wildcard role binding"
+    - scroll: "#findings"
+    - click: "role=row[name=/SOC Analyst/]"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+  callouts:
+    - {target: "role=dialog >> text=/^Finding$/ >> nth=0", side: right}
+    - {target: "role=dialog >> role=button[name='Keep']", side: left}
+    - {target: "role=dialog >> role=button[name='Recommend disable']", side: bottom}
+    - {target: "role=dialog >> text=/^Snapshot evidence$/ >> nth=0", side: right}
+  alt: "A finding of an access review with the principal and its decision, the five decision buttons, and the evidence captured when the campaign started"
+  caption: "Decide a finding"
+
+# ---- Tenants (Platform administration) -----------------------------------------------------------
+- file: platform-access-tenants.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  mocks:
+    - {match: "**/api/v1/realms", file: .capture/platform-access-realms.json}
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Tenants']"
+    - click: "role=dialog >> role=link[name='Tenants']"
+    - wait_for: "role=button[name='Create tenant']"
+    - wait_ms: 1500
+  callouts:
+    - {target: "role=button[name='Switch scope, current Platform administration']", side: bottom}
+    - {target: "role=searchbox", side: top}
+    - {target: "role=button[name='Create tenant']", side: top}
+    - {target: "role=columnheader[name=/^Status/]", side: bottom}
+  alt: "The Tenants list in Platform administration with search, Create tenant and each tenant with its slug and status"
+  caption: "Tenants"
+
+- file: platform-access-create-tenant.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  mocks:
+    - {match: "**/api/v1/realms", file: .capture/platform-access-realms.json}
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Tenants']"
+    - click: "role=dialog >> role=link[name='Tenants']"
+    - wait_for: "role=button[name='Create tenant']"
+    - wait_ms: 1000
+    - click: "role=button[name='Create tenant'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+    - fill: ["role=dialog >> role=textbox[name='Name']", "Research Division"]
+    - fill: ["#tenant-slug", "research-division"]
+  callouts:
+    - {target: "role=dialog >> role=textbox[name='Name']", side: left}
+    - {target: "#tenant-slug", side: bottom}
+    - {target: "#tenant-status", side: bottom}
+    - {target: "role=dialog >> role=button[name='Create tenant']", side: top}
+  alt: "The Create tenant sheet with the tenant name, its slug and its starting status"
+  caption: "Create a tenant"
+
+- file: platform-access-tenant-actions.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  mocks:
+    - {match: "**/api/v1/realms", file: .capture/platform-access-realms.json}
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Tenants']"
+    - click: "role=dialog >> role=link[name='Tenants']"
+    - wait_for: "role=button[name='Create tenant']"
+    - wait_ms: 1000
+    - click: "role=table >> text=/^EMEA Operations$/"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+    - click: "role=dialog >> role=button[name='More actions']"
+    - wait_for: "role=menuitem[name=/^Offboard/]"
+    - wait_ms: 400
+  callouts:
+    - {target: "[role=dialog] >> text=/^Overview$/ >> nth=0", side: right}
+    - {target: "role=menuitem[name=/^Offboard/]", side: left}
+  alt: "A tenant sheet with its overview and the More actions menu open on Offboard tenant"
+  caption: "Offboard a tenant"
+
+- file: platform-access-tenant-delete.webp
+  route: /console/management/access/tenants
+  wait_for: "text=This page belongs to Platform administration"
+  mocks:
+    - {match: "**/api/v1/realms", file: .capture/platform-access-realms.json}
+  steps:
+    - click: "role=button[name=/^Switch scope/]"
+    - click: "role=option[name=/^Platform administration/]"
+    - wait_for: "role=button[name='Switch scope, current Platform administration']"
+    - wait_ms: 2000
+    - click: "role=button[name='Open navigation menu']"
+    - wait_for: "role=dialog >> role=link[name='Tenants']"
+    - click: "role=dialog >> role=link[name='Tenants']"
+    - wait_for: "role=button[name='Create tenant']"
+    - wait_ms: 1000
+    - click: "role=table >> text=/^Research Division$/"
+    - wait_for: "role=dialog >> text=Tenant offboarded"
+    - wait_ms: 800
+  callouts:
+    - {target: "role=dialog >> text=/^Tenant offboarded$/", side: right}
+    - {target: "role=dialog >> role=button[name='Delete tenant']", side: top}
+  alt: "The sheet of an offboarded tenant with the notice that its data is retained until deletion, and the Delete tenant button"
+  caption: "Delete an offboarded tenant"
+
+# ---- Sign-in, password reset and first administrator (no session) --------------------------------
+- file: platform-access-sign-in.webp
+  route: /console/login
+  wait_for: "#identity"
+  signed_out: true
+  mocks:
+    - {match: "**/api/v1/auth/options*", file: .capture/platform-access-auth-options.json}
+    - {match: "**/api/v1/auth/csrf", status: 401, json: {code: ERROR, data: null, codes: [UNAUTHENTICATED]}}
+  steps:
+    - wait_for: "#ldap-provider"
+    - fill: ["#identity", "amorgan"]
+    - wait_ms: 600
+  callouts:
+    - {target: "#identity", side: right}
+    - {target: "#password", side: right}
+    - {target: "role=button[name=/^Sign in$/]", side: right}
+    - {target: "#ldap-provider", side: right}
+    - {target: "role=button[name='Sign in with directory']", side: right}
+  alt: "The sign-in page with the password sign in form and the directory sign in form"
+  caption: "Sign in with a password or a directory account"
+
+- file: platform-access-sign-in-other.webp
+  route: /console/login
+  wait_for: "#identity"
+  signed_out: true
+  mocks:
+    - {match: "**/api/v1/auth/options*", file: .capture/platform-access-auth-options.json}
+    - {match: "**/api/v1/auth/csrf", status: 401, json: {code: ERROR, data: null, codes: [UNAUTHENTICATED]}}
+  steps:
+    - wait_for: "role=button[name='Continue with Corporate SSO']"
+    - scroll: "role=link[name='Forgot your password?']"
+    - wait_ms: 600
+  callouts:
+    - {target: "role=button[name='Sign in with a passkey']", side: right}
+    - {target: "role=button[name='Continue with Corporate SSO']", side: left}
+    - {target: "role=link[name='Forgot your password?']", side: right}
+  alt: "The lower part of the sign-in page with Sign in with a passkey, two Continue with buttons for single sign-on and Forgot your password?"
+  caption: "Other ways in"
+
+- file: platform-access-forgot-password.webp
+  route: /console/forgot-password
+  wait_for: "#identity"
+  signed_out: true
+  steps:
+    - fill: ["#identity", "amorgan@example.com"]
+    - wait_ms: 600
+  callouts:
+    - {target: "#identity", side: left}
+    - {target: "role=button[name='Send reset link']", side: left}
+    - {target: "role=link[name='Back to sign in']", side: left}
+  alt: "The Forgot your password? page with the email or username field, Send reset link and Back to sign in"
+  caption: "Request a reset link"
+
+- file: platform-access-reset-password.webp
+  route: /console/reset-password/example-token
+  wait_for: "text=Choose a new password"
+  signed_out: true
+  steps:
+    - wait_ms: 600
+  callouts:
+    - {target: "text=/^New password$/", side: left}
+    - {target: "text=/^Confirm new password$/", side: left}
+    - {target: "text=/^At least 12 characters$/", side: right}
+    - {target: "role=button[name='Reset password']", side: left}
+  alt: "The Choose a new password page with the new password and confirmation fields, the password rules and Reset password"
+  caption: "Choose a new password"
+
+- file: platform-access-onboarding.webp
+  route: /console/onboarding
+  wait_for: "text=Administrator account"
+  signed_out: true
+  mocks:
+    - {match: "**/api/v1/onboarding/status*", file: .capture/platform-access-onboarding-status.json}
+  steps:
+    - wait_ms: 600
+  callouts:
+    - {target: "role=textbox[name=/^Organization/]", side: left}
+    - {target: "role=textbox[name='Email']", side: left}
+    - {target: "role=textbox[name='Username']", side: left}
+    - {target: "text=/^Password$/ >> nth=0", side: top}
+    - {target: "role=button[name='Create administrator']", side: right}
+    - {target: "role=button[name='Generate temporary administrator']", side: right}
+  alt: "The Set up PolarStrike page with the administrator account fields, the account security fields, Create administrator and Generate temporary administrator"
+  caption: "Set up PolarStrike"

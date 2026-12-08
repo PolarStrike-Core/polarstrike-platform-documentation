@@ -1,76 +1,74 @@
 ---
-description: "Set the tenant Security Policy: MFA requirements and methods, session lifetime, lockout, password rules and allowed sign-in methods."
+description: "Set the tenant Security Policy: who needs a second sign-in step and which methods count, the allowed sign-in methods, session length, lockout and password rules."
 tags: [Platform, Administration, Security Policy, MFA]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Set the tenant Security Policy
 
-The tenant Security Policy decides how people in the tenant sign in: which MFA methods they may use and whether MFA is required, how long sessions last, when accounts lock, and which password rules apply. It is the **Tenant security policy** block in **Management** > **Configuration** > **Operations**.
+The tenant Security Policy decides how people sign in to a tenant: who needs a second step and what it can be, which sign-in methods are allowed, how long a session lasts, when an account locks, and which password rules apply. It is the **Security policy** section of **Tenant settings**.
 
 ## Before you begin
 
-- The tenant selected in the scope selector. See [Switch realm or platform scope](../realms/switch-scope.md).
-- `settings:read` to view the policy and `settings:security:manage` to save it. See [Permissions](../reference/permissions.md).
-- An enrolled MFA method on your own account, because saving can require a fresh identity check. See [Set up multi-factor authentication](../account/set-up-mfa.md).
-- For email codes, a verified SMTP relay. See [Configure email delivery](configure-smtp.md).
+- The tenant selected in the scope menu. See [Realms and scopes](../concepts/realms-and-scopes.md).
+- A second sign-in step on your own account, because saving can ask you to confirm who you are. See [Set up multi-factor authentication](../account/set-up-mfa.md).
+- For email codes, a verified mail account that sends sign-in codes. See [Configure email delivery](configure-smtp.md).
 
 ## Change the policy
 
-1. Open **Management** > **Configuration** and go to **Operations** > **Tenant security policy**.
-2. Set the fields below.
-3. Select **Save changes** in the controls above the page. The Console shows **Security policy saved.**
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-security-policy-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-security-policy.webp" alt="The Security policy section of Tenant settings with who needs a second sign-in step, the methods it can be, and whether everyone needs a passkey"></picture><figcaption><p>The tenant Security Policy</p></figcaption></figure>
 
-| Group | Field | Range or effect |
-| --- | --- | --- |
-| MFA | **Require it of administrators** | Administrators must enroll a factor |
-| MFA | **Require it of everyone** | Every user must enroll a factor |
-| MFA | **Passkey**, **Authenticator app**, **Email code** | The methods users may use. Keep at least one on. |
-| MFA | **Recovery codes** | Users may generate and use recovery codes |
-| MFA | **Require a passkey** | Everyone must hold a passkey and use it. Codes no longer complete a sign-in. |
-| Sessions | **Session duration minutes** | 1 to 525600 |
-| Sessions | **Idle timeout minutes** | 0 to 525600. 0 turns off only the tenant limit. |
-| Sessions | **Failed login threshold** | 1 to 1000 |
-| Sessions | **Lockout duration minutes** | 1 to 10080 |
-| Password policy | **Minimum length** | 12 to 256 |
-| Password policy | **Expiration days (0 disables)** | Up to 3650 |
-| Password policy | **Previous passwords protected from reuse** | Up to 100 |
-| Password policy | **Check known breached passwords online** | An outage of the breach service does not block changes |
-| Login methods | **Password**, **OpenID Connect**, **LDAP** | Keep at least one on |
-| Login methods | **Passkey alone** | A passkey signs in without a password. Off, it is only the second step. |
+Open **Configuration** in the tenant and select **Security policy**.
 
-Each group also shows the saved effective values after the deployment's limits apply. A tenant can only make the policy stricter than the deployment baseline.
+1. **Two-step sign-in**: who needs a second step, and what it can be: **Passkey**, **Authenticator app** or **Email code**, and whether **Recovery codes** may be used for a lost device.
+2. **Require it of administrators**: everyone who can manage the tenant needs a second step.
+3. **Require it of everyone**: anyone who signs in to the tenant needs one.
+4. **Require a passkey**: everyone signs in with a passkey, and codes no longer complete a sign-in. See [Require a passkey](#require-a-passkey).
+
+Save with the **Save changes** bar. The Console shows **Security policy saved**. Each group shows the value **In effect** after the deployment's own limits apply: the deployment can make the policy stricter, never weaker.
+
+The other groups:
+
+| Group | Fields |
+| --- | --- |
+| **Sign-in methods** | **Password**, **Passkey alone** (signs in without a password), **OpenID Connect** and **LDAP**. At least one stays on. |
+| **Sessions** | **Session length**: minutes before signing in again. **Idle timeout**: minutes without activity; 0 turns it off. |
+| **Lockout** | **Failed sign-ins** before the account locks, and **Lockout**: minutes the account stays locked. |
+| **Passwords** | **Minimum length**, **Expiry** in days (0 is never), **Remembered passwords** that cannot be used again, and **Check for breached passwords**, which looks a new password up online. |
 
 {% hint style="danger" %}
-Turning off an MFA method or recovery codes signs the tenant's existing sessions out, so users authenticate under the new policy.
+Taking away a second-step method or recovery codes signs the tenant's people out, so that they sign in again under the new policy.
 {% endhint %}
 
 ## Require a passkey
 
-Use a passkey in your own session first: the Control Plane refuses otherwise (`PASSKEY_SESSION_REQUIRED`), because you would lock yourself out. Once it is on:
+Sign in with a passkey yourself before you turn on **Require a passkey**, or the Console refuses the change so that you do not lock yourself out. Once it is on:
 
-- A user without a passkey reaches only their account until they add one.
-- A user with one is asked for it, also after single sign-on.
+- A person without a passkey can only reach their account until they add one.
+- A person with one is asked for it, also after single sign-on.
 - API keys and service accounts are not affected.
-
-If passkeys stop working for a whole deployment, for example because its host name changed, correct the `[passkeys]` section of the Control Plane configuration file and restart. Changing `rp_id` orphans every registered passkey.
 
 ## Rules that always apply
 
-Passwords always require uppercase, lowercase, a number and a symbol. Temporary passwords must be changed at sign-in. Remembering a device never bypasses MFA. These protections cannot be turned off.
+Passwords always need an uppercase letter, a lowercase letter, a number and a symbol. A temporary password must be changed at the next sign-in. Remembering a device never skips the second step. These rules cannot be turned off.
 
-## Errors
+## Who can do what
 
-| Code | Meaning |
+| You want to | Permission |
 | --- | --- |
-| `SECURITY_POLICY_001` | Every sign-in method is turned off. Keep at least one. |
-| `SECURITY_POLICY_CONFLICT` | The policy changed after you opened it. Select **Show the saved policy** and review it. |
-| `PASSKEYS_NOT_CONFIGURED` | **Require a passkey** is on, but the Console is not served at an address passkeys work at. |
-| `PASSKEY_SESSION_REQUIRED` | Use a passkey in this session, then save again. |
-| `SMTP_CONFIG_001` | **Email code** is on but no working mailer is configured. |
-| `SECURITY_POLICY_SESSION_INVALID`, `SECURITY_POLICY_MFA_INVALID`, `SECURITY_POLICY_CREDENTIAL_INVALID`, `SECURITY_POLICY_LOGIN_INVALID` | A field is out of range. |
-| `STEP_UP_REQUIRED` | Verify your identity, then save again. |
+| See the policy | `settings:read` |
+| Change it | `settings:security:manage` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| "Keep passkeys, an authenticator app or email codes allowed." | Every second-step method is off while the policy requires one. | Turn on at least one method. |
+| "Allow passkeys before requiring one." | **Require a passkey** is on but **Passkey** is off. | Turn on **Passkey** first. |
+| "The save was not confirmed" | The Console did not hear back from the Control Plane. | Select **Show the saved policy**, review it and change it again. |
+| The Console asks you to confirm who you are | Changing the policy is a sensitive action. | Complete your second sign-in step, then save again. |
+| **Email code** does not reach people | No verified mail account sends sign-in codes. | Choose **MFA codes** on a verified mail account. See [Configure email delivery](configure-smtp.md). |
 
 ## Next steps
 
