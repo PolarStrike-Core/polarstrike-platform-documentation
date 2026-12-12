@@ -2,12 +2,14 @@
 description: "Enroll a host as a Node: choose its Node Policy and package in Add Node, run the join command on the host, and wait until the Node connects."
 tags: [Platform, Infrastructure, Nodes, Enrollment]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-11"
 ---
 
 # Enroll a Node
 
 A Node is a host that runs the roles of its Node Policy: it collects Telemetry, scans, guards AI traffic or runs investigation actions. **Add Node** prepares a one-time token and a join command for the host, and the Node exists only once the host connects with that token.
+
+This page enrolls one host. To enroll many hosts with one token from Intune, Configuration Manager, Ansible, cloud-init or Kubernetes, see [Deploy Nodes at scale](deploy-nodes-at-scale.md).
 
 ## Before you begin
 
@@ -17,18 +19,20 @@ A Node is a host that runs the roles of its Node Policy: it collects Telemetry, 
 
 ## Choose the policy and the package
 
-<figure><picture><source srcset="../.gitbook/assets/platform-ops-add-node-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-add-node.webp" alt="The Add Node sheet with a Node Policy chosen, the optional upstream URL and Node group, and the operating system, package and version of the host"></picture><figcaption><p>Add Node: placement and package</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-add-node-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-add-node.webp" alt="The Add Node sheet with a Node Policy and Node group chosen, One host selected, and the operating system, package and version of the host"></picture><figcaption><p>Add Node: placement and package</p></figcaption></figure>
 
 Open **Infrastructure**, **Nodes** and select **Add Node**. The sheet opens on the right.
 
 1. **Node policy (required)**: choose the published Node Policy the host will run. Its roles become the Node's roles. A policy is missing from the list when one of its roles belongs to a product the License does not cover; the sheet says how many are hidden.
-2. **Initial upstream URL (optional)**: shown only when the policy includes the Gateway role. Enter the address of the model server this Node fronts, for example a model server on the same host. Leave it blank to enroll the Node closed to traffic and add routes later.
-3. **Node group (optional)**: keep **Default group** to let the Control Plane place the Node, or choose a group. The Node joins it at enrollment. See [Group Nodes](group-nodes.md).
+2. **Node group (optional)**: keep **Default group** to let the Control Plane place the Node, or choose a group. The Node joins it at enrollment. See [Group Nodes](group-nodes.md).
+3. **Hosts**: keep **One host**. **Many hosts** makes one token for many hosts instead; see [Deploy Nodes at scale](deploy-nodes-at-scale.md).
 4. **Operating system**: Linux or Windows. A system with no published package shows "(not published)".
 5. **Package**: the package format, such as a DEB package, an RPM package, a tar.gz archive, a ZIP archive or the MSI installer. The hint under it says how that format installs.
 6. **Version**: the published version and architecture. The sheet starts at the newest one.
 
-As soon as the policy and a package are chosen, the sheet creates the token by itself: one use, valid for one hour. Changing the policy, the group or the upstream URL replaces the token. Changing the operating system, package or version only changes the command.
+As soon as the policy and a package are chosen, the sheet creates the token by itself: one use, valid for one hour. Changing the policy or the group replaces the token. Changing the operating system, package or version only changes the command.
+
+A Gateway Node forwards AI traffic to the routes of its Node Policy, so there is nothing to enter here for it. Set its upstream providers in the policy's **Frontier** tab, **Gateway Controls**, **Routes**, before or after enrollment. See [Create and publish a Node Policy](publish-a-node-policy.md).
 
 {% hint style="info" %}
 When no Node package is published, the sheet shows **No Node package is published** with a link to **System**, **Software**. Publish one there, then come back.
@@ -68,7 +72,7 @@ Permissions are listed on **Identity & Access**, **Permissions**. See [Permissio
 | **Enrollment needs attention** with "The CP confirmed this token expired without an issued identity." | The host did not use the token within the hour. | Select **New token**, copy the new command and run it again. |
 | **Enrollment needs attention** with "The CP confirmed this token was revoked without an issued identity." | The token was revoked, for example on **Install Tokens**. | Select **New token**. |
 | **Enrollment needs attention** with a License message | The License allows no more Nodes, or does not cover a role of the policy. | Free a Node or extend the License, then select **New token**. See [Troubleshoot licensing](../troubleshooting/troubleshoot-licensing.md). |
-| "More than one identity is linked to this token." | The token was used more than once. | Review the Nodes that enrolled with it on **Install Tokens** before you continue. |
+| "More than one identity is linked to this token." | A one-host token was used more than once. | Review the Nodes that enrolled with it on **Install Tokens** before you continue. |
 | "Identity issued. Waiting for this component's authenticated heartbeat." stays | The host enrolled but cannot send its heartbeat to the Control Plane. | Check that the host reaches the address the sheet names, then wait. |
 | The policy you need is not listed | It is not published, or a role in it belongs to a product the License does not cover. | Publish the policy, or check the License. |
 
@@ -76,6 +80,7 @@ See [Troubleshoot enrollment](../troubleshooting/troubleshoot-enrollment.md) for
 
 ## Next steps
 
+- [Deploy Nodes at scale](deploy-nodes-at-scale.md)
 - [Manage a Node](manage-a-node.md)
 - [Group Nodes](group-nodes.md)
 - [Manage install and uninstall tokens](manage-tokens.md)

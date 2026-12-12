@@ -2,7 +2,7 @@
 description: "Understand the license states a product can be in, what each one still allows, and how the Console tells you."
 tags: [Platform, Licensing]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-11"
 ---
 
 # Licensing states
@@ -34,7 +34,17 @@ The states appear on the Licensing page. See [Import a license](../administratio
 
 ## The built-in trial
 
-A new deployment starts with a built-in trial of the products, so you can set it up before a License arrives. The Licensing page then reads **Built-in trial**, later **Trial grace period** and finally **Trial expired**. Import or activate the License issued to your organization before the trial ends. See [Import a license](../administration/import-a-license.md).
+A new deployment starts with a built-in trial of the products, so you can set it up before a License arrives. The trial is the Enterprise edition, with every feature, for 28 days. The Licensing page then reads **Built-in trial**, later **Trial grace period** and finally **Trial expired**. Import or activate the License issued to your organization before the trial ends. See [Import a license](../administration/import-a-license.md).
+
+The trial allows these amounts:
+
+| Product | Trial amount |
+| --- | --- |
+| Atlas | 2 GB of data taken in per day |
+| Frontier | 1 GB of data taken in per day |
+| Forecast | 5,000 indicators and 3 feeds |
+| Polaris | 15 AI analyses per day |
+| Keystone | 20 systems |
 
 ## How the Console tells you
 
@@ -60,15 +70,16 @@ The product switcher marks each product with the same condition, for example **G
 
 A License limits only what is billed:
 
-| Product | Measured |
-| --- | --- |
-| Atlas | Data taken in per day |
-| Frontier | Data taken in per day |
-| Keystone | Cryptographic assets tracked |
-| Forecast | Indicators tracked and feeds configured |
-| Polaris | AI analyses per day |
+| Product | Measured | What counts |
+| --- | --- | --- |
+| Atlas | Data taken in per day | The raw size of the records that reach the Indexers, before they are parsed or indexed, for every Index that is not built in. The built-in Indexes `internal`, `metrics` and `audit`, where the platform keeps its own Telemetry, are never counted. A copy kept on a high-availability replica is not counted again. A GB is 1,000,000,000 bytes. |
+| Frontier | Data taken in per day | The same rule as Atlas. |
+| Forecast | Indicators | Active indicators only, counted once however many feeds bring them. An indicator stops counting once its validity ends or its confidence decays below use. |
+| Forecast | Feeds | External sources that are actively collecting. A paused, retired or never-activated source, and a file or text import, do not count. |
+| Polaris | AI analyses per day | Investigations, counted on the day of their first analysis. A re-run and a failed analysis do not count. |
+| Keystone | Systems | Systems seen in the last 30 days where Keystone finds cryptography. Each IP address scanned from the network counts 1 for every 10 crypto services on it; a crypto service is a distinct port and host name, and a host name counts under the address it was reached on. Each host scanned from the inside (with its disks, files, stores and containers), repository (all branches), database server instance, cloud account, project or subscription, and Kubernetes cluster counts 1. A machine scanned both from the network and as a host counts once for each. Every crypto asset found on a system is included, and imported CBOMs are free. |
 
-Nodes, Indexers, users, scan targets and repositories are never limited. Some limits refuse the next item once they are reached, for example a new Forecast feed. Data taken in and AI analyses are never refused: going over them leads to **Read-only** instead.
+Nodes, Indexers, users and scan targets are never limited. Some limits refuse the next item once they are reached, for example a new Forecast feed. Data taken in and AI analyses are never refused: going over them leads to **Read-only** instead.
 
 ## Next steps
 

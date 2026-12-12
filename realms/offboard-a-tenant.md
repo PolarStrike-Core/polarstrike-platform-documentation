@@ -2,7 +2,7 @@
 description: "Offboard a tenant to block every sign-in, then delete it to purge its data with a receipt for each part and product."
 tags: [Platform, Realms, Deletion]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Offboard and delete a tenant
@@ -11,7 +11,7 @@ Retiring a tenant takes two steps. Offboarding archives the tenant and stops eve
 
 ## Before you begin
 
-- A platform role that may delete tenants, for example **Super Admin**. See [Realms and scopes](../concepts/realms-and-scopes.md).
+- The **Platform administrator** role. See [Realms and scopes](../concepts/realms-and-scopes.md).
 - **Platform administration** chosen in the scope menu. Inside a tenant, these actions are not offered. See [Switch realm or platform scope](switch-scope.md).
 - A second sign-in factor on your account, in case the deployment asks you to confirm it is you. See [Set up multi-factor authentication](../account/set-up-mfa.md).
 

@@ -2,7 +2,7 @@
 description: "See every feature that connects two or more PolarStrike products on one platform, what moves between them, and where each product documents its side."
 tags: [Platform, Cross-product, Integration]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Cross-product features
@@ -29,7 +29,7 @@ PolarStrike is one platform with several products. They share one Control Plane,
 
 ## One Node for several products
 
-A Node runs the roles its Node Policy gives it, and the roles come from the products: `collector` (Atlas), `scanner` (Keystone), `gateway`, `engine` and `ingestor` (Frontier), and `executor` (Polaris). One host can run the Atlas collector, the Keystone scanner and the three Frontier roles together. Frontier and Polaris cannot share a host.
+A Node runs the roles its Node Policy gives it, and the roles come from the products: `collector` (Atlas), `scanner` (Keystone), `gateway` and `engine` (Frontier), and `executor` (Polaris). One host can run the Atlas collector, the Keystone scanner and the three Frontier roles together. Frontier and Polaris cannot share a host.
 
 In the Node Policy editor, each product that the policy includes adds its own tab with the settings of its roles. A role is offered only when its product is licensed.
 
@@ -38,9 +38,9 @@ In the Node Policy editor, each product that the policy includes adds its own ta
 
 ## Indexers owned by a product
 
-Only Atlas and Forecast own Indexers, and an Indexer belongs to its product for good. Atlas starts with the Indexes `main`, `internal`, `metrics`, `audit` and `alerts`. Frontier adds the Atlas Index `security`, searched through the Data View **Security**. Forecast keeps its intelligence, source records, observations, activity and work queue in Indexes of its own.
+Only Atlas and Forecast own Indexers, and an Indexer belongs to its product for good. Atlas starts with the Indexes `internal`, `metrics` and `audit` for platform Telemetry, and each pack adds the Index its integration writes to. Forecast keeps its intelligence, source records, observations, activity and work queue in Indexes of its own.
 
-A Frontier Node writes into Atlas Indexes: requests to `main`, decisions to `security`, and its audit records, including AI indicators of compromise, to `audit`. Every Node writes its own logs and metrics to `internal` and `metrics`. Polaris and Keystone keep no Telemetry Indexes.
+Every Node writes its own logs and metrics to `internal` and `metrics`. A Frontier Node writes its requests, decisions and audit records, including AI indicators of compromise, to the Atlas Index its Node Policy names in **Default Index**; until one is named, they wait on the Node. Polaris and Keystone keep no Telemetry Indexes.
 
 - Platform: [Enroll an Indexer](infrastructure/enroll-an-indexer.md), [Manage an Indexer](infrastructure/manage-an-indexer.md)
 
@@ -59,17 +59,16 @@ Polaris then pulls new alerts in pages of 200 and opens or joins investigations.
 
 | What Forecast sends | Where it starts in Forecast | What appears in Atlas |
 | --- | --- | --- |
-| Intelligence package | **Sharing**, to a PolarStrike product | An entry on **Received Intelligence** |
+| Live indicators | Published indicators, once Forecast is added as a source in Atlas **Threat Intelligence** | Alerts of **Indicator match** Detection Rules, which check every live indicator against your Telemetry |
 | Hunt package | **Sharing**, package kind **Hunt package** | A planned hunt with its StrikeQL query |
 | Detection proposal | **Sharing**, package kind **Detection proposal** | A draft Detection Rule, turned off until you review it |
 | Watch an indicator | An indicator, **Watch in SIEM** | A Detection Rule, turned off until you review it |
 | Watch Windows accounts | An indicator, **Watch in SIEM**, then **Configure live account SID rule** | An Atlas rule that matches exact Windows account identifiers in Security events |
-| Enrichment | Automatic | Events whose destination address matches a Forecast indicator carry that indicator's type, severity, confidence, verdict and sharing label |
 | Alert matches | Automatic | **Threat intelligence** on the Atlas alert lists the Forecast indicators that match it |
 
 Atlas can also ask Forecast a question about a value from an alert, a case, an incident or an event in Discover, under **Intelligence requests**. Forecast answers under **Sharing**, **Product requests**.
 
-- Products: [Forecast and Atlas](/docs/forecast/other-products/atlas.md), [Atlas](/docs/atlas/working-with-other-products.md), [Hunt for Forecast indicators in Atlas](/docs/strikeql/guides/hunt-forecast-indicators.md)
+- Products: [Forecast and Atlas](/docs/forecast/other-products/atlas.md), [Atlas](/docs/atlas/working-with-other-products.md), [Hunt for threat intelligence indicators in Atlas](/docs/strikeql/guides/hunt-forecast-indicators.md)
 
 ## Promote into Forecast
 
@@ -91,9 +90,9 @@ In Forecast **Settings**, **Integrations**, **Node push-back** sends up to 5,000
 
 ## Forecast and Atlas in Polaris investigations
 
-Polaris investigations look values up among the published Forecast indicators. Choose where Polaris gets its intelligence in Polaris **Settings**, **Threat intelligence**, **Mode**: **Auto (Forecast when present, local otherwise)**, **Forecast-managed (feeds, scoring, decay)** or **Local (analyst-managed indicators)**. When Forecast manages it, the Polaris **Threat Intel** page is read-only.
+Polaris investigations compare every alert with the published Forecast indicators, find the reports and actors behind a value, and may ask Forecast for an assessment. There is nothing to connect. The sources Polaris adds on its own **Intelligence** page are used beside Forecast, and a case that ends as a true positive is reported back as a sighting.
 
-The Polaris AI analyst also searches Atlas Telemetry with StrikeQL, and each investigation step shows the query it ran.
+Polaris also counts, compares and searches Atlas Telemetry with StrikeQL, and each record of an investigation shows the query it ran. An analyst can hand an Atlas case over to Polaris, and a recommended action that a second person approves can start Atlas playbooks.
 
 - Products: [Polaris](/docs/polaris/working-with-other-products.md), [StrikeQL across products](/docs/strikeql/products.md)
 

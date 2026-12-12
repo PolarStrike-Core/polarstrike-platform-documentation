@@ -2,7 +2,7 @@
 description: "Find your way around the Console: the top bar, the section bar, the navigation menu, search, the user menu, the banners and the lock screens."
 tags: [Platform, Console, Navigation]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-12"
 ---
 
 # Console layout and navigation
@@ -28,7 +28,7 @@ Every product page in the Console shares the same frame: a top bar, a section ba
 5. **Notifications**, the bell, shows how many notifications you have not read and opens the latest ones. See [Read and manage notifications](../notifications/notification-center.md).
 6. **The user menu**, your initials, opens your account, the documentation and **Logout**. See [The user menu](#the-user-menu).
 
-Between the bell and your initials, **Change color theme** sets **Light**, **Dark** or **System**, and saves the choice to your account. Selecting **PolarStrike Console** next to the menu button opens the home page of the current product.
+Between the bell and your initials, **Change color theme** sets **Light**, **Dark** or **System**, and saves the choice to your account. Selecting **PolarStrike Security Platform** next to the menu button opens the home page of the current product.
 
 Under the top bar, the section bar names the current part of the product, here **IDENTITY & ACCESS**. Select the name to switch to another part, or select a tab next to it to open one of its pages.
 

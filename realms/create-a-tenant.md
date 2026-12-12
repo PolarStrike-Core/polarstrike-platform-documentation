@@ -2,7 +2,7 @@
 description: "Create a tenant in Platform administration, choose its slug and starting status, and find it in the scope menu."
 tags: [Platform, Realms, Tenants]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Create a tenant
@@ -11,7 +11,7 @@ A tenant holds one organization's people, hosts and data apart from every other 
 
 ## Before you begin
 
-- A platform role that may create tenants, for example **Super Admin** or **Platform Operator**. See [Realms and scopes](../concepts/realms-and-scopes.md).
+- The **Platform administrator** role. See [Realms and scopes](../concepts/realms-and-scopes.md).
 - **Platform administration** chosen in the scope menu. See [Switch realm or platform scope](switch-scope.md).
 
 ## Open the Tenants page

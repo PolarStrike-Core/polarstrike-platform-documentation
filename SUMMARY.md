@@ -6,7 +6,7 @@
 * [Getting started](getting-started.md)
 * [Before you begin](before-you-begin.md)
 
-## Working with other products
+## Working with the technologies
 
 * [Cross-product features](cross-product-features.md)
 
@@ -54,6 +54,7 @@
 * [Enroll an Indexer](infrastructure/enroll-an-indexer.md)
 * [Create and publish a Node Policy](infrastructure/publish-a-node-policy.md)
 * [Enroll a Node](infrastructure/enroll-a-node.md)
+* [Deploy Nodes at scale](infrastructure/deploy-nodes-at-scale.md)
 * [Manage a Node](infrastructure/manage-a-node.md)
 * [Group Nodes](infrastructure/group-nodes.md)
 * [Manage install and uninstall tokens](infrastructure/manage-tokens.md)

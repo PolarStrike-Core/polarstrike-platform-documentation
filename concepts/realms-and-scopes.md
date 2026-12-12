@@ -2,7 +2,7 @@
 description: "Understand tenants, Platform administration, roles and permissions, and how they decide what you see and change in the Console."
 tags: [Platform, Realms, Permissions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Realms and scopes
@@ -16,7 +16,7 @@ Above the tenants sits **Platform administration**, where platform administrator
 <figure><picture><source srcset="../.gitbook/assets/platform-access-scope-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-scope-menu.webp" alt="The scope menu open with a search box, Platform administration and Platform space under Administration, and the tenants under Tenants with the current one checked"></picture><figcaption><p>The scope menu</p></figcaption></figure>
 
 1. **Find a tenant or platform** filters the list as you type.
-2. **Platform administration** manages the deployment and its tenants. Only people with a platform role see it.
+2. **Platform administration** manages the deployment and its tenants. Only people with the **Platform administrator** role see it.
 3. **Platform space** opens Atlas on the Control Plane's own Telemetry, which no tenant sees.
 4. **Tenants** lists every tenant where you hold a role.
 5. **The check mark** shows the scope you are in now.
@@ -40,7 +40,7 @@ A tenant is **Active**, **Suspended** or **Archived**. People of a suspended or 
 
 A permission allows one action in one area, for example reading users or managing Nodes. Each permission has a domain and a risk level. **Identity & Access**, **Permissions** lists every permission. See [See who has access](../identity/access-overview.md).
 
-A role bundles permissions. The deployment comes with built-in roles, such as **Super Admin**, **Realm Owner**, **Security Administrator**, **Security Analyst**, **Node Operator** and **Auditor**. Built-in roles cannot be edited. You can build custom roles of your own. You give a role to a user or to a group, and what a person may do is everything their own roles and their groups' roles allow together. See [Create a custom role](../identity/create-a-role.md) and [Assign a role](../identity/assign-a-role.md).
+A role bundles permissions. The deployment comes with four built-in roles: **Platform administrator**, **Realm administrator**, **Security engineer** and **Security analyst**. Built-in roles cannot be edited. You can build custom roles of your own. You give a role to a user or to a group, and what a person may do is everything their own roles and their groups' roles allow together. See [Create a custom role](../identity/create-a-role.md) and [Assign a role](../identity/assign-a-role.md).
 
 You can never give a permission that you do not hold yourself.
 
@@ -49,9 +49,9 @@ You can never give a permission that you do not hold yourself.
 | Action | Who can do it |
 | --- | --- |
 | Work inside a tenant | Anyone with a role in that tenant |
-| Open **Platform administration** | People with a platform role |
-| Create, offboard or delete a tenant | Platform administrators |
-| Create roles and assign them | People whose role lets them manage roles, for example **Realm Owner** or **IAM Administrator** |
+| Open **Platform administration** | People with the **Platform administrator** role |
+| Create, offboard or delete a tenant | People with the **Platform administrator** role |
+| Create roles and assign them | People whose role lets them manage roles, for example the **Realm administrator** |
 
 ## If something goes wrong
 

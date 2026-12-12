@@ -2,7 +2,7 @@
 description: "Find the people of a tenant, create a local or single sign-on user, invite one to choose their own password, and make a platform administrator."
 tags: [Platform, Identity, Users]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Add a user
@@ -75,15 +75,15 @@ Choose **Local password**, then set **Initial status** to **Invited**. No passwo
 
 ## Make a platform administrator
 
-<figure><picture><source srcset="../.gitbook/assets/platform-access-platform-admin-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-platform-admin.webp" alt="The Add a platform administrator sheet in Platform administration with the person and the platform role to choose, and Add"></picture><figcaption><p>Add a platform administrator</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/platform-access-platform-admin-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-platform-admin.webp" alt="The Add a platform administrator sheet in Platform administration with the person to choose, the Platform administrator role, and Add"></picture><figcaption><p>Add a platform administrator</p></figcaption></figure>
 
 In Platform administration, **Users** lists the people of every tenant, with their **Tenant** and **Platform role**. Select **Add platform administrator**.
 
 1. **Person** is the active person to promote, shown with their tenant.
-2. **Role** is the platform role to give. A short summary of the role appears once you choose it.
+2. **Platform role** shows the role the person receives, **Platform administrator**, with a short summary. It is the only role held platform-wide; every other role is given inside a tenant.
 3. **Add** gives the role. The person now administers the deployment and governs every tenant, and keeps their account and roles in their own tenant.
 
-To take the role away, select the person in the list, then **Remove** next to the platform role, and confirm with **Remove**. The deployment always keeps one super administrator.
+To take the role away, select the person in the list, then **Remove** next to the platform role, and confirm with **Remove**. The deployment always keeps one Platform administrator.
 
 ## If something goes wrong
 

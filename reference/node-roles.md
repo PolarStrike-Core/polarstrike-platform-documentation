@@ -1,8 +1,8 @@
 ---
-description: "Look up the Node roles each product provides, which products can share one host, and the roles that are named but not yet selectable."
+description: "Look up the Node roles each product provides and which products can share one host."
 tags: [Platform, Reference, Nodes, Node Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Node roles
@@ -17,7 +17,6 @@ A Node runs the roles its Node Policy holds. Each role belongs to a product and 
 | scanner | Keystone | Scans code, files and systems for cryptographic assets and posture. | The **Keystone** tab |
 | gateway | Frontier | The inline point that AI traffic passes through and that enforces the Security Policy. | **Frontier**, **Gateway Controls** |
 | engine | Frontier | Inspects requests and answers and returns a verdict. | **Frontier**, **Engine & Models** |
-| ingestor | Frontier | Inspects content retrieved for AI answers. | **Frontier**, **Ingestor** |
 | executor | Polaris | Runs investigation and response actions. | The **Polaris** tab |
 
 In the Node Policy you choose products, not single roles: including a product's card includes all its roles. See [Create and publish a Node Policy](../infrastructure/publish-a-node-policy.md#create-the-policy).
@@ -35,17 +34,13 @@ In the Create node policy sheet, **Compatibility** opens **Role compatibility**:
 | Atlas | None: Atlas runs beside any product |
 | Keystone | None: Keystone runs beside any product |
 
-For example, one Node can run collector, scanner, gateway, engine and ingestor. Another can run collector, scanner and executor.
+For example, one Node can run collector, scanner, gateway and engine. Another can run collector, scanner and executor.
 
-## Roles that are named but not yet selectable
+## Control Plane replicas
 
-The platform also names these roles. No Node Policy can include them in this version:
+A Control Plane replica is not a Node and takes no Node role. Replicas join through **High Availability**. See [Add a Control Plane replica](../infrastructure/add-a-replica.md).
 
-| Role | Named for |
-| --- | --- |
-| protected-host | A host under protection, with no role of its own |
-| management-sidecar | A management runtime that runs beside another one |
-| replica-control-plane | A Control Plane replica. Replicas join through **High Availability**. See [Add a Control Plane replica](../infrastructure/add-a-replica.md). |
+Tamper protection is not a role either: it is a setting in the Node Policy.
 
 ## If something goes wrong
 

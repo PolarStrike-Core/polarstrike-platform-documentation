@@ -73,12 +73,12 @@
     - wait_ms: 3000
   callouts:
     - {target: "role=dialog >> [role=combobox]:has-text('Local Atlas Keystone Frontier')", side: left}
-    - {target: "role=dialog >> #initial-upstream-url", side: left}
     - {target: "role=dialog >> [role=combobox]:has-text('Default group')", side: top}
+    - {target: "role=dialog >> #add-node-hosts", side: left}
     - {target: "role=dialog >> #add-node-os", side: left}
     - {target: "role=dialog >> #add-node-format", side: top}
     - {target: "role=dialog >> #add-node-version", side: top}
-  alt: "The Add Node sheet with a Node Policy chosen, the optional upstream URL and Node group, and the operating system, package and version of the host"
+  alt: "The Add Node sheet with a Node Policy and Node group chosen, One host selected, and the operating system, package and version of the host"
   caption: "Add Node: placement and package"
 - file: platform-ops-add-node-command.webp
   route: /console/infrastructure/nodes?tab=nodes
@@ -109,6 +109,68 @@
     - {target: "role=dialog >> role=button[name='Cancel']", side: top}
   alt: "The lower part of the Add Node sheet: the one-time enrollment token, the package download, the join command to copy and the wait for the Node to connect"
   caption: "Add Node: join command and wait"
+- file: platform-ops-add-node-many.webp
+  route: /console/infrastructure/nodes?tab=nodes
+  wait_for: "table tbody tr"
+  mocks:
+    - {match: "**/api/v1/nodes", file: .capture/ops-nodes.json}
+    - {match: "**/api/v1/nodes/releases?*", file: .capture/ops-node-releases.json}
+    - {match: "**/api/v1/nodes/releases/*/installation", file: .capture/ops-node-install-plan.json}
+  steps:
+    - click: "role=button[name='Add Node']"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+    - click: "role=dialog >> [role=combobox]:has-text('Choose a node policy')"
+    - click: "role=option[name=/Local Atlas Keystone Frontier/]"
+    - select: ["role=dialog >> #add-node-hosts", "Many hosts"]
+    - fill: ["role=dialog >> #add-node-count", "250"]
+    - select: ["role=dialog >> #add-node-lifetime", "30 days"]
+    - fill: ["role=dialog >> #add-node-networks", "10.20.0.0/16"]
+    - scroll: "role=dialog >> #add-node-hosts"
+    - wait_ms: 500
+  callouts:
+    - {target: "role=dialog >> #add-node-hosts", side: left}
+    - {target: "role=dialog >> #add-node-count", side: top}
+    - {target: "role=dialog >> #add-node-lifetime", side: left}
+    - {target: "role=dialog >> #add-node-networks", side: top}
+    - {target: "role=dialog >> role=button[name='Generate enrollment token']", side: top}
+  alt: "The Add Node sheet with Many hosts chosen, a count of 250 Nodes, a 30-day lifetime, one allowed network and the Generate enrollment token button"
+  caption: "Add Node: many hosts"
+- file: platform-ops-add-node-many-deploy.webp
+  route: /console/infrastructure/nodes?tab=nodes
+  wait_for: "table tbody tr"
+  clock: "2026-12-11T10:00:00Z"
+  mocks:
+    - {match: "**/api/v1/nodes", file: .capture/ops-nodes.json}
+    - {match: "**/api/v1/nodes/releases?*", file: .capture/ops-node-releases.json}
+    - {match: "**/api/v1/nodes/releases/*/installation", file: .capture/ops-node-install-plan.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens", file: .capture/ops-enrollment-token-many.json}
+    - {match: "**/api/v1/nodes/pki/enrollment-tokens/*/status", file: .capture/ops-enrollment-status-many.json}
+  replace:
+    - ["http://127.0.0.1:8090", "https://cp.example.com:8443"]
+  hide:
+    - "role=dialog >> [data-slot=inline-banner]:has-text('Only this machine reaches this address')"
+  steps:
+    - click: "role=button[name='Add Node']"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+    - click: "role=dialog >> [role=combobox]:has-text('Choose a node policy')"
+    - click: "role=option[name=/Local Atlas Keystone Frontier/]"
+    - select: ["role=dialog >> #add-node-hosts", "Many hosts"]
+    - fill: ["role=dialog >> #add-node-count", "250"]
+    - select: ["role=dialog >> #add-node-lifetime", "30 days"]
+    - click: "role=dialog >> role=button[name='Generate enrollment token']"
+    - wait_for: "role=dialog >> :text-is('Waiting for Nodes to connect…')"
+    - click: "role=dialog >> role=button[name='SSH']"
+    - scroll: "role=dialog >> [aria-label='Deploy to your hosts']"
+    - wait_ms: 1000
+  callouts:
+    - {target: "role=dialog >> [aria-label='Deployment']", side: top}
+    - {target: "role=dialog >> role=button[name=/^Copy/] >> nth=0", side: left}
+    - {target: "role=dialog >> role=progressbar[name='Nodes enrolled with this token']", side: left}
+    - {target: "role=dialog >> role=button[name='Close']", side: top}
+  alt: "The lower part of the Add Node sheet for many hosts: the deployment guides for each tool with the command to copy, and the count of Nodes enrolled so far"
+  caption: "Add Node: deployment guides and progress"
 - file: platform-ops-node-policies.webp
   route: /console/infrastructure/nodes?tab=policies
   wait_for: "table tbody tr"

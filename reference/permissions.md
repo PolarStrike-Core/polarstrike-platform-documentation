@@ -2,7 +2,7 @@
 description: "Look up the platform permissions that gate each Console area, the actions they allow, and the built-in roles."
 tags: [Platform, Reference, Permissions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Permissions
@@ -91,16 +91,12 @@ Each kind of approval request names its own permissions, one to see it and one t
 
 | Role | What it is for | Risk |
 | --- | --- | --- |
-| **Super Admin** | Full, unrestricted access to every resource in the platform | Critical |
-| **Platform Operator** | Manage the tenant registry, licensing, releases and Control Plane federation | Critical |
-| **Realm Owner** | Manage everything inside one tenant except the platform registry, License minting, releases and federation | High |
-| **IAM Administrator** | Manage users, groups, roles, API keys and service accounts inside one tenant | High |
-| **Security Administrator** | Author Detection Rules, Security Policies and Data Views; triage alerts | High |
-| **Node Operator** | Manage the tenant's Nodes, Indexers, updates and enrollment | High |
-| **Integrations Manager** | Manage integrations, identity providers, SMTP, connected apps and notifications | High |
-| **System Administrator** | Manage tenant settings, secrets, updates, jobs and monitoring | High |
-| **Security Analyst** | Investigate and triage Security Events, alerts and dashboards | Medium |
-| **Auditor** | Read-only visibility across the platform, audit records included | Low |
+| **Platform administrator** | Every permission, platform-wide: every tenant, identity, licensing, deployment settings and every product. The only role held platform-wide. | Critical |
+| **Realm administrator** | Every permission inside its own tenant: members and roles, sign-in settings, products and their configuration. Nothing platform-wide. | High |
+| **Security engineer** | Builds and runs detection in its tenant: Detection Rules, Node Policies, Security Policies, Nodes, Indexers, Indexes, Data Views, integrations, packs, dashboards, saved searches and product settings. No identity, roles, licensing or tenant settings. | High |
+| **Security analyst** | Investigates and responds in its tenant: search, alerts, cases, investigations and triage, with read access to intelligence, findings and dashboards. Changes no configuration. | Medium |
+
+Earlier releases had more built-in roles. When the Control Plane starts, it moves every assignment of a retired role to the closest of the four, tenant by tenant: administrator roles to **Realm administrator**, engineering and configuration roles to **Security engineer**, and read-only and auditor roles to **Security analyst**. Only someone who was already a Platform administrator stays one. Invitations, identity provider defaults and group mappings, open access reviews and service accounts follow the same way, and the history keeps the old names. Custom roles are not changed.
 
 Built-in roles cannot be edited. Clone one to make an editable copy. See [Create a custom role](../identity/create-a-role.md).
 

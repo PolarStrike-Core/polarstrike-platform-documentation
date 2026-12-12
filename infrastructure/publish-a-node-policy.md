@@ -2,7 +2,7 @@
 description: "Create a Node Policy with the roles a host runs, set each role's settings, and publish it to its Nodes at once or in staged batches."
 tags: [Platform, Infrastructure, Node Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-11"
 ---
 
 # Create and publish a Node Policy
@@ -40,7 +40,7 @@ A policy that Nodes use, or the default policy, cannot be deleted. Reassign its 
 4. **Name**: the policy name, for example `edge-gateways`. **Description**, **Environment** and **Log level** are optional.
 5. **Create policy**: creates the policy. Then open it to set what it does.
 
-For one host that collects Atlas Telemetry, scans for Keystone and guards AI traffic, include Atlas, Keystone and Frontier. The policy then runs the collector, scanner, gateway, engine and ingestor roles. See [Node roles](../reference/node-roles.md).
+For one host that collects Atlas Telemetry, scans for Keystone and guards AI traffic, include Atlas, Keystone and Frontier. The policy then runs the collector, scanner, gateway and engine roles. See [Node roles](../reference/node-roles.md).
 
 ## Edit and save a draft
 
@@ -58,7 +58,7 @@ For one host that collects Atlas Telemetry, scans for Keystone and guards AI tra
 | **Core** | **Information** (name, roles and environment), **Core Runtime** (Telemetry, collection and sync), **Request Limits**, **Updates** (how the Nodes take new versions), **Tamper Protection**, **Usage** (where the policy is assigned) and **History** (its change trail). |
 | **Atlas** | The collector role. |
 | **Keystone** | The scanner role. |
-| **Frontier** | **Gateway Controls**, **Behavioral Circuit**, **Resilience**, **Engine & Models**, **Ingestor** and **East-west TLS**. |
+| **Frontier** | **Gateway Controls** (its **Routes** are the upstream providers every Gateway Node of the policy forwards AI traffic to), **Behavioral Circuit**, **Resilience**, **Engine & Models** and **East-west TLS**. |
 
 In **Updates**, **Mode** decides which new versions the Nodes take by themselves, from none (`manual`) to every one (`latest`), or one **Pinned version**. **Channel**, **Maintenance window**, **Max parallel nodes** and **Drain timeout (s)** shape when and how fast they update. In **Tamper Protection**, **Require an uninstall token to remove assigned Nodes** stops anyone removing the software from a host without an uninstall token.
 

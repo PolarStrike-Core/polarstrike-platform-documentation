@@ -2,7 +2,7 @@
 description: "Check what a deployment needs before you set up the platform: the installed Control Plane, network paths, a License, email and installers, and who does what."
 tags: [Platform, Prerequisites]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Before you begin
@@ -24,8 +24,8 @@ The platform pages assume an installed Control Plane and a few decisions made in
 
 | Work | Where it happens | Usually done by |
 | --- | --- | --- |
-| The first administrator, deployment configuration, the License, email delivery, software, creating and deleting tenants | **Platform administration** | A platform administrator |
-| Users, groups, roles, identity providers, API keys, Nodes and Indexers of one tenant | Inside that tenant | A tenant administrator, for example someone with the built-in **Realm Owner** role |
+| The first administrator, deployment configuration, the License, email delivery, software, creating and deleting tenants | **Platform administration** | Someone with the built-in **Platform administrator** role |
+| Users, groups, roles, identity providers, API keys, Nodes and Indexers of one tenant | Inside that tenant | A tenant administrator: someone with the built-in **Realm administrator** role |
 | Notifications, approvals, your own account, Vela | Inside your tenant | Everyone |
 
 A permission names one thing a person may do, written as an area and an action, for example `nodes:manage`. The Console hides what you may not use, and the Control Plane refuses an action you are not allowed to take. See [Permissions](reference/permissions.md) and [Realms and scopes](concepts/realms-and-scopes.md).

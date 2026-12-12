@@ -2,7 +2,7 @@
 description: "Group Nodes so the group's default Node Policy applies to its members, manage the members, and see how a Node's policy is resolved."
 tags: [Platform, Infrastructure, Nodes, Groups]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Group Nodes
@@ -51,7 +51,7 @@ Select the group's name. **Manage node group** opens.
 
 1. **Details**: the name, description, priority and default policy, saved with **Save changes**.
 2. **Members**: the Nodes in the group and the Nodes you can add.
-3. **Security policies**: assigns Security Policies to the group. They decide what Frontier enforces on gateway, engine and ingestor Nodes, and are separate from Node Policies. The tab shows only for groups that can hold such Nodes.
+3. **Security policies**: assigns Security Policies to the group. They decide what Frontier enforces on gateway and engine Nodes, and are separate from Node Policies. The tab shows only for groups that can hold such Nodes.
 4. **In this group**: the current members. **Remove** takes a Node out of the group.
 5. **Add a node**: the Nodes that are not members. **Add** puts a Node in the group.
 6. **Done**: closes the sheet.

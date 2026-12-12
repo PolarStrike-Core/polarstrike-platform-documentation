@@ -2,7 +2,7 @@
 description: "Follow the steps from the first sign-in on a new deployment to a product that shows real data, in the order the platform needs them."
 tags: [Platform, Getting started]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Getting started
@@ -61,7 +61,7 @@ See [Enroll an Indexer](infrastructure/enroll-an-indexer.md).
 
 ## 8. Create a Node Policy and enroll a Node
 
-A Node runs the roles its Node Policy gives it. For a host that collects Telemetry for Atlas, scans with Keystone and protects AI traffic with Frontier, create a Node Policy with the roles `collector`, `scanner`, `gateway`, `engine` and `ingestor` and publish it. Then open **Infrastructure**, **Nodes**, select **Add Node**, choose the policy and run the join command on the host.
+A Node runs the roles its Node Policy gives it. For a host that collects Telemetry for Atlas, scans with Keystone and protects AI traffic with Frontier, create a Node Policy with the roles `collector`, `scanner`, `gateway` and `engine` and publish it. Then open **Infrastructure**, **Nodes**, select **Add Node**, choose the policy and run the join command on the host.
 
 See [Node roles](reference/node-roles.md), [Create and publish a Node Policy](infrastructure/publish-a-node-policy.md) and [Enroll a Node](infrastructure/enroll-a-node.md).
 

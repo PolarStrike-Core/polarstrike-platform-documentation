@@ -14,7 +14,7 @@ The platform is the Control Plane and the parts of the Console that every produc
 3. **Product analyzes.** Each product works on that data: Detection Rules, hunts, scans, intelligence.
 4. **You act.** Alerts, cases, investigations and approvals reach the people who handle them, in the Console.
 
-Underneath, the Control Plane decides who may do what, which Node runs which roles, and what the License allows. Nodes and Indexers join it with a one-time token and then prove who they are with their own certificate. See [How enrollment works](concepts/how-enrollment-works.md).
+Underneath, the Control Plane decides who may do what, which Node runs which roles, and what the License allows. Nodes and Indexers join it with an install token, one per host or one for many hosts, and then prove who they are with their own certificate. See [How enrollment works](concepts/how-enrollment-works.md).
 
 ## Start here
 
