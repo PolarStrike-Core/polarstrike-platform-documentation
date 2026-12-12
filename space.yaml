@@ -1,6 +1,7 @@
 # How this space is presented on the documentation home. Staff reads it on every import.
 description: "Set up the Control Plane, bring Nodes and Indexers into it, activate your license, and manage tenants, users and policies once everything is running."
 tagline: "Control Plane, Nodes, Indexers and licensing"
-group: "The platform"
+group: "Cybersecurity"
 order: 1
-accent: compass
+platform: "PolarStrike Security Platform"
+layer: "platform"
